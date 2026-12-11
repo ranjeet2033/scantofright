@@ -169,6 +169,60 @@
     .btn-auth-signin:hover {
         background-color: #0a4080;
     }
+
+    .auth-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .auth-notice-icon {
+        font-size: 1.15rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .auth-notice-title {
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin-bottom: 2px;
+    }
+
+    .auth-notice-pending {
+        background-color: #fffbeb;
+        border: 1px solid #fcd34d;
+        color: #92400e;
+    }
+
+    .auth-notice-pending .auth-notice-icon {
+        color: #d97706;
+    }
+
+    .auth-notice-success {
+        background-color: #ecfdf5;
+        border: 1px solid #6ee7b7;
+        color: #065f46;
+    }
+
+    .auth-notice-success .auth-notice-icon {
+        color: #059669;
+    }
+
+    .auth-notice-error {
+        background-color: #fef2f2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+    }
+
+    .auth-notice-error .auth-notice-icon {
+        color: #dc2626;
+    }
 </style>
 
 <div class="auth-page-bg">
@@ -176,8 +230,15 @@
         <div class="auth-container">
             
             @if(session('success'))
-                <div class="alert alert-success mb-4" style="border-radius: 4px;">
-                    {{ session('success') }}
+                @php
+                    $isPendingNotice = str_contains(strtolower(session('success')), 'pending') || str_contains(strtolower(session('success')), 'verification');
+                @endphp
+                <div class="auth-notice {{ $isPendingNotice ? 'auth-notice-pending' : 'auth-notice-success' }}" role="alert">
+                    <i class="fas {{ $isPendingNotice ? 'fa-clock' : 'fa-check-circle' }} auth-notice-icon"></i>
+                    <div>
+                        <div class="auth-notice-title">{{ $isPendingNotice ? 'Account Pending Admin Approval' : 'Success' }}</div>
+                        <div>{{ session('success') }}</div>
+                    </div>
                 </div>
             @endif
 
@@ -209,8 +270,18 @@
                         @csrf
 
                         @if($errors->any())
-                            <div class="alert alert-danger mb-4" style="border-radius: 4px; font-size: 0.85rem; padding: 10px 15px;">
-                                {{ $errors->first() }}
+                            @php
+                                $errMsg = $errors->first();
+                                $isPendingErr = str_contains(strtolower($errMsg), 'pending') || str_contains(strtolower($errMsg), 'verification');
+                            @endphp
+                            <div class="auth-notice {{ $isPendingErr ? 'auth-notice-pending' : 'auth-notice-error' }}" role="alert">
+                                <i class="fas {{ $isPendingErr ? 'fa-user-clock' : 'fa-exclamation-circle' }} auth-notice-icon"></i>
+                                <div>
+                                    @if($isPendingErr)
+                                        <div class="auth-notice-title">Verification Required</div>
+                                    @endif
+                                    <div>{{ $errMsg }}</div>
+                                </div>
                             </div>
                         @endif
 
