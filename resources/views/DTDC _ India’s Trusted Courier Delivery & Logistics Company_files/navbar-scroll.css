@@ -1,0 +1,506 @@
+/* Navbar scrolled state styles */
+.main-navbar {
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+.portfolio ul.navbar-nav.mx-auto {
+    margin-left: inherit !important;
+}
+
+
+
+.main-navbar.navbar-scrolled {
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+nav.navbar.navbar-expand-lg.main-navbar .color-logo {
+    display: none;
+}
+.menu .defaut-logo {
+    display: none !important;
+}
+
+.menu nav.navbar .text-white {
+    color: #16345b !important;
+    margin-right: 15px;
+}
+.menu .main-navbar{background:#fff ;}
+.nav-right.d-none.d-lg-flex.align-items-center.gap-3.mx-lg-5 {
+    margin-right: 0px !important;
+}
+.menu .main-navbar .dropdown-toggle::before {
+    color:#0E2C53;
+}
+.menu .color-logo{display: block !important;}
+.navbar{padding:0px !important;}
+.main-navbar.navbar-scrolled .navbar-nav .nav-link {
+  color: #0E2C53 !important;
+}
+.menu .main-navbar .navbar-nav .nav-link {
+    color: #0E2C53 !important;
+}
+.main-navbar.navbar-scrolled .navbar-nav .nav-link:hover,
+.main-navbar.navbar-scrolled .navbar-nav .nav-link.active {
+  color: #e4002b !important;
+}
+
+.main-navbar.navbar-scrolled .text-white,
+.main-navbar.navbar-scrolled .font-weight-bold {
+  color: #0E2C53 !important;
+}
+
+.main-navbar.navbar-scrolled .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Change country flag border on scroll */
+.main-navbar.navbar-scrolled .d-flex.align-items-center.me-3 img {
+  border: 1px solid #f0f0f0;
+}
+
+/* Logo transition styles */
+a.navbar-brand img {
+  transition: all 0.3s ease;
+}
+
+/* Logo animation on hover */
+a.navbar-brand:hover img {
+  transform: scale(1.05);
+}
+
+/* Dropdown menu styles */
+.main-navbar .dropdown-menu {
+  background-color: #fff;
+  border-radius: 0;
+  border: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  min-width: 220px;
+  border-radius:16px;
+ padding: 0px 0px 20px;
+}
+ul.dropdown-menu {
+    overflow: hidden;
+}
+.sticky-header-wrapper.menu{
+box-shadow: 0px 2px 0px 0px #00000040;}
+ ul.dropdown-menu .dropdown-item{padding: 8px 20px !important; color: #2c3e50;
+        font-size: 14px; font-weight: bold; }
+ ul.dropdown-menu .service-title{letter-spacing: 0px !important; margin:0px; font-size:14px; line-height: 18px;}
+.main-navbar .dropdown-item {
+  color: #16345b;
+  font-size: 12px;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+}
+
+section.banner-inner.trust-banner-section.py-5 {
+    padding: 5rem 0rem !important;
+}
+.main-navbar .dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #e4002b;
+}
+
+.main-navbar .dropdown-item img {
+  margin-right: 8px;
+}
+
+.dropdown-divider {
+  margin: 0.3rem 0;
+  opacity: 0.1;
+}
+a#countryDropdownMenu {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    padding-right:15px;
+}
+a#countryDropdownMenu::before {
+    top: 5px;
+}
+
+a#countryDropdownMenu i.fas.fa-caret-down.caret-icon.ms-1 {
+    display: none;
+}
+
+/* Country dropdown specific styles */
+.country-dropdown .dropdown-toggle {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.country-dropdown .dropdown-toggle:hover,
+.country-dropdown .dropdown-toggle:focus {
+  opacity: 0.9;
+}
+
+.country-dropdown .dropdown-toggle::after {
+  color: #fff;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+a.navbar-brand{
+width: 142px;
+}
+
+/* Dropdown animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-navbar .dropdown-menu.show {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+
+/* Ship Now Dropdown Styles */
+.ship-now-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown.ship-now-dropdown ul.dropdown-menu.show {
+    left: -67px;
+}
+
+.ship-now-dropdown .btn-primary {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+}
+
+/* Custom CSS arrow for the dropdown */
+.ship-now-dropdown .btn-primary {
+  position: relative;
+  padding-right: 25px !important; /* Make space for the arrow */
+}
+.ship-now-dropdown .dropdown-menu {
+    position: absolute;
+    left: -120%;
+    min-width: max-content;
+}
+
+.ship-now-dropdown button#shipNowDropdown::before {
+    position: absolute;
+    right: 10px;
+    color: #fff;
+}
+/* Hide default Bootstrap dropdown arrow */
+.ship-now-dropdown .dropdown-toggle::after {
+  display: none !important;
+}
+
+/* Create a custom CSS arrow */
+.ship-now-dropdown .btn-primary::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid white;
+  transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when dropdown is open */
+.ship-now-dropdown.show .btn-primary::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.ship-now-dropdown .dropdown-menu {
+  min-width: fit-content;
+  width: 100%;
+ 
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  border: none;
+  margin-top: 5px;
+  border-radius: 16px;
+}
+
+.ship-now-dropdown .dropdown-item {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.ship-now-dropdown .dropdown-item:last-child {
+  margin-bottom: 0;
+}
+
+.ship-now-dropdown .dropdown-item:hover,
+.ship-now-dropdown .dropdown-item:focus {
+  color: #e4002b;
+}
+
+
+.media-filter-section .dropdown-toggle::before{
+      right: 10px;
+}
+li.raftaar-nav-img img {
+    width: 60px;
+    margin-bottom:10px;
+}
+ul.navbar-nav.mx-auto {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Additional navbar responsive styles */
+@media (max-width: 991px) {
+  ul.navbar-nav.mx-auto li {
+    text-align: left !important;
+    width: 100%;
+}
+  /* Sticky header responsive adjustments */
+  .sticky-header-wrapper {
+    position: fixed;
+    width: 100%;
+  }
+  .ship-now-dropdown .dropdown-menu {
+    position: absolute;
+    left: 0;
+    right: auto;
+  }
+  
+  .main-navbar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  /* Mobile nav actions container */
+  .mobile-nav-actions {
+    order: 3;
+  }
+  
+  /* Better position for the navbar toggle and country selector on mobile */
+  .navbar-toggler {
+    border: none;
+    padding: 0.25rem 0.5rem;
+    margin-left: 0.5rem;
+  }
+  
+  /* Make navbar container display as flexbox to keep elements in a row */
+  .navbar.main-navbar .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Collapse takes up full width but appears below the header row */
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: inherit;
+    padding: 15px;
+    border-radius: 0 0 8px 8px;
+    z-index: 1000;
+  }
+  
+  .main-navbar.navbar-scrolled {
+    background-color: white;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+
+  .main-navbar .navbar-nav .nav-link {
+    margin: 0 8px;
+    font-size: 1rem;
+  }
+  
+  .btn-primary {
+    font-size: 1rem;
+    padding: 0.5rem 1.2rem;
+  }
+
+  /* Adjust the hero section padding on mobile */
+  .hero-section {
+    padding-top: 100px;
+  }
+  .main-navbar .dropdown-menu {
+    border: none;
+    box-shadow: none;
+    padding-left: 1rem;
+    /* background-color: transparent; */
+  }
+  
+  .main-navbar.navbar-scrolled .dropdown-menu {
+    background-color: transparent;
+  }
+  
+  /* Country dropdown styles for mobile */
+  .mobile-nav-actions .country-dropdown .dropdown-menu {
+    position: absolute;
+    right: 0;
+    left: auto;
+    min-width: 180px;
+    background-color: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+
+  /* Make country text smaller on mobile */
+  .mobile-nav-actions .country-dropdown .text-white {
+    font-size: 0;
+  }
+}
+  /* Show only the flag on very small screens */
+
+   @media (max-width: 767px) {
+ .navbar .nav-right {
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+.mobile-nav-actions .dropdown.country-dropdown.me-3 {
+    display: none;
+}
+.dropdown.ship-now-dropdown ul.dropdown-menu.show {
+    left: -26px;
+    background-color: #fff;
+    padding-left: 0px;
+    padding-top: 15px;
+}
+ul.dropdown-menu.dropdown-menu-end.show {
+    background-color: #fff;
+    top: 30px;
+}
+ul#heroTab {
+    border: none !important;
+    box-shadow: none !important;
+    flex-wrap: nowrap;
+    overflow-y: auto;
+    justify-content: left !important;
+      overflow-y: scroll; /* scrolling still works */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE & Edge */
+}
+.nav-tabs .nav-link{
+      margin: 0px 0px;
+      white-space: nowrap;
+}
+
+ul#heroTab::-webkit-scrollbar{
+
+    display: none; /* Chrome, Safari, Edge */
+
+}
+.nav-tabs .nav-link:hover, .nav-tabs .nav-link:hover, .nav-tabs .nav-link:focus {
+    color: #0E2C53;
+}
+.media-filter-btn .me-2 {
+    margin-right: .1rem !important;
+}
+.media-filter-btn {
+    padding: 11px 8px !important;
+}
+
+   }
+
+   @media (max-width: 432px) {
+    .services-dropdown .service-description{font-size:0px !important;}
+
+a.navbar-brand {
+    width: 26%;
+}
+
+.navbar .container {
+    justify-content: flex-start;
+}
+.navbar button.navbar-toggler {
+    padding: 1px;
+    margin-left: 0px !important;
+}
+
+    
+
+   }
+ 
+  @media (max-width: 360px) {
+    .mobile-nav-actions .country-dropdown .dropdown-toggle img {
+      margin-right: 0;
+    }
+  }
+
+
+/* Scrolled state for dropdown toggle and items */
+.main-navbar.navbar-scrolled .dropdown-toggle::after {
+  color: #0E2C53;
+  display: none;
+}
+
+/* Hide default Bootstrap dropdown arrow */
+.dropdown-toggle::after {
+  display: none !important;
+}
+
+/* Add FontAwesome icon for dropdown */
+.dropdown-toggle::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  content: "\f107"; /* fa-angle-down */
+  margin-left: 8px;
+  font-size: 12px;
+  color: #0E2C53;
+  transition: transform 0.3s ease;
+  position:absolute;
+  right:0px;
+}
+div#navbarNav .dropdown-toggle::before{display:none}
+
+/* Rotate icon when dropdown is open */
+.dropdown-toggle[aria-expanded="true"]::before {
+  transform: rotate(180deg);
+}
+
+/* Icon color when navbar is scrolled */
+.main-navbar.navbar-scrolled .dropdown-toggle::before {
+  color: #16345b;
+}
+
+/* Icon color on hover */
+.main-navbar .dropdown-toggle:hover::before,
+.main-navbar.navbar-scrolled .dropdown-toggle:hover::before {
+  color: #e4002b;
+}
+
+.main-navbar.navbar-scrolled .dropdown-item {
+  color: #16345b;
+}
+
+.main-navbar.navbar-scrolled .dropdown-item:hover {
+  color: #e4002b;
+  background-color: rgba(230, 0, 40, 0.05);
+}
+
+/* Mobile scrolled state specific styles */
+.main-navbar.navbar-scrolled .navbar-toggler-icon {
+  filter: invert(1); /* Make toggle icon dark when navbar is scrolled */
+}
+
+.main-navbar.navbar-scrolled .mobile-nav-actions .dropdown-toggle::after {
+  color: #16345b;
+}

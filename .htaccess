@@ -1,0 +1,14 @@
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to dotfiles (.env, .git, etc.)
+    RewriteRule ^\. - [F,L]
+
+    # Route all requests to the public directory when DocumentRoot is public_html
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>

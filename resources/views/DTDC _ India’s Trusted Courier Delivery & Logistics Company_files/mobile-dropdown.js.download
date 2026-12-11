@@ -1,0 +1,30 @@
+    // Mobile dropdown handling
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle mobile dropdown position
+    const mobileCountryDropdown = document.getElementById('countryDropdownMobile');
+    
+    if (mobileCountryDropdown) {
+        mobileCountryDropdown.addEventListener('click', function(e) {
+            // Prevent default only if we're on mobile
+            if (window.innerWidth < 992) {
+                // Make sure dropdown is positioned correctly relative to the toggle
+                const dropdown = this.nextElementSibling;
+                if (dropdown && dropdown.classList.contains('dropdown-menu')) {
+                    dropdown.style.right = '0';
+                    dropdown.style.left = 'auto';
+                }
+            }
+        });
+    }
+
+    // Adjust navbar collapse behavior on resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 992) {
+            // Remove any inline styles from mobile view
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.style.right = '';
+                menu.style.left = '';
+            });
+        }
+    });
+});

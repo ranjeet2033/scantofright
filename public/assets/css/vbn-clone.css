@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --vbn-dark: #1a1a1a;
+    --vbn-darker: #111111;
+    --vbn-blue: #0d6efd;
+    --vbn-green: #198754;
+    --vbn-gold: #ffc107;
+    --vbn-light-grey: #f8f9fa;
+    --vbn-light-blue: #eef2ff;
+    --vbn-text: #4b5563;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--vbn-text);
+    background: #fff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+h1, h2, h3, h4, h5 { color: var(--vbn-darker); font-weight: 700; margin-top: 0; }
+* { box-sizing: border-box; }
+
+/* HEADER */
+.vbn-topbar {
+    background: var(--vbn-light-grey);
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.vbn-topbar-left { display: flex; gap: 20px; }
+.vbn-header {
+    background: var(--vbn-darker);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.vbn-logo { color: var(--vbn-gold); font-size: 1.5rem; font-weight: 800; }
+.vbn-nav { display: flex; gap: 30px; }
+.vbn-nav a { color: #fff; font-size: 0.95rem; font-weight: 600; }
+.vbn-nav a:hover { color: var(--vbn-gold); }
+.vbn-btn-gold {
+    background: var(--vbn-gold);
+    color: var(--vbn-darker);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* SECTION BASICS */
+.vbn-section { padding: 80px 20px; }
+.vbn-container { max-width: 1200px; margin: 0 auto; }
+.vbn-pill-badge {
+    background: var(--vbn-blue);
+    color: white;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+.vbn-sec-title { font-size: 2.5rem; margin-bottom: 15px; text-align: center; }
+.vbn-sec-subtitle { text-align: center; font-size: 1rem; margin-bottom: 40px; }
+
+/* FOOTER */
+.vbn-footer {
+    background: #222;
+    color: #ccc;
+    padding: 60px 20px 20px;
+}
+.vbn-footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+.vbn-footer-col h4 { color: white; margin-bottom: 20px; font-size: 1.1rem; }
+.vbn-footer-col ul { list-style: none; padding: 0; margin: 0; }
+.vbn-footer-col ul li { margin-bottom: 10px; font-size: 0.9rem; }
+.vbn-footer-col ul li a:hover { color: white; }
+.vbn-footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+/* 1. HERO */
+.vbn-hero {
+    height: 70vh;
+    min-height: 500px;
+    background-image: url('{{ asset('assets/img/scan2freight_enterprise_hero.png') }}'); /* Placeholder for split image */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.vbn-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%);
+}
+.vbn-hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding-left: 50px;
+}
+.vbn-hero-content h1 {
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+.vbn-hero-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+/* 2. ABOUT (Fast, Reliable) */
+.vbn-about-grid {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+.vbn-about-img {
+    flex: 1;
+    position: relative;
+}
+.vbn-about-img img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.vbn-badge-float {
+    position: absolute;
+    top: 20px;
+    right: -20px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-weight: 700;
+    color: var(--vbn-blue);
+}
+.vbn-about-content { flex: 1; }
+.vbn-about-content h2 { font-size: 3rem; line-height: 1.1; margin-bottom: 20px; }
+.vbn-about-content p { margin-bottom: 30px; font-size: 1rem; color: #555; }
+.vbn-feature-card {
+    background: var(--vbn-darker);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.vbn-feature-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 5px;
+    color: var(--vbn-blue);
+}
+
+/* 3. LATEST SERVICES GRID */
+.vbn-services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+.vbn-srv-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.vbn-srv-img {
+    height: 150px;
+    background: #ddd;
+    background-size: cover;
+    background-position: center;
+}
+.vbn-srv-body { padding: 20px; text-align: center; }
+.vbn-srv-body h4 { font-size: 1.1rem; margin-bottom: 15px; }
+.vbn-srv-actions { display: flex; gap: 10px; justify-content: center; }
+.vbn-btn-blue-sm { background: var(--vbn-blue); color: white; padding: 8px 15px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; border: none; }
+.vbn-btn-green-sm { background: var(--vbn-green); color: white; padding: 8px 15px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; border: none; }
+
+/* 4. COMPANY GLIMPSE */
+.vbn-glimpse-sec { background: var(--vbn-light-grey); }
+.vbn-stats-row {
+    display: flex; justify-content: center; gap: 20px; margin-bottom: 50px;
+}
+.vbn-stat-pill {
+    background: white; padding: 15px 30px; border-radius: 50px;
+    font-weight: 700; color: var(--vbn-blue);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.vbn-who-grid { display: flex; gap: 50px; align-items: center; }
+.vbn-who-img { flex: 1; }
+.vbn-who-content { flex: 1; }
+.vbn-who-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+.vbn-who-feat-box {
+    background: white; padding: 15px; border-radius: 10px; text-align: center;
+    font-weight: 600; font-size: 0.9rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.vbn-btn-blue-solid {
+    background: var(--vbn-blue); color: white; padding: 12px 30px;
+    border-radius: 5px; font-weight: 700; border: none;
+}
+
+/* 5. CORE SERVICES (Blue bg) */
+.vbn-core-sec { background: var(--vbn-light-blue); text-align: center; }
+.vbn-core-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+    margin-top: 40px;
+}
+.vbn-core-box {
+    background: white; padding: 40px 20px; border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; align-items: center;
+}
+.vbn-core-icon {
+    width: 60px; height: 60px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.5rem; margin-bottom: 20px;
+}
+
+/* 6. CONTACT SPLIT */
+.vbn-contact-sec { background: var(--vbn-light-grey); }
+.vbn-contact-grid { display: flex; gap: 40px; }
+.vbn-contact-left { flex: 1; background: white; padding: 40px; border-radius: 20px; }
+.vbn-contact-right { flex: 1; background: white; padding: 40px; border-radius: 20px; }
+.vbn-contact-item { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; }
+.vbn-contact-icon {
+    width: 40px; height: 40px; background: var(--vbn-blue); color: white;
+    border-radius: 5px; display: flex; align-items: center; justify-content: center;
+}
+.vbn-form-input {
+    width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 5px;
+    margin-bottom: 15px; font-family: 'Montserrat', sans-serif;
+}
+.vbn-form-btn {
+    width: 100%; padding: 15px; background: var(--vbn-blue); color: white;
+    border: none; border-radius: 5px; font-weight: 700;
+}
+
+/* 7. FAQ */
+.vbn-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+.vbn-faq-pill {
+    background: white; border: 1px solid #eee; padding: 15px 25px;
+    border-radius: 50px; font-weight: 600; color: var(--vbn-blue);
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+/* 8. TESTIMONIALS */
+.vbn-test-sec { background: var(--vbn-light-grey); }
+.vbn-test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.vbn-test-card {
+    background: white; padding: 30px; border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.vbn-stars { color: var(--vbn-gold); margin-bottom: 15px; }
+.vbn-test-user { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+.vbn-test-avatar { width: 40px; height: 40px; border-radius: 50%; background: #ccc; }
+/* HERO BANNER IMPROVEMENTS */
+.vbn-hero {
+    height: 65vh; /* Slightly shorter, more focused */
+    background-image: url('../../assets/img/scan2freight_slider_1.png'); /* Better fallback image */
+}
+.vbn-hero-overlay {
+    background: linear-gradient(90deg, rgba(17,17,17,0.9) 0%, rgba(17,17,17,0.6) 40%, rgba(17,17,17,0.1) 100%); /* Stronger dark fade from left to make text pop */
+}
+.vbn-hero-content {
+    padding-left: 0;
+    margin-left: 20px;
+    border-left: 5px solid var(--vbn-gold); /* Gold accent line matching the theme */
+    padding-left: 30px;
+}
+.vbn-hero-content h1 {
+    font-size: 4rem; /* Larger */
+    line-height: 1.1;
+    margin: 0;
+    text-transform: capitalize;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Crisp shadow */
+}
+.vbn-text-gold {
+    color: var(--vbn-gold);
+}
+.vbn-text-white {
+    color: #ffffff;
+}
+/* HERO CTA BUTTON */
+.vbn-hero-cta {
+    display: inline-block;
+    background: var(--vbn-gold);
+    color: var(--vbn-darker);
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 5px;
+    margin-top: 30px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+}
+.vbn-hero-cta:hover {
+    background: #e0a800;
+    transform: translateY(-2px);
+    color: var(--vbn-darker);
+}
+.vbn-hero-cta i {
+    margin-left: 10px;
+}

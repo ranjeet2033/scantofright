@@ -1,0 +1,82 @@
+// Function to handle navbar background change on scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.querySelector('.main-navbar');
+    const updateBar = document.querySelector('.update-bar');
+    const updateBarHeight = updateBar ? updateBar.offsetHeight : 0;
+    const navbarLogo = document.querySelector('.navbar-brand img');
+    
+    // Store original logo source
+    const originalLogoSrc = navbarLogo ? navbarLogo.getAttribute('src') : '';
+    const colorLogoSrc = ThemeData.logoColorSrc;
+    
+    function handleScroll() {
+        if (window.scrollY > updateBarHeight) {
+            navbar.classList.add('navbar-scrolled');
+            
+            // Change logo to colored version
+            if (navbarLogo) {
+                navbarLogo.setAttribute('src', colorLogoSrc);
+            }
+            
+            // Update dropdown toggle color
+            document.querySelectorAll('.dropdown-toggle::after').forEach(toggle => {
+                toggle.style.color = '#16345b';
+            });
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+            
+            // Change logo back to original
+            if (navbarLogo) {
+                navbarLogo.setAttribute('src', originalLogoSrc);
+            }
+            
+            // Reset dropdown toggle color
+            document.querySelectorAll('.dropdown-toggle::after').forEach(toggle => {
+                toggle.style.color = '#fff';
+            });
+        }
+    }
+    
+    // Initialize dropdown hover functionality for desktop
+    function initializeDropdowns() {
+        if (window.innerWidth >= 992) {
+            const dropdownItems = document.querySelectorAll('.navbar .dropdown');
+            
+            dropdownItems.forEach(item => {
+                let timeout;
+                
+                item.addEventListener('mouseenter', function() {
+                    clearTimeout(timeout);
+                    
+                    // Close any other open dropdowns
+                    document.querySelectorAll('.navbar .dropdown-menu.show')
+                        .forEach(menu => {
+                            if (menu !== this.querySelector('.dropdown-menu')) {
+                                menu.classList.remove('show');
+                            }
+                        });
+                    
+                    // Open this dropdown
+                    const dropdownMenu = this.querySelector('.dropdown-menu');
+                    dropdownMenu.classList.add('show');
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    timeout = setTimeout(() => {
+                        this.querySelector('.dropdown-menu').classList.remove('show');
+                    }, 200);
+                });
+            });
+        }
+    }
+    
+    // Initial check
+    handleScroll();
+    initializeDropdowns();
+    
+    // Add scroll event listener
+    window.addEventListener('scroll', handleScroll);
+    
+    // Update on window resize
+    window.addEventListener('resize', initializeDropdowns);
+});

@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<!-- saved from url=(0024)https://www.scan2freight.com/in/ -->
+<html lang="en" prefix="og: https://ogp.me/ns#"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     
+    
+    <!-- <meta name="description" content=""> -->
+    <!-- <title></title> -->
+    <!-- Slick Slider CSS - Updated to latest version -->
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/slick.css">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/theme') }}/slick-theme.css">
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+       <link rel="alternate" hreflang="en-in" href="{{ route('home') }}">
+<link rel="alternate" hreflang="x-default" href="{{ route('home') }}">
+    
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar-scroll.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/media-tabs.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/awards-media-tabs.css') }}"> -->
+    <link rel="stylesheet" href="{{ asset('assets/theme/styles.css') }}?v={{ filemtime(public_path('assets/theme/styles.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/theme/navbar-scroll.css') }}?v={{ filemtime(public_path('assets/theme/navbar-scroll.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/theme/custom-overrides.css') }}?v={{ filemtime(public_path('assets/theme/custom-overrides.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
+    <!-- <link rel="stylesheet" href="https://www.scan2freight.com/wp-content/themes/scan2freight-theme/assets/css/india/media-tabs.css"> -->
+    <!-- <link rel="stylesheet" href="https://www.scan2freight.com/wp-content/themes/scan2freight-theme/assets/css/india/awards-media-tabs.css"> -->
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/partners-slider.css">
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/service-tabs-fix.css">
+    <!-- <link rel="stylesheet" href="https://www.scan2freight.com/wp-content/themes/scan2freight-theme/assets/css/india/ship-now-dropdown.css"> -->
+
+    <script type="text/javascript" async="" src="{{ asset('assets/theme') }}/js"></script><script async="" src="{{ asset('assets/theme') }}/gtm.js.download"></script><script src="{{ asset('assets/theme') }}/lottie.min.js.download"></script>
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/owl.carousel.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/owl.theme.default.min.css">
+    <!-- AOS Animation CSS -->
+    <link rel="stylesheet" href="{{ asset('assets/theme') }}/aos.css">
+    <script src="{{ asset('assets/theme') }}/lottie.min.js.download"></script>
+    
+<!--     
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"></script> -->
+    <!-- <link rel="stylesheet" href="{{ asset('assets/theme') }}/navbar-scroll.css"> -->
+    <!-- <link rel="stylesheet" href="https://www.scan2freight.com/wp-content/themes/scan2freight-theme/assets/css/india/media-tabs.css">
+    <link rel="stylesheet" href="https://www.scan2freight.com/wp-content/themes/scan2freight-theme/assets/css/india/awards-media-tabs.css">
+    <link rel="stylesheet" href="https://www.scan2freight.com/wp-content/themes/scan2freight-theme/assets/css/india/board.css"> -->
+<!-- 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"> -->
+
+    <script>
+    window.ThemeData = {
+        logoColorSrc: ''
+    };
+    </script>
+
+    <!-- Auto-close navbar when clicking outside script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Close any open navbar when clicking outside of it
+        document.addEventListener('click', function(event) {
+            // Handle all instances of navbar collapse elements
+            const navbarCollapses = document.querySelectorAll('.navbar-collapse');
+            const navbarTogglers = document.querySelectorAll('.navbar-toggler');
+            
+            // Process each navbar collapse
+            navbarCollapses.forEach(function(collapse) {
+                // Skip if this collapse isn't showing
+                if (!collapse.classList.contains('show')) return;
+                
+                // Find the toggler for this specific collapse
+                let matchingToggler = null;
+                navbarTogglers.forEach(function(toggler) {
+                    const targetId = toggler.getAttribute('data-bs-target');
+                    if (targetId && targetId === '#' + collapse.id) {
+                        matchingToggler = toggler;
+                    }
+                });
+                
+                // If no matching toggler found, use any available toggler
+                if (!matchingToggler && navbarTogglers.length > 0) {
+                    matchingToggler = navbarTogglers[0];
+                }
+                
+                // Check if the click was outside both the navbar collapse and toggler
+                let clickedOutside = true;
+                
+                // Check if clicked inside the collapse
+                if (collapse.contains(event.target)) {
+                    clickedOutside = false;
+                }
+                
+                // Check if clicked on the toggler
+                if (matchingToggler && matchingToggler.contains(event.target)) {
+                    clickedOutside = false;
+                }
+                
+                // If clicked outside, close the navbar
+                if (clickedOutside) {
+                    // Try to use Bootstrap's Collapse API
+                    if (typeof bootstrap !== 'undefined') {
+                        try {
+                            const bsCollapse = bootstrap.Collapse.getInstance(collapse);
+                            if (bsCollapse) {
+                                bsCollapse.hide();
+                            } else {
+                                // If no instance exists, create one and hide it
+                                new bootstrap.Collapse(collapse, { toggle: false }).hide();
+                            }
+                        } catch(e) {
+                            // Fallback if Bootstrap API fails
+                            collapse.classList.remove('show');
+                            if (matchingToggler) {
+                                matchingToggler.classList.add('collapsed');
+                                matchingToggler.setAttribute('aria-expanded', 'false');
+                            }
+                        }
+                    } else {
+                        // Fallback if Bootstrap JS API isn't available
+                        collapse.classList.remove('show');
+                        if (matchingToggler) {
+                            matchingToggler.classList.add('collapsed');
+                            matchingToggler.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                }
+            });
+        });
+    });
+    </script>
+
+    <!-- Analytics disabled locally --><style>button.termly-styles-root-b60a7d{background:rgba(0,0,0,0) url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTAiIGhlaWdodD0iOTAiIHZpZXdCb3g9IjAgMCA5MCA5MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMF9kXzcwOTU4XzE1Mzc1NikiPgogICAgPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjFfZF83MDk1OF8xNTM3NTYpIj4KICAgICAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSIyNSIgZmlsbD0iIzQ2NzJGRiIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTQ1IDI4QzQ3LjAyMzcgMjggNDguOTY0NiAyOC4zNTQyIDUwLjc2NDYgMjkuMDAyOUM1MC4yOTAzIDI5LjUzMzUgNTAgMzAuMjMyMiA1MCAzMUM1MCAzMi42NTY5IDUxLjM0MzEgMzQgNTMgMzRDNTMuMTc2MyAzNCA1My4zNDg3IDMzLjk4MzMgNTMuNTE2NiAzMy45NTQxQzUzLjE4MzUgMzQuNzM1OSA1MyAzNS41OTY2IDUzIDM2LjVDNTMgNDAuMDg5OSA1NS45MTAxIDQzIDU5LjUgNDNDNjAuMzE5NiA0MyA2MS4xMDMgNDIuODQ2MiA2MS44MjUyIDQyLjU2OTNDNjEuOTM4OSA0My4zNjMzIDYyIDQ0LjE3NDYgNjIgNDVDNjIgNTQuMzg4OCA1NC4zODg4IDYyIDQ1IDYyQzM1LjYxMTIgNjIgMjggNTQuMzg4OCAyOCA0NUMyOCAzNS42MTEyIDM1LjYxMTIgMjggNDUgMjhaIiBmaWxsPSJ3aGl0ZSIvPgogICAgPHBhdGggZD0iTTQ4LjA3OTEgNDEuNzg0Mkg1MS4wMjQ0TDQxLjE4MjYgNTUuNTY3NFYzNy4xODk1SDUxLjM2MDRMNDguMDc5MSA0MS43ODQyWiIgZmlsbD0iIzQ2NzJGRiIvPgogICAgPGNpcmNsZSBjeD0iNTguNjMxNiIgY3k9IjM2LjYzMTUiIHI9IjIiIHRyYW5zZm9ybT0icm90YXRlKC0yMy40OTY4IDU4LjYzMTYgMzYuNjMxNSkiIGZpbGw9IndoaXRlIi8+CiAgICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjMyIiByPSIxIiBmaWxsPSJ3aGl0ZSIvPgogIDwvZz4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9ImZpbHRlcjBfZF83MDk1OF8xNTM3NTYiIHg9IjEwIiB5PSIxNCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjcwIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CiAgICAgIDxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CiAgICAgIDxmZUNvbG9yTWF0cml4IGluPSJTb3VyY2VBbHBoYSIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDEyNyAwIiByZXN1bHQ9ImhhcmRBbHBoYSIvPgogICAgICA8ZmVPZmZzZXQgZHk9IjQiLz4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIvPgogICAgICA8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJvdXQiLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMC4xNTI5NDEgMCAwIDAgMCAwLjE2NDcwNiAwIDAgMCAwIDAuMjM1Mjk0IDAgMCAwIDAuMTUgMCIvPgogICAgICA8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9ImVmZmVjdDFfZHJvcFNoYWRvd183MDk1OF8xNTM3NTYiLz4KICAgICAgPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJlZmZlY3QxX2Ryb3BTaGFkb3dfNzA5NThfMTUzNzU2IiByZXN1bHQ9InNoYXBlIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+Cjwvc3ZnPgo=) no-repeat center/100%;border:0;bottom:1rem;cursor:pointer;display:none;filter:drop-shadow(0 4px 10px rgba(39, 42, 60, 0.15));height:60px;left:1rem;overflow:visible;position:absolute;width:60px;z-index:var(--termly-z-index)}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL3NyYy9jb21wb25lbnRzL1Jlc291cmNlQmxvY2tlci9GbG9hdGluZ1ByZWZlcmVuY2VzQnV0dG9uL3N0eWxlcy5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQVNBLGlDQUNFLHNGQUFBLENBQ0EsUUFBQSxDQUNBLFdBQUEsQ0FDQSxjQUFBLENBQ0EsWUFBQSxDQUNBLHFEQUFBLENBQ0EsV0FBQSxDQUNBLFNBQUEsQ0FDQSxnQkFBQSxDQUNBLGlCQUFBLENBQ0EsVUFBQSxDQUNBLDZCQUFBIiwic291cmNlc0NvbnRlbnQiOlsiLy8gT3JkaW5hcmlseSwgd2UgZG9uJ3Qgd2FudCB0byB1c2UgdGFnIG5hbWVzIGluIG91ciBzdHlsZXMgYmVjYXVzZSBpdCBjYXVzZXNcbi8vIHByb2JsZW1zIHdpdGggY2FzY2FkaW5nIGFuZCBmb3JjZXMgZ3Jvc3MgYmVoYXZpb3IgbGlrZSBuZXN0ZWQgc2VsZWN0b3JzIGFuZFxuLy8gIWltcG9ydGFudC4gQnV0IGluIHRoaXMgY2FzZSwgd2UncmUgZW1iZWRkaW5nIG9uIGNsaWVudCB3ZWJzaXRlcyBhbmQgdGhleVxuLy8gb2Z0ZW4gdGltZXMgaGF2ZSBDU1MgcnVsZXMgdGhhdCBzZXQgc3R5bGVzIG9uIHRhZyBuYW1lcyBvciBldmVuIG9uIGF0dHJpYnV0ZXNcbi8vIChzZWUgVEVSLTE3OTQ4IGZvciBpbnN0YW5jZSkuIEluIG9yZGVyIHRvIHNpZGVzdGVwIHRob3NlIGlzc3VlcyBhbmQgdG8gYXZvaWRcbi8vIHRoZSB1c2Ugb2YgIWltcG9ydGFudCwgSSdtIGluY2x1ZGluZyB0aGUgdGFnIG5hbWUgaGVyZS4gSSBoYXRlIGl0LCBidXQgc2luY2Vcbi8vIHdlIGhhdmUgbm8gY29udHJvbCBvdmVyIHRoZSBob3N0IHNpdGUncyBzdHlsZXMsIHRoaXMgaXMgcHJldHR5IG11Y2ggYWxsIHdlXG4vLyBjYW4gZG8uXG4vL1xuYnV0dG9uLnJvb3Qge1xuICBiYWNrZ3JvdW5kOiB0cmFuc3BhcmVudCB1cmwoLi9pbWcvdGVybWx5LWNvb2tpZS5zdmcpIG5vLXJlcGVhdCBjZW50ZXIvMTAwJTtcbiAgYm9yZGVyOiAwO1xuICBib3R0b206IDFyZW07XG4gIGN1cnNvcjogcG9pbnRlcjtcbiAgZGlzcGxheTogbm9uZTtcbiAgZmlsdGVyOiBkcm9wLXNoYWRvdygwIDRweCAxMHB4IHJnYmEoMzksIDQyLCA2MCwgMC4xNSkpO1xuICBoZWlnaHQ6IDYwcHg7XG4gIGxlZnQ6IDFyZW07XG4gIG92ZXJmbG93OiB2aXNpYmxlO1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHdpZHRoOiA2MHB4O1xuICB6LWluZGV4OiB2YXIoLS10ZXJtbHktei1pbmRleCk7XG59XG4iXSwic291cmNlUm9vdCI6IiJ9 */</style><style id="_goober"> @keyframes go2264125279{from{transform:scale(0) rotate(45deg);opacity:0;}to{transform:scale(1) rotate(45deg);opacity:1;}}@keyframes go3020080000{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}@keyframes go463499852{from{transform:scale(0) rotate(90deg);opacity:0;}to{transform:scale(1) rotate(90deg);opacity:1;}}@keyframes go1268368563{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}@keyframes go1310225428{from{transform:scale(0) rotate(45deg);opacity:0;}to{transform:scale(1) rotate(45deg);opacity:1;}}@keyframes go651618207{0%{height:0;width:0;opacity:0;}40%{height:0;width:6px;opacity:1;}100%{opacity:1;height:10px;}}@keyframes go901347462{from{transform:scale(0.6);opacity:0.4;}to{transform:scale(1);opacity:1;}}.go4109123758{z-index:9999;}.go4109123758 > *{pointer-events:auto;}</style><style>.termly-styles-root-c36810{display:flex;align-items:center;gap:.75rem;background:#003afa;color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:15px;padding:1rem;border-radius:5px;box-shadow:0px 4px 10px rgba(0,50,123,.1);max-width:500px;min-width:300px}.termly-styles-icon-f711e2{flex-shrink:0;display:flex;align-items:center;justify-content:center}.termly-styles-message-ea3e0e{flex:1;line-height:1.5}.termly-styles-link-b46a41{color:#fff;text-decoration:none;margin-left:.25rem;display:inline-flex;align-items:center;justify-content:center}.termly-styles-questionMark-e58ee5{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:50%;color:#000;font-weight:bold;font-size:.875rem;line-height:1}.termly-styles-closeButton-b843e0{background:none;border:none;color:#fff;cursor:pointer;font-size:1.5rem;line-height:1;padding:0;width:1.5rem;height:1.5rem;display:flex;align-items:center;justify-content:center;opacity:.7;transition:opacity .2s}.termly-styles-closeButton-b843e0:hover{opacity:1}.termly-styles-closeButton-b843e0:focus{outline:2px solid #fff;outline-offset:2px}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL3NyYy9jb21wb25lbnRzL1Jlc291cmNlQmxvY2tlckFwcC9HUENIYW5kbGVyL0dQQ05vdGlmaWNhdGlvbi9zdHlsZXMuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQSwyQkFDRSxZQUFBLENBQ0Esa0JBQUEsQ0FDQSxVQUFBLENBQ0Esa0JBQUEsQ0FDQSxVQUFBLENBQ0Esc0NBQUEsQ0FDQSxjQUFBLENBQ0EsWUFBQSxDQUNBLGlCQUFBLENBQ0EseUNBQUEsQ0FDQSxlQUFBLENBQ0EsZUFBQSxDQUdGLDJCQUNFLGFBQUEsQ0FDQSxZQUFBLENBQ0Esa0JBQUEsQ0FDQSxzQkFBQSxDQUdGLDhCQUNFLE1BQUEsQ0FDQSxlQUFBLENBR0YsMkJBQ0UsVUFBQSxDQUNBLG9CQUFBLENBQ0Esa0JBQUEsQ0FDQSxtQkFBQSxDQUNBLGtCQUFBLENBQ0Esc0JBQUEsQ0FHRixtQ0FDRSxtQkFBQSxDQUNBLGtCQUFBLENBQ0Esc0JBQUEsQ0FDQSxVQUFBLENBQ0EsV0FBQSxDQUNBLGVBQUEsQ0FDQSxpQkFBQSxDQUNBLFVBQUEsQ0FDQSxnQkFBQSxDQUNBLGlCQUFBLENBQ0EsYUFBQSxDQUdGLGtDQUNFLGVBQUEsQ0FDQSxXQUFBLENBQ0EsVUFBQSxDQUNBLGNBQUEsQ0FDQSxnQkFBQSxDQUNBLGFBQUEsQ0FDQSxTQUFBLENBQ0EsWUFBQSxDQUNBLGFBQUEsQ0FDQSxZQUFBLENBQ0Esa0JBQUEsQ0FDQSxzQkFBQSxDQUNBLFVBQUEsQ0FDQSxzQkFBQSxDQUVBLHdDQUNFLFNBQUEsQ0FHRix3Q0FDRSxzQkFBQSxDQUNBLGtCQUFBIiwic291cmNlc0NvbnRlbnQiOlsiLnJvb3Qge1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBnYXA6IDAuNzVyZW07XG4gIGJhY2tncm91bmQ6ICMwMDNBRkE7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgZm9udC1mYW1pbHk6IEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWY7XG4gIGZvbnQtc2l6ZTogMTVweDtcbiAgcGFkZGluZzogMXJlbTtcbiAgYm9yZGVyLXJhZGl1czogNXB4O1xuICBib3gtc2hhZG93OiAwcHggNHB4IDEwcHggcmdiYSgwLCA1MCwgMTIzLCAwLjEpO1xuICBtYXgtd2lkdGg6IDUwMHB4O1xuICBtaW4td2lkdGg6IDMwMHB4O1xufVxuXG4uaWNvbiB7XG4gIGZsZXgtc2hyaW5rOiAwO1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbn1cblxuLm1lc3NhZ2Uge1xuICBmbGV4OiAxO1xuICBsaW5lLWhlaWdodDogMS41O1xufVxuXG4ubGluayB7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgdGV4dC1kZWNvcmF0aW9uOiBub25lO1xuICBtYXJnaW4tbGVmdDogMC4yNXJlbTtcbiAgZGlzcGxheTogaW5saW5lLWZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xufVxuXG4ucXVlc3Rpb25NYXJrIHtcbiAgZGlzcGxheTogaW5saW5lLWZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICB3aWR0aDogMjBweDtcbiAgaGVpZ2h0OiAyMHB4O1xuICBiYWNrZ3JvdW5kOiB3aGl0ZTtcbiAgYm9yZGVyLXJhZGl1czogNTAlO1xuICBjb2xvcjogYmxhY2s7XG4gIGZvbnQtd2VpZ2h0OiBib2xkO1xuICBmb250LXNpemU6IDAuODc1cmVtO1xuICBsaW5lLWhlaWdodDogMTtcbn1cblxuLmNsb3NlQnV0dG9uIHtcbiAgYmFja2dyb3VuZDogbm9uZTtcbiAgYm9yZGVyOiBub25lO1xuICBjb2xvcjogd2hpdGU7XG4gIGN1cnNvcjogcG9pbnRlcjtcbiAgZm9udC1zaXplOiAxLjVyZW07XG4gIGxpbmUtaGVpZ2h0OiAxO1xuICBwYWRkaW5nOiAwO1xuICB3aWR0aDogMS41cmVtO1xuICBoZWlnaHQ6IDEuNXJlbTtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIG9wYWNpdHk6IDAuNztcbiAgdHJhbnNpdGlvbjogb3BhY2l0eSAwLjJzO1xuXG4gICY6aG92ZXIge1xuICAgIG9wYWNpdHk6IDE7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAycHggc29saWQgd2hpdGU7XG4gICAgb3V0bGluZS1vZmZzZXQ6IDJweDtcbiAgfVxufVxuIl0sInNvdXJjZVJvb3QiOiIifQ== */</style><style>.termly-styles-module-primary-c223ae{color:#4672ff}.termly-styles-module-secondary-b4b905{color:#00c999}.termly-styles-module-dangerous-be20a5{color:#ed7474}.termly-styles-module-root-aecb0e{font-size:.875em;font-family:Roboto,"Open Sans",Helvetica,Arial}.termly-styles-module-root-aecb0e.termly-styles-module-disabled-e3ea5b{opacity:.5;cursor:not-allowed}.termly-styles-module-root-aecb0e:not(.termly-styles-module-disabled-e3ea5b){cursor:pointer}.termly-styles-module-outline-fc7224{border-width:1px;border-radius:3px;border-style:solid;background:#fff;padding:.625em 2em}.termly-styles-module-outline-fc7224.termly-styles-module-primary-c223ae{border-color:#4672ff}.termly-styles-module-outline-fc7224.termly-styles-module-secondary-b4b905{border-color:#00c999}.termly-styles-module-outline-fc7224.termly-styles-module-dangerous-be20a5{border-color:#ed7474}.termly-styles-module-solid-aab01d{border-width:1px;border-radius:3px;border-style:solid;color:#fff;padding:.625em 2em}.termly-styles-module-solid-aab01d.termly-styles-module-primary-c223ae{border-color:#4672ff;background:#4672ff}.termly-styles-module-solid-aab01d.termly-styles-module-secondary-b4b905{border-color:#00c999;background:#00c999}.termly-styles-module-solid-aab01d.termly-styles-module-dangerous-be20a5{border-color:#ed7474;background:#ed7474}.termly-styles-module-text-f75ba3{border:none;background:rgba(0,0,0,0);padding:0}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uLy4uLy4uLy55YXJuL19fdmlydHVhbF9fL0B0ZXJtbHktcmVhY3QtY29tcG9uZW50cy12aXJ0dWFsLWYzMDc0ODczYWYvMC9jYWNoZS9AdGVybWx5LXJlYWN0LWNvbXBvbmVudHMtbnBtLTMuMTAuMy1lZDZlNzU5ZmI3LWQ3ZTY3ZGJjMGYuemlwL25vZGVfbW9kdWxlcy9AdGVybWx5L3JlYWN0LWNvbXBvbmVudHMvc3JjL2NvbXBvbmVudHMvQnV0dG9uL3N0eWxlcy5tb2R1bGUuc2FzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFJQSxxQ0FDRSxhQUxlLENBTWpCLHVDQUNFLGFBTmlCLENBT25CLHVDQUNFLGFBUGMsQ0FTaEIsa0NBQ0UsZ0JBQUEsQ0FDQSw4Q0FBQSxDQUNBLHVFQUNFLFVBQUEsQ0FDQSxrQkFBQSxDQUNGLDZFQUNFLGNBQUEsQ0FFSixxQ0FDRSxnQkFBQSxDQUNBLGlCQUFBLENBQ0Esa0JBQUEsQ0FDQSxlQUFBLENBQ0Esa0JBQUEsQ0FDQSx5RUFDRSxvQkEzQmEsQ0E0QmYsMkVBQ0Usb0JBNUJlLENBNkJqQiwyRUFDRSxvQkE3QlksQ0ErQmhCLG1DQUNFLGdCQUFBLENBQ0EsaUJBQUEsQ0FDQSxrQkFBQSxDQUNBLFVBQUEsQ0FDQSxrQkFBQSxDQUNBLHVFQUNFLG9CQXhDYSxDQXlDYixrQkF6Q2EsQ0EwQ2YseUVBQ0Usb0JBMUNlLENBMkNmLGtCQTNDZSxDQTRDakIseUVBQ0Usb0JBNUNZLENBNkNaLGtCQTdDWSxDQStDaEIsa0NBQ0UsV0FBQSxDQUNBLHdCQUFBLENBQ0EsU0FBQSIsInNvdXJjZXNDb250ZW50IjpbIiRjb2xvci0tcHJpbWFyeTogIzQ2NzJmZlxuJGNvbG9yLS1zZWNvbmRhcnk6ICMwMGM5OTlcbiRjb2xvci0tZGFuZ2VyOiAjZWQ3NDc0XG5cbi5wcmltYXJ5XG4gIGNvbG9yOiAkY29sb3ItLXByaW1hcnlcbi5zZWNvbmRhcnlcbiAgY29sb3I6ICRjb2xvci0tc2Vjb25kYXJ5XG4uZGFuZ2Vyb3VzXG4gIGNvbG9yOiAkY29sb3ItLWRhbmdlclxuXG4ucm9vdFxuICBmb250LXNpemU6IDAuODc1ZW1cbiAgZm9udC1mYW1pbHk6IFJvYm90bywgXCJPcGVuIFNhbnNcIiwgSGVsdmV0aWNhLCBBcmlhbFxuICAmLmRpc2FibGVkXG4gICAgb3BhY2l0eTogMC41XG4gICAgY3Vyc29yOiBub3QtYWxsb3dlZFxuICAmOm5vdCguZGlzYWJsZWQpXG4gICAgY3Vyc29yOiBwb2ludGVyXG5cbi5vdXRsaW5lXG4gIGJvcmRlci13aWR0aDogMXB4XG4gIGJvcmRlci1yYWRpdXM6IDNweFxuICBib3JkZXItc3R5bGU6IHNvbGlkXG4gIGJhY2tncm91bmQ6ICNmZmZcbiAgcGFkZGluZzogMC42MjVlbSAyZW1cbiAgJi5wcmltYXJ5XG4gICAgYm9yZGVyLWNvbG9yOiAkY29sb3ItLXByaW1hcnlcbiAgJi5zZWNvbmRhcnlcbiAgICBib3JkZXItY29sb3I6ICRjb2xvci0tc2Vjb25kYXJ5XG4gICYuZGFuZ2Vyb3VzXG4gICAgYm9yZGVyLWNvbG9yOiAkY29sb3ItLWRhbmdlclxuXG4uc29saWRcbiAgYm9yZGVyLXdpZHRoOiAxcHhcbiAgYm9yZGVyLXJhZGl1czogM3B4XG4gIGJvcmRlci1zdHlsZTogc29saWRcbiAgY29sb3I6ICNmZmZcbiAgcGFkZGluZzogMC42MjVlbSAyZW1cbiAgJi5wcmltYXJ5XG4gICAgYm9yZGVyLWNvbG9yOiAkY29sb3ItLXByaW1hcnlcbiAgICBiYWNrZ3JvdW5kOiAkY29sb3ItLXByaW1hcnlcbiAgJi5zZWNvbmRhcnlcbiAgICBib3JkZXItY29sb3I6ICRjb2xvci0tc2Vjb25kYXJ5XG4gICAgYmFja2dyb3VuZDogJGNvbG9yLS1zZWNvbmRhcnlcbiAgJi5kYW5nZXJvdXNcbiAgICBib3JkZXItY29sb3I6ICRjb2xvci0tZGFuZ2VyXG4gICAgYmFja2dyb3VuZDogJGNvbG9yLS1kYW5nZXJcblxuLnRleHRcbiAgYm9yZGVyOiBub25lXG4gIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50XG4gIHBhZGRpbmc6IDBcbiJdLCJzb3VyY2VSb290IjoiIn0= */</style><style>.termly-styles-module-root-aef0a2{display:flex;font-family:Roboto,"Open Sans",Helvetica,Arial;gap:8px}.termly-styles-module-root-aef0a2.termly-styles-module-disabled-a839ea{cursor:not-allowed;opacity:.5}.termly-styles-module-root-aef0a2:not(.termly-styles-module-disabled-a839ea){cursor:pointer}.termly-styles-module-checkbox-c3023c{background-color:#fff;width:18px;height:18px;border:solid 1px #e1e3e6;border-radius:3px;display:flex;flex:0 0 18px;background-repeat:no-repeat;background-position:center}.termly-styles-module-checkbox-c3023c.termly-styles-module-checked-aa9668{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSI5IiB2aWV3Qm94PSIwIDAgMTIgOSI+CiAgICA8cGF0aCBmaWxsPSIjMDAzQUZBIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02IDE5di0zSDR2NWgxMHYtMkg2eiIgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1IC0xMC42MDcgMTQuNjIxKSIvPgo8L3N2Zz4K)}.termly-styles-module-checkbox-c3023c.termly-styles-module-indeterminate-a7e282{background-image:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iMiIgdmlld0JveD0iMCAwIDEwIDIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xMCAtOC43NDIyOGUtMDdMMTAgMkwxLjc0ODQ2ZS0wNyAyTDAgMEwxMCAtOC43NDIyOGUtMDdaIiBmaWxsPSIjMDAzQUZBIi8+Cjwvc3ZnPgo=)}.termly-styles-module-input-e009d9{display:none}.termly-styles-module-label-bfef05{display:flex;align-items:center;min-width:0}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uLy4uLy4uLy55YXJuL19fdmlydHVhbF9fL0B0ZXJtbHktcmVhY3QtY29tcG9uZW50cy12aXJ0dWFsLWYzMDc0ODczYWYvMC9jYWNoZS9AdGVybWx5LXJlYWN0LWNvbXBvbmVudHMtbnBtLTMuMTAuMy1lZDZlNzU5ZmI3LWQ3ZTY3ZGJjMGYuemlwL25vZGVfbW9kdWxlcy9AdGVybWx5L3JlYWN0LWNvbXBvbmVudHMvc3JjL2NvbXBvbmVudHMvQ2hlY2tib3gvc3R5bGVzLm1vZHVsZS5zYXNzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUdBLGtDQUNFLFlBQUEsQ0FDQSw4Q0FBQSxDQUNBLE9BQUEsQ0FDQSx1RUFDRSxrQkFBQSxDQUNBLFVBQUEsQ0FDRiw2RUFDRSxjQUFBLENBRUosc0NBQ0UscUJBQUEsQ0FDQSxVQWZPLENBZ0JQLFdBaEJPLENBaUJQLHdCQUFBLENBQ0EsaUJBQUEsQ0FDQSxZQUFBLENBQ0EsYUFBQSxDQUNBLDJCQUFBLENBQ0EsMEJBQUEsQ0FDQSwwRUFDRSx3REFBQSxDQUNGLGdGQUNFLHdEQUFBLENBRUosbUNBQ0UsWUFBQSxDQUVGLG1DQUNFLFlBQUEsQ0FDQSxrQkFBQSxDQUVBLFdBQUEiLCJzb3VyY2VzQ29udGVudCI6WyIkaGVpZ2h0OiAxOHB4XG4kd2lkdGg6ICRoZWlnaHRcblxuLnJvb3RcbiAgZGlzcGxheTogZmxleFxuICBmb250LWZhbWlseTogUm9ib3RvLCAnT3BlbiBTYW5zJywgSGVsdmV0aWNhLCBBcmlhbFxuICBnYXA6IDhweFxuICAmLmRpc2FibGVkXG4gICAgY3Vyc29yOiBub3QtYWxsb3dlZFxuICAgIG9wYWNpdHk6IDAuNVxuICAmOm5vdCguZGlzYWJsZWQpXG4gICAgY3Vyc29yOiBwb2ludGVyXG5cbi5jaGVja2JveFxuICBiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmXG4gIHdpZHRoOiAkaGVpZ2h0XG4gIGhlaWdodDogJHdpZHRoXG4gIGJvcmRlcjogc29saWQgMXB4ICNlMWUzZTZcbiAgYm9yZGVyLXJhZGl1czogM3B4XG4gIGRpc3BsYXk6IGZsZXhcbiAgZmxleDogMCAwICR3aWR0aFxuICBiYWNrZ3JvdW5kLXJlcGVhdDogbm8tcmVwZWF0XG4gIGJhY2tncm91bmQtcG9zaXRpb246IGNlbnRlclxuICAmLmNoZWNrZWRcbiAgICBiYWNrZ3JvdW5kLWltYWdlOiB1cmwoLi9pbWcvY2hlY2ttYXJrLnN2ZylcbiAgJi5pbmRldGVybWluYXRlXG4gICAgYmFja2dyb3VuZC1pbWFnZTogdXJsKC4vaW1nL2luZGV0ZXJtaW5hdGUuc3ZnKVxuXG4uaW5wdXRcbiAgZGlzcGxheTogbm9uZVxuXG4ubGFiZWxcbiAgZGlzcGxheTogZmxleFxuICBhbGlnbi1pdGVtczogY2VudGVyXG4gIC8vIE5lY2Vzc2FyeSB0byBnZXQgZWxpc2lvbiB3b3JraW5nXG4gIG1pbi13aWR0aDogMFxuIl0sInNvdXJjZVJvb3QiOiIifQ== */</style><style>.termly-styles-module-root-db581f{border-radius:3px;border:1px solid #ced4da;color:#363840;font-size:inherit;line-height:1.429;padding:.714em 1.0714em}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uLy4uLy4uLy55YXJuL19fdmlydHVhbF9fL0B0ZXJtbHktcmVhY3QtY29tcG9uZW50cy12aXJ0dWFsLWYzMDc0ODczYWYvMC9jYWNoZS9AdGVybWx5LXJlYWN0LWNvbXBvbmVudHMtbnBtLTMuMTAuMy1lZDZlNzU5ZmI3LWQ3ZTY3ZGJjMGYuemlwL25vZGVfbW9kdWxlcy9AdGVybWx5L3JlYWN0LWNvbXBvbmVudHMvc3JjL2NvbXBvbmVudHMvSW5wdXQvc3R5bGVzLm1vZHVsZS5zYXNzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLGtDQUNFLGlCQUFBLENBQ0Esd0JBQUEsQ0FDQSxhQUFBLENBQ0EsaUJBQUEsQ0FDQSxpQkFBQSxDQUNBLHVCQUFBIiwic291cmNlc0NvbnRlbnQiOlsiLnJvb3RcbiAgYm9yZGVyLXJhZGl1czogM3B4XG4gIGJvcmRlcjogMXB4IHNvbGlkICNjZWQ0ZGFcbiAgY29sb3I6ICMzNjM4NDBcbiAgZm9udC1zaXplOiBpbmhlcml0XG4gIGxpbmUtaGVpZ2h0OiAxLjQyOVxuICBwYWRkaW5nOiAwLjcxNGVtIDEuMDcxNGVtXG5cbiJdLCJzb3VyY2VSb290IjoiIn0= */</style><style>.termly-styles-module-root-b65dea{height:100%}.termly-styles-module-spinner-cf4f35{animation:termly-styles-module-rotate-f68cf1 2s linear infinite;z-index:2;position:relative;width:100%;height:100%;display:flex}.termly-styles-module-spinner-cf4f35 .termly-styles-module-path-e6874b{stroke:var(--loading-circle-color, hsl(210, 70%, 75%));stroke-linecap:round;animation:termly-styles-module-dash-e05a10 1.5s ease-in-out infinite}@keyframes termly-styles-module-rotate-f68cf1{100%{transform:rotate(360deg)}}@keyframes termly-styles-module-dash-e05a10{0%{stroke-dasharray:1,150;stroke-dashoffset:0}50%{stroke-dasharray:90,150;stroke-dashoffset:-35}100%{stroke-dasharray:90,150;stroke-dashoffset:-124}}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uLy4uLy4uLy55YXJuL19fdmlydHVhbF9fL0B0ZXJtbHktcmVhY3QtY29tcG9uZW50cy12aXJ0dWFsLWYzMDc0ODczYWYvMC9jYWNoZS9AdGVybWx5LXJlYWN0LWNvbXBvbmVudHMtbnBtLTMuMTAuMy1lZDZlNzU5ZmI3LWQ3ZTY3ZGJjMGYuemlwL25vZGVfbW9kdWxlcy9AdGVybWx5L3JlYWN0LWNvbXBvbmVudHMvc3JjL2NvbXBvbmVudHMvTG9hZGluZy9zdHlsZXMubW9kdWxlLnNhc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsa0NBQ0UsV0FBQSxDQUVGLHFDQUNFLCtEQUFBLENBQ0EsU0FBQSxDQUNBLGlCQUFBLENBQ0EsVUFBQSxDQUNBLFdBQUEsQ0FDQSxZQUFBLENBQ0EsdUVBQ0Usc0RBQUEsQ0FDQSxvQkFBQSxDQUNBLG9FQUFBLENBRUosOENBQ0UsS0FDRSx3QkFBQSxDQUFBLENBRUosNENBQ0UsR0FDRSxzQkFBQSxDQUNBLG1CQUFBLENBRUYsSUFDRSx1QkFBQSxDQUNBLHFCQUFBLENBRUYsS0FDRSx1QkFBQSxDQUNBLHNCQUFBLENBQUEiLCJzb3VyY2VzQ29udGVudCI6WyIucm9vdFxuICBoZWlnaHQ6IDEwMCVcblxuLnNwaW5uZXJcbiAgYW5pbWF0aW9uOiByb3RhdGUgMnMgbGluZWFyIGluZmluaXRlXG4gIHotaW5kZXg6IDJcbiAgcG9zaXRpb246IHJlbGF0aXZlXG4gIHdpZHRoOiAxMDAlXG4gIGhlaWdodDogMTAwJVxuICBkaXNwbGF5OiBmbGV4XG4gICYgLnBhdGhcbiAgICBzdHJva2U6IHZhcigtLWxvYWRpbmctY2lyY2xlLWNvbG9yLCBoc2woMjEwLCA3MCUsIDc1JSkpXG4gICAgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kXG4gICAgYW5pbWF0aW9uOiBkYXNoIDEuNXMgZWFzZS1pbi1vdXQgaW5maW5pdGVcblxuQGtleWZyYW1lcyByb3RhdGVcbiAgMTAwJVxuICAgIHRyYW5zZm9ybTogcm90YXRlKDM2MGRlZylcblxuQGtleWZyYW1lcyBkYXNoXG4gIDAlXG4gICAgc3Ryb2tlLWRhc2hhcnJheTogMSwgMTUwXG4gICAgc3Ryb2tlLWRhc2hvZmZzZXQ6IDBcblxuICA1MCVcbiAgICBzdHJva2UtZGFzaGFycmF5OiA5MCwgMTUwXG4gICAgc3Ryb2tlLWRhc2hvZmZzZXQ6IC0zNVxuXG4gIDEwMCVcbiAgICBzdHJva2UtZGFzaGFycmF5OiA5MCwgMTUwXG4gICAgc3Ryb2tlLWRhc2hvZmZzZXQ6IC0xMjRcbiJdLCJzb3VyY2VSb290IjoiIn0= */</style><style>.termly-styles-module-root-c548f1{display:flex;font-family:Roboto,"Open Sans",Helvetica,Arial;gap:5px}.termly-styles-module-root-c548f1.termly-styles-module-disabled-ac02d8{cursor:not-allowed}.termly-styles-module-root-c548f1:not(.termly-styles-module-disabled-ac02d8){cursor:pointer}.termly-styles-module-input-acbcfa{display:none}.termly-styles-module-radio-e6a0b1{width:15px;height:15px;border-radius:9px;border:1px solid #ced0da;background-image:linear-gradient(to top, #f2f4fb, #feffff);display:flex;justify-content:center;align-items:center}.termly-styles-module-radio-e6a0b1.termly-styles-module-checked-a4cedc .termly-styles-module-radio__inner-d08c41{width:7px;height:7px;border-radius:4px;background-color:#239eeb}.termly-styles-module-radio-e6a0b1.termly-styles-module-disabled-ac02d8{opacity:.5}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uLy4uLy4uLy55YXJuL19fdmlydHVhbF9fL0B0ZXJtbHktcmVhY3QtY29tcG9uZW50cy12aXJ0dWFsLWYzMDc0ODczYWYvMC9jYWNoZS9AdGVybWx5LXJlYWN0LWNvbXBvbmVudHMtbnBtLTMuMTAuMy1lZDZlNzU5ZmI3LWQ3ZTY3ZGJjMGYuemlwL25vZGVfbW9kdWxlcy9AdGVybWx5L3JlYWN0LWNvbXBvbmVudHMvc3JjL2NvbXBvbmVudHMvUmFkaW9Hcm91cC9SYWRpb0J1dHRvbi9zdHlsZXMubW9kdWxlLnNhc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBT0Esa0NBQ0UsWUFBQSxDQUNBLDhDQUFBLENBQ0EsT0FBQSxDQUNBLHVFQUNFLGtCQUFBLENBQ0YsNkVBQ0UsY0FBQSxDQUVKLG1DQUNFLFlBQUEsQ0FFRixtQ0FDRSxVQUFBLENBQ0EsV0FBQSxDQUNBLGlCQUFBLENBQ0Esd0JBQUEsQ0FDQSwwREFBQSxDQUNBLFlBQUEsQ0FDQSxzQkFBQSxDQUNBLGtCQUFBLENBRUUsaUhBQ0UsU0FBQSxDQUNBLFVBQUEsQ0FDQSxpQkFBQSxDQUNBLHdCQS9CTyxDQWdDWCx3RUFDRSxVQUFBIiwic291cmNlc0NvbnRlbnQiOlsiLy8gVE9ETzogU3RpbGwgbmVlZCB0byBnZXQgdmFyaWFibGVzIGV4dHJhY3RlZCBpbnRvIGEgY29tbW9uIHN0eWxlc2hlZXRcblxuJGF6dXJlLW5pbmU6ICMyMzllZWJcbiRzaWx2ZXItdHdvOiAjY2VkMGRhXG4kZm9ybWF0LXNlbGVjdGVkLWJsdWUtb25lOiAjMzdhOWU2XG4kZm9ybWF0LXNlbGVjdGVkLWJsdWUtdHdvOiAjM2Y1OWQ4XG5cbi5yb290XG4gIGRpc3BsYXk6IGZsZXhcbiAgZm9udC1mYW1pbHk6IFJvYm90bywgXCJPcGVuIFNhbnNcIiwgSGVsdmV0aWNhLCBBcmlhbFxuICBnYXA6IDVweFxuICAmLmRpc2FibGVkXG4gICAgY3Vyc29yOiBub3QtYWxsb3dlZFxuICAmOm5vdCguZGlzYWJsZWQpXG4gICAgY3Vyc29yOiBwb2ludGVyXG5cbi5pbnB1dFxuICBkaXNwbGF5OiBub25lXG5cbi5yYWRpb1xuICB3aWR0aDogMTVweFxuICBoZWlnaHQ6IDE1cHhcbiAgYm9yZGVyLXJhZGl1czogOXB4XG4gIGJvcmRlcjogMXB4IHNvbGlkICRzaWx2ZXItdHdvXG4gIGJhY2tncm91bmQtaW1hZ2U6IGxpbmVhci1ncmFkaWVudCh0byB0b3AsI2YyZjRmYiwjZmVmZmZmKVxuICBkaXNwbGF5OiBmbGV4XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyXG4gIGFsaWduLWl0ZW1zOiBjZW50ZXJcbiAgJi5jaGVja2VkXG4gICAgLnJhZGlvX19pbm5lclxuICAgICAgd2lkdGg6IDdweFxuICAgICAgaGVpZ2h0OiA3cHhcbiAgICAgIGJvcmRlci1yYWRpdXM6IDRweFxuICAgICAgYmFja2dyb3VuZC1jb2xvcjogJGF6dXJlLW5pbmVcbiAgJi5kaXNhYmxlZFxuICAgIG9wYWNpdHk6IDAuNVxuXG4iXSwic291cmNlUm9vdCI6IiJ9 */</style><style>.termly-styles-module-root-a0ea7f{display:flex;flex-direction:row;font-size:1rem;font-family:Roboto,"Open Sans",Helvetica,Arial;background:#e6e7e8;align-items:center;justify-content:center;container:holder/size;flex:1;height:100%}.termly-styles-module-shadowBox-fff901{background:var(--termly-theme-background-color);border-radius:5px;border:1px solid #ddd;box-shadow:0px 0px 15px rgba(0,0,0,.15);display:inline-flex;flex-direction:column;max-width:32em;min-width:min-content;padding:2em;gap:1em}.termly-styles-module-title-b31e43{color:var(--termly-theme-color);font-size:1.25em;font-weight:500;line-height:1}.termly-styles-module-content-f5be7c{color:var(--termly-theme-color);font-size:var(--termly-theme-font-size);line-height:1.75}.termly-styles-module-buttons-e4250e{display:flex;justify-content:center;gap:.5em}.termly-styles-module-buttons-e4250e>*{font-weight:600;font-size:var(--termly-theme-font-size);width:100%}.termly-styles-module-buttons-e4250e .termly-styles-module-acceptButton-b04512{background:var(--termly-theme-button-background-color);border-color:var(--termly-theme-button-background-color) !important;color:var(--termly-theme-button-text-color) !important}.termly-styles-module-buttons-e4250e .termly-styles-module-prefsButton-c1a9b2{background:rgba(0,0,0,0);border-color:var(--termly-theme-color) !important;color:var(--termly-theme-color) !important}@container holder (height < 155px){.termly-styles-module-shadowBox-fff901{padding:6cqb;display:inline-flex;gap:.5em}.termly-styles-module-acceptButton-b04512{width:auto !important;padding:3cqb 6cqb;font-size:9cqb}.termly-styles-module-content-f5be7c{font-size:9cqb}.termly-styles-module-prefsButton-c1a9b2,.termly-styles-module-toAllowContent-f3c279,.termly-styles-module-title-b31e43{display:none}}@container holder ( width < 197px ){.termly-styles-module-buttons-e4250e .termly-styles-module-prefsButton-c1a9b2{display:none}}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL3NyYy9jb21wb25lbnRzL0Jsb2NrZWRDb250ZW50L3N0eWxlcy5tb2R1bGUuc2FzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQSxrQ0FDRSxZQUFBLENBQ0Esa0JBQUEsQ0FDQSxjQUFBLENBQ0EsOENBQUEsQ0FDQSxrQkFBQSxDQUNBLGtCQUFBLENBQ0Esc0JBQUEsQ0FDQSxxQkFBQSxDQUNBLE1BQUEsQ0FDQSxXQUFBLENBRUYsdUNBQ0UsK0NBQUEsQ0FDQSxpQkFBQSxDQUNBLHFCQUFBLENBQ0EsdUNBQUEsQ0FDQSxtQkFBQSxDQUNBLHFCQUFBLENBQ0EsY0FBQSxDQUNBLHFCQUFBLENBQ0EsV0FBQSxDQUNBLE9BQUEsQ0FFRixtQ0FDRSwrQkFBQSxDQUNBLGdCQUFBLENBQ0EsZUFBQSxDQUNBLGFBQUEsQ0FFRixxQ0FDRSwrQkFBQSxDQUNBLHVDQUFBLENBQ0EsZ0JBQUEsQ0FFRixxQ0FDRSxZQUFBLENBQ0Esc0JBQUEsQ0FDQSxRQUFBLENBRUEsdUNBQ0UsZUFBQSxDQUNBLHVDQUFBLENBQ0EsVUFBQSxDQUVGLCtFQUNFLHNEQUFBLENBQ0EsbUVBQUEsQ0FDQSxzREFBQSxDQUVGLDhFQUNFLHdCQUFBLENBQ0EsaURBQUEsQ0FDQSwwQ0FBQSxDQUVKLG1DQUNFLHVDQUNFLFlBQUEsQ0FDQSxtQkFBQSxDQUNBLFFBQUEsQ0FDRiwwQ0FDRSxxQkFBQSxDQUNBLGlCQUFBLENBQ0EsY0FBQSxDQUNGLHFDQUNFLGNBQUEsQ0FDRix3SEFHRSxZQUFBLENBQUEsQ0FFSixvQ0FFSSw4RUFDRSxZQUFBLENBQUEiLCJzb3VyY2VzQ29udGVudCI6WyIucm9vdFxuICBkaXNwbGF5OiBmbGV4XG4gIGZsZXgtZGlyZWN0aW9uOiByb3dcbiAgZm9udC1zaXplOiAxcmVtXG4gIGZvbnQtZmFtaWx5OiBSb2JvdG8sICdPcGVuIFNhbnMnLCBIZWx2ZXRpY2EsIEFyaWFsXG4gIGJhY2tncm91bmQ6ICNlNmU3ZThcbiAgYWxpZ24taXRlbXM6IGNlbnRlclxuICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlclxuICBjb250YWluZXI6IGhvbGRlciAvIHNpemVcbiAgZmxleDogMVxuICBoZWlnaHQ6IDEwMCVcblxuLnNoYWRvd0JveFxuICBiYWNrZ3JvdW5kOiB2YXIoLS10ZXJtbHktdGhlbWUtYmFja2dyb3VuZC1jb2xvcilcbiAgYm9yZGVyLXJhZGl1czogNXB4XG4gIGJvcmRlcjogMXB4IHNvbGlkICNkZGRcbiAgYm94LXNoYWRvdzogMHB4IDBweCAxNXB4IHJnYmEoMCwgMCwgMCwgMC4xNSlcbiAgZGlzcGxheTogaW5saW5lLWZsZXhcbiAgZmxleC1kaXJlY3Rpb246IGNvbHVtblxuICBtYXgtd2lkdGg6IDMyZW1cbiAgbWluLXdpZHRoOiBtaW4tY29udGVudFxuICBwYWRkaW5nOiAyZW1cbiAgZ2FwOiAxZW1cblxuLnRpdGxlXG4gIGNvbG9yOiB2YXIoLS10ZXJtbHktdGhlbWUtY29sb3IpXG4gIGZvbnQtc2l6ZTogMS4yNWVtXG4gIGZvbnQtd2VpZ2h0OiA1MDBcbiAgbGluZS1oZWlnaHQ6IDFcblxuLmNvbnRlbnRcbiAgY29sb3I6IHZhcigtLXRlcm1seS10aGVtZS1jb2xvcilcbiAgZm9udC1zaXplOiB2YXIoLS10ZXJtbHktdGhlbWUtZm9udC1zaXplKVxuICBsaW5lLWhlaWdodDogMS43NVxuXG4uYnV0dG9uc1xuICBkaXNwbGF5OiBmbGV4XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyXG4gIGdhcDogMC41ZW1cblxuICAmID4gKlxuICAgIGZvbnQtd2VpZ2h0OiA2MDBcbiAgICBmb250LXNpemU6IHZhcigtLXRlcm1seS10aGVtZS1mb250LXNpemUpXG4gICAgd2lkdGg6IDEwMCVcblxuICAuYWNjZXB0QnV0dG9uXG4gICAgYmFja2dyb3VuZDogdmFyKC0tdGVybWx5LXRoZW1lLWJ1dHRvbi1iYWNrZ3JvdW5kLWNvbG9yKVxuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tdGVybWx5LXRoZW1lLWJ1dHRvbi1iYWNrZ3JvdW5kLWNvbG9yKSAhaW1wb3J0YW50XG4gICAgY29sb3I6IHZhcigtLXRlcm1seS10aGVtZS1idXR0b24tdGV4dC1jb2xvcikgIWltcG9ydGFudFxuXG4gIC5wcmVmc0J1dHRvblxuICAgIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50XG4gICAgYm9yZGVyLWNvbG9yOiB2YXIoLS10ZXJtbHktdGhlbWUtY29sb3IpICFpbXBvcnRhbnRcbiAgICBjb2xvcjogdmFyKC0tdGVybWx5LXRoZW1lLWNvbG9yKSAhaW1wb3J0YW50XG5cbkBjb250YWluZXIgaG9sZGVyIChoZWlnaHQgPCAxNTVweClcbiAgLnNoYWRvd0JveFxuICAgIHBhZGRpbmc6IDZjcWJcbiAgICBkaXNwbGF5OiBpbmxpbmUtZmxleFxuICAgIGdhcDogMC41ZW1cbiAgLmFjY2VwdEJ1dHRvblxuICAgIHdpZHRoOiBhdXRvICFpbXBvcnRhbnRcbiAgICBwYWRkaW5nOiAzY3FiIDZjcWJcbiAgICBmb250LXNpemU6IDljcWJcbiAgLmNvbnRlbnRcbiAgICBmb250LXNpemU6IDljcWJcbiAgLnByZWZzQnV0dG9uLFxuICAudG9BbGxvd0NvbnRlbnQsXG4gIC50aXRsZVxuICAgIGRpc3BsYXk6IG5vbmVcblxuQGNvbnRhaW5lciBob2xkZXIgKCB3aWR0aCA8IDE5N3B4IClcbiAgLmJ1dHRvbnNcbiAgICAucHJlZnNCdXR0b25cbiAgICAgIGRpc3BsYXk6IG5vbmVcbiJdLCJzb3VyY2VSb290IjoiIn0= */</style><script id="scan2freight-track-token-shim">
+(function(){
+  if (window.__scan2freightFetchPatched || !window.fetch) return;
+  window.__scan2freightFetchPatched = true;
+  window.__scan2freightTrackToken = window.__scan2freightTrackToken || '';
+  var TRACK_RE = /\/wp-json\/(custom\/v1\/domestic\/track(-multi)?|custom\/v1\/tracking\/pull-details|custom\/v1\/check-ticket|scan2freight\/v1\/track-international)/;
+  var VALIDATE_RE = /\/wp-json\/custom\/v1\/captcha\/validate/;
+  var orig = window.fetch.bind(window);
+  window.fetch = function(input, init){
+    try {
+      var url = (typeof input === 'string') ? input : (input && input.url) || '';
+      init = init || {};
+      if (TRACK_RE.test(url) && window.__scan2freightTrackToken) {
+        var h = new Headers(init.headers || {});
+        h.set('X-Scan2Freight-Track-Token', window.__scan2freightTrackToken);
+        init.headers = h;
+      }
+      var p = orig(input, init);
+      if (VALIDATE_RE.test(url)) {
+        return p.then(function(res){
+          return res.clone().json().then(function(d){
+            if (d && d.token) { window.__scan2freightTrackToken = d.token; }
+            return res;
+          }).catch(function(){ return res; });
+        });
+      }
+      return p;
+    } catch (e) { return orig(input, init); }
+  };
+})();
+</script>
+
+<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+<title>Scan2Freight | India’s Trusted Courier Delivery &amp; Logistics Company</title>
+<meta name="description" content="Scan2Freight India offers reliable express parcel, 3PL, international shipping, LTL &amp; logistics solutions. Track parcels, book shipments &amp; explore services.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+<link rel="canonical" href="{{ route('home') }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scan2Freight | India’s Trusted Courier Delivery &amp; Logistics Company">
+<meta property="og:description" content="Scan2Freight India offers reliable express parcel, 3PL, international shipping, LTL &amp; logistics solutions. Track parcels, book shipments &amp; explore services.">
+<meta property="og:url" content="https://www.scan2freight.com/in/">
+<meta property="og:site_name" content="Scan2Freight">
+<meta property="og:updated_time" content="2026-07-28T16:45:44+00:00">
+<meta property="article:published_time" content="2025-08-14T07:05:30+00:00">
+<meta property="article:modified_time" content="2026-07-28T16:45:44+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scan2Freight | India’s Trusted Courier Delivery &amp; Logistics Company">
+<meta name="twitter:description" content="Scan2Freight India offers reliable express parcel, 3PL, international shipping, LTL &amp; logistics solutions. Track parcels, book shipments &amp; explore services.">
+<meta name="twitter:label1" content="Time to read">
+<meta name="twitter:data1" content="Less than a minute">
+<script type="application/ld+json" class="rank-math-schema">{"@@context":"https://schema.org","@graph":[{"@type":["Person","Organization"],"@id":"https://www.scan2freight.com/#person","name":"Scan2Freight","logo":{"@type":"ImageObject","@id":"https://www.scan2freight.com/#logo","url":"https://www.scan2freight.com/wp-content/uploads/2025/03/cropped-logo-150x150.png","contentUrl":"https://www.scan2freight.com/wp-content/uploads/2025/03/cropped-logo-150x150.png","caption":"Scan2Freight","inLanguage":"en-US"},"image":{"@type":"ImageObject","@id":"https://www.scan2freight.com/#logo","url":"https://www.scan2freight.com/wp-content/uploads/2025/03/cropped-logo-150x150.png","contentUrl":"https://www.scan2freight.com/wp-content/uploads/2025/03/cropped-logo-150x150.png","caption":"Scan2Freight","inLanguage":"en-US"}},{"@type":"WebSite","@id":"https://www.scan2freight.com/#website","url":"https://www.scan2freight.com","name":"Scan2Freight","publisher":{"@id":"https://www.scan2freight.com/#person"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://www.scan2freight.com/in/#webpage","url":"https://www.scan2freight.com/in/","name":"Scan2Freight | India\u2019s Trusted Courier Delivery &amp; Logistics Company","datePublished":"2025-08-14T07:05:30+00:00","dateModified":"2026-07-28T16:45:44+00:00","isPartOf":{"@id":"https://www.scan2freight.com/#website"},"inLanguage":"en-US"},{"@type":"Person","@id":"https://www.scan2freight.com/author/scan2freight/","name":"scan2freight","url":"https://www.scan2freight.com/author/scan2freight/","image":{"@type":"ImageObject","@id":"https://secure.gravatar.com/avatar/88ec865183a64caf5541aff2cf2cfda19699f6f600b70f7c60e50bb42a27cf7a?s=96&amp;d=mm&amp;r=g","url":"https://secure.gravatar.com/avatar/88ec865183a64caf5541aff2cf2cfda19699f6f600b70f7c60e50bb42a27cf7a?s=96&amp;d=mm&amp;r=g","caption":"scan2freight","inLanguage":"en-US"},"sameAs":["https://mycio.in"]},{"@type":"Article","headline":"Scan2Freight | India\u2019s Trusted Courier Delivery &amp; Logistics Company","datePublished":"2025-08-14T07:05:30+00:00","dateModified":"2026-07-28T16:45:44+00:00","author":{"@id":"https://www.scan2freight.com/author/scan2freight/","name":"scan2freight"},"publisher":{"@id":"https://www.scan2freight.com/#person"},"description":"Scan2Freight India offers reliable express parcel, 3PL, international shipping, LTL &amp; logistics solutions. Track parcels, book shipments &amp; explore services.","name":"Scan2Freight | India\u2019s Trusted Courier Delivery &amp; Logistics Company","@id":"https://www.scan2freight.com/in/#richSnippet","isPartOf":{"@id":"https://www.scan2freight.com/in/#webpage"},"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://www.scan2freight.com/in/#webpage"}}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
+
+<link rel="dns-prefetch" href="{{ route('home') }}">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com/">
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.scan2freight.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.scan2freight.com%2Fin%2F">
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.scan2freight.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.scan2freight.com%2Fin%2F&amp;format=xml">
+<style id="wp-img-auto-sizes-contain-inline-css" type="text/css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css" type="text/css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css" type="text/css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}.has-text-align-center{text-align:center}.has-text-align-left{text-align:left}.has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css" type="text/css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css" type="text/css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel="stylesheet" id="contact-form-7-css" href="{{ asset('assets/theme') }}/styles(1).css" type="text/css" media="all">
+<link rel="stylesheet" id="wppopups-base-css" href="{{ asset('assets/theme') }}/wppopups-base.css" type="text/css" media="all">
+<link rel="stylesheet" id="scan2freight-style-css" href="{{ asset('assets/theme') }}/style.css" type="text/css" media="all">
+<link rel="stylesheet" href="{{ asset('assets/css') }}/global-home-premium.css" type="text/css" media="all">
+<link rel="stylesheet" href="{{ asset('assets/css') }}/pages-premium.css" type="text/css" media="all">
+<link rel="stylesheet" id="bootstrap-css-css" href="{{ asset('assets/theme') }}/bootstrap(1).min.css" type="text/css" media="all">
+<!-- <link rel="stylesheet" id="fontawesome-css-css" href="{{ asset('assets/theme') }}/all(1).min.css" type="text/css" media="all"> -->
+<link rel="stylesheet" id="owl-carousel-css-css" href="{{ asset('assets/theme') }}/owl.carousel(1).min.css" type="text/css" media="all">
+<link rel="stylesheet" id="owl-carousel-default-css-css" href="{{ asset('assets/theme') }}/owl.theme.default(1).min.css" type="text/css" media="all">
+<script type="text/javascript" src="{{ asset('assets/theme') }}/jquery.min.js.download" id="jquery-core-js"></script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/jquery-migrate.min.js.download" id="jquery-migrate-js"></script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/jquery.min(1).js.download" id="owl-carousel-js-js"></script>
+<link rel="https://api.w.org/" href="https://www.scan2freight.com/wp-json/"><link rel="alternate" title="JSON" type="application/json" href="https://www.scan2freight.com/wp-json/wp/v2/pages/4388"><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.scan2freight.com/xmlrpc.php?rsd">
+<meta name="generator" content="WordPress 6.9.5">
+<link rel="shortlink" href="{{ route('home') }}">
+<link rel="icon" href="https://www.scan2freight.com/wp-content/uploads/2025/08/favicon.png" sizes="32x32">
+<link rel="icon" href="https://www.scan2freight.com/wp-content/uploads/2025/08/favicon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://www.scan2freight.com/wp-content/uploads/2025/08/favicon.png">
+<meta name="msapplication-TileImage" content="https://www.scan2freight.com/wp-content/uploads/2025/08/favicon.png">
+		<style type="text/css" id="wp-custom-css">
+			.single section.single-hero.mt-5 h1 {
+    font-size: 36px;
+    letter-spacing: 0;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.single section.single-hero.mt-5, .single section.single-body {
+    width: 80%;
+    margin: 0 auto;
+    padding-top: 45px !important;
+}
+.single .hero-meta {
+    margin-bottom: 40px;
+}
+
+
+.single aside#postToc {
+    background-color: #f5f5f5;
+    padding: 30px;
+  
+}
+
+.single section.single-body
+{
+margin-bottom: 40px;
+}
+
+.single section.single-related {
+    display: none;
+}
+
+
+.terms-section-content:after {
+    content: "Refunds: By proceeding with the B2B transaction, business associates acknowledge that settlements are final and exempt from refund claims.";
+    font-weight: bold;
+    position: relative;
+    top: 50px;
+}
+
+
+
+a.r-btn {
+    background: var(--brand-primary);
+    padding: 10px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+@media(max-width:786px)
+{
+
+.single section.single-hero.mt-5, .single section.single-body {
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 25px !important;
+}
+.page-id-526 video.hero-bg-video {
+    display: none;
+}
+}		</style>
+		<style type="text/css">
+    img.bot-icon-size { display: none; }
+    .chat-opener { position: fixed; bottom: 20px; right: 60px; background: unset; padding: 10px; border-radius: 50%; width: 120px; }
+    #small-chat img { width: 100%; cursor: pointer; }
+    #the_iframe { position: fixed; right: 1%; bottom: 2%; height: 85%; width: 450px; border-radius: 5px; background: inherit; border: 0; z-index: 100000; box-shadow: 0 0px 14px #999; }
+    @media only screen and (max-width: 760px) { #mobile-view_or_not { display: none; } }
+    @media (max-width: 768px) {
+      #the_iframe { position: fixed; right: 0; bottom: 0; height: 100vh; width: 100%; background: inherit; border: 0; border-radius: 8px; box-shadow: 0px 8px 13px #999; }
+      .chat-bot { z-index: 1000000; position: relative; }
+    }
+  </style><style type="text/css" id="mytempCss">._8mqQwQ { display: none; } ._1TWLMK.icF5zO { opacity: 0.01; }</style></head>
+
+
+
+<body class="wp-singular page-template page-template-home-default page-template-home-default-php page page-id-4388 wp-custom-logo wp-theme-scan2freight-theme" data-aos-easing="ease-in-out" data-aos-duration="1000" data-aos-delay="0" style="">
+
+    <!-- Header Section -->
+      <!-- added display none for removing this section -->
+    <header id="mainHeader" class="header-body header-desktop" style="display: none !important;">
+        <div class="header-container container">
+            <div class="header-row row align-items-center">
+
+                <!-- Logo Section -->
+                <div class="nav-start header-column ">
+                    <div class="header-logo">
+                                             </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <div class="nav-mid header-column ">
+                    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                        <div class="container-fluid">
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <div class="collapse navbar-collapse" id="navbarNav">
+                                                            </div>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Icon Links -->
+                <div class="nav-flag header-column ">
+                    <ul class="nav justify-content-end cstm-menu-icon">
+                        <!-- <li class="nav-item cstm-menu-icon-li">
+                            <a class="nav-link cstm-menu-icon-url" href="{{ route('home') }}"><i class="fa fa-headset"></i></a>
+                        </li> -->
+                        <li class="nav-item cstm-menu-icon-li">
+                            <a class="nav-link cstm-menu-icon-url" href="{{ route('home') }}"><span class=""></span></a>
+                        </li>
+                       <!--  <li class="nav-item cstm-menu-icon-li">
+                            <a class="nav-link cstm-menu-icon-url my-account" href="{{ route('home') }}"><i class="fa fa-user"></i></a>
+                        </li> -->
+                    </ul>
+                </div>
+
+                <!-- Call-to-Action Button -->
+                <div class="nav-end header-column ">
+                    <div class="header-cta-button-track">
+                        <a href="{{ route('home') }}" title="SHIP WITH My Scan2Freight" class="btn btn-modern border-0 btn-arrow-effect-1 header-logo-ship-btn" target="_blank">
+                            Book Your Shipment
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+   
+     
+
+
+    <!-- Marquee Section -->
+      <!-- added display none for removing this section -->
+    <div class="marquee-container" style="display: none !important;">
+        <div class="marquee-wrapper">
+            <span class="marquee-text">
+                Never share your OTP with anyone. Scan2Freight never asks for OTP via calls, emails, or messages.
+                <span class="marquee-space"></span>
+                Deliveries may be delayed in flood-affected areas. We appreciate your patience and are ensuring safe
+                shipments.
+                <span class="marquee-space"></span>
+            </span>
+            <!-- Duplicate the text to create a smooth rotation effect -->
+            <span class="marquee-text">
+                Never share your OTP with anyone. Scan2Freight never asks for OTP via calls, emails, or messages.
+                <span class="marquee-space"></span>
+                Deliveries may be delayed in flood-affected areas. We appreciate your patience and are ensuring safe
+                shipments.
+                <span class="marquee-space"></span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Mobile Header (Visible only on smaller screens) -->
+     <!-- added display none for removing this section -->
+    <header class="header-body header-mobile" style="display: none !important;">
+        <div class="header-container container-fluid py-2 px-3">
+            <div class="header-row d-flex align-items-center justify-content-between">
+
+                <!-- Logo (Centered) -->
+                <div class="header-column">
+                    <div class="header-logo text-center">
+                                            </div>
+                </div>
+
+                <!-- Right Side Icons -->
+                <div class="header-column d-flex align-items-center">
+                    <ul class="nav cstm-menu-icon">
+                        <li class="nav-item cstm-menu-icon-li flag">
+                            <a class="nav-link cstm-menu-icon-url" href="{{ route('home') }}"><span class=""></span></a>
+                        </li>
+                      <!--   <li class="nav-item cstm-menu-icon-li">
+                            <a class="nav-link cstm-menu-icon-url" href="{{ route('home') }}"><i class="fa fa-user"></i></a>
+                        </li> -->
+                        <li class="nav-item cstm-menu-icon-li">
+                            <!-- Hamburger Icon (Triggers Offcanvas) -->
+                            <a class="nav-link cstm-menu-icon-url" href="{{ route('home') }}" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+                                <i class="fa fa-bars"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- chat action  -->
+    <!-- <a href="{{ route('home') }}" class="call-button">
+        <img src="{{ asset('assets/theme') }}/contact.svg" alt="Call">
+    </a> -->
+     
+    <!-- Go to top  -->
+    <!-- <button id="goTopBtn" class="btn btn-primary">
+        <i class="fas fa-arrow-up"></i>
+    </button> -->
+
+    <!-- Offcanvas Mobile Menu -->
+    <!-- <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="mobileMenuLabel">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+                    </div>
+    </div> -->
+
+    <!-- Bootstrap CSS & JS -->
+
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script> -->
+
+ 
+     <!-- <h1 class="display-4 text-primary">Welcome to Global Site</h1>
+     <p class="lead text-secondary">This is a unique homepage for the Global subdomain.</p> -->
+
+    
+     <!-- Navbar -->
+ 
+  <nav class="navbar navbar-expand-lg main-navbar">
+  <div class="container">
+    <!-- Left side with logo -->
+    <a class="navbar-brand order-lg-1" href="{{ route('home') }}">
+      <span class="logo-text">Scan2<span class="text-cyan">Freight</span></span>
+    </a>
+    
+    <!-- Right side actions (Ship Now + Hamburger toggler) -->
+    <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto">
+        <!-- Get Quote Button -->
+        <a href="{{ route('public.quote') }}" class="btn-primary text-decoration-none d-inline-flex align-items-center justify-content-center" style="padding: 0.6rem 1.25rem; border-radius: 8px; font-weight: 600; text-align: center; font-size: 0.9rem; line-height: 1.2;">
+            Get Quote
+        </a>
+        
+        <!-- Navbar Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+    
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <!-- Services Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link font-weight-bold dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+
+          <ul class="dropdown-menu services-dropdown" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="{{ route('sea-freight') }}"><strong class="service-title">Sea Freight</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('perishable-goods') }}"><strong class="service-title">Perishable & Reefer Cargo</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('break-bulk') }}"><strong class="service-title">Break Bulk Cargo</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('oog-cargo') }}"><strong class="service-title">OOG Cargo</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('container-services') }}"><strong class="service-title">Container Services</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('container-leasing') }}"><strong class="service-title">Container Leasing</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('multimodal-transport') }}"><strong class="service-title">Multimodal Transport</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('rail-freight') }}"><strong class="service-title">Rail Freight</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('road-transportation') }}"><strong class="service-title">Road Transport</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('cargo-consolidation') }}"><strong class="service-title">Cargo Consolidation</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('freight-forwarding') }}"><strong class="service-title">Freight Forwarding</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('african-freight') }}"><strong class="service-title">African Landlocked Freight</strong></a></li>
+            <li><a class="dropdown-item" href="{{ route('mongolia-freight') }}"><strong class="service-title">Mongolia Consignment</strong></a></li>
+          </ul>
+        </li>
+    <li class="nav-item dropdown">
+        <a class="nav-link font-weight-bold dropdown-toggle" href="#" id="solutionsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+         <ul class="dropdown-menu services-dropdown" aria-labelledby="solutionsDropdown">
+            <li>
+              <a class="dropdown-item" href="{{ route('personal-courier') }}">
+                <strong class="service-title">Personal Courier</strong>
+                <small class="service-description">Send parcels, gifts, and personal packages safely across destinations.</small>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{{ route('ecommerce') }}">
+                <strong class="service-title">E-commerce Shipping</strong>
+                <small class="service-description">Scale your online brand with COD collections, reverse pickup, and quick APIs.</small>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{{ route('b2b') }}">
+                <strong class="service-title">B2B Logistics</strong>
+                <small class="service-description">Enterprise distribution, heavy surface cargo freight, and multi-modal transit.</small>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{{ route('temperature-controlled') }}">
+                <strong class="service-title">Temperature Controlled</strong>
+                <small class="service-description">Reliable cold-chain storage and secure transit for medical and food supplies.</small>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{{ route('ondc') }}">
+                <strong class="service-title">ONDC Fulfillment</strong>
+                <small class="service-description">Direct-to-consumer open network delivery and automated order sync solutions.</small>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{{ route('raftaar') }}">
+                <strong class="service-title">Raftaar Hyperlocal <i class="blink" style="font-style: normal; font-size: 11px;">New</i></strong>
+                <small class="service-description">Hyperlocal and express courier shipments dispatched within hours.</small>
+              </a>
+            </li>
+          </ul>
+    </li>
+
+    
+
+                <li class="nav-item">
+                    <a class="nav-link font-weight-bold" href="{{ route('track') }}">Track</a>
+                </li>
+                 <!-- <li class="raftaar-nav-img nav-item">
+                    <a class="nav-link font-weight-bold" href="{{ route('services') }}">
+                     <img src="https://scan2freight-images.scan2freight.com/scan2freight-web2.0/india/raftaar-new.png" alt="raftaar"></a>
+                </li> -->
+  <li class="nav-item">
+      <a class="nav-link font-weight-bold" href="{{ route('about') }}">
+        About Us
+      </a>
+    </li>
+
+            <li class="nav-item">
+                <a class="nav-link font-weight-bold" href="{{ route('contact') }}">
+                    Contact Us
+                </a>
+            </li>
+
+                <!-- <li class="nav-item dropdown">
+                    <a class="nav-link font-weight-bold dropdown-toggle" href="#" id="joinDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Join Us</a>
+                      <ul class="dropdown-menu join-dropdown" aria-labelledby="joinDropdown">
+                        <li><a class="dropdown-item" href="{{ route('career') }}">Career</a></li>
+                        <li><a class="dropdown-item" href="{{ route('partner') }}">Become a Partner</a></li> 
+                        <li><a class="dropdown-item" href="{{ route('contact') }}">Business Enquiry</a></li>
+                      </ul>
+                </li> -->
+                <li class="nav-item">
+                    <a class="nav-link font-weight-bold" href="{{ route('login') }}">
+                        Login
+                    </a>
+                </li>
+
+      </ul>
+    </div>
+</div></nav>
+
+
+ 
+ 
+
+
+
+
+
+</div>
+
+  <style>
+.main-heaading
+{
+    font-size: 45px;
+    color: #fff;
+    width: 50%;
+    margin: 30px auto 0;
+    font-weight: 600;
+    font-family: Trebuchet MS;
+}
+
+        
+ .blink {
+    animation: blinker 1s linear infinite;
+    font-style: normal;
+    background-color: var(--brand-primary);
+    color: #fff !important;
+    padding: 1px 5px;
+    font-size: 13px;
+}
+
+    @keyframes blinker {
+      50% {
+        opacity: 0;
+      }
+    }
+        
+    /* Mobile Header Styling */
+    .header-mobile {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: block !important;
+        padding: 10px;
+    }
+
+    .offcanvas-body .mobile-nav {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .mobile-nav li {
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .mobile-nav li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+    }
+
+
+    /* Show only on mobile */
+    @media (max-width: 768px) {
+        .header-desktop {
+            display: none;
+        }
+
+        .header-mobile {
+            display: flex;
+        }
+         .main-heaading {
+        width: 100%;
+        margin: 0 0 50px;
+        font-size: 35px;
+        text-align:center;
+        
+    }
+    }
+
+    /* Style for Hamburger Icon */
+    .cstm-menu-icon-url i {
+        font-size: 22px;
+        color: #000;
+    }
+
+    /* Offcanvas Styling */
+    .offcanvas {
+        width: 250px;
+    }
+
+    /* Dropdown hover effect */
+@media (min-width: 992px) {
+    .navbar-nav .dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+       margin:0px;
+    }
+    .dropdown-menu {
+        transition: all 0.3s ease-in-out;
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #fff;
+        border-radius: 5px;
+        padding: 15px;
+        min-width: 250px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .dropdown:hover > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+    }
+    .dropdown-menu .dropdown-item {
+        font-size: 16px;
+        color: #000;
+        padding: 10px 20px;
+        transition: background 0.3s;
+    }
+    .dropdown-menu .dropdown-item:hover {
+        background: #f8f9fa;
+    }
+
+    .dropdown-menu li a span:hover {
+        color: #DC0032;
+    }
+}
+
+    /* Services Dropdown Styling */
+    .services-dropdown {
+        /* min-width: 350px !important; */
+        padding: 8px 0;
+    }
+
+    .services-dropdown .dropdown-item {
+        padding: 4px 10px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .services-dropdown .dropdown-item:last-child {
+        border-bottom: none;
+    }
+
+    .services-dropdown .service-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0px;
+        display: block;
+    }
+
+    .services-dropdown .service-description {
+        font-size: 11px;
+        color: #7f8c8d;
+        line-height: 1.2;
+        margin: 0;
+        display: block;
+    }
+
+    .services-dropdown .dropdown-item:hover {
+        background: #f8f9fa;
+    }
+
+    .services-dropdown .dropdown-item:hover .service-title {
+        color: #DC0032;
+    }
+
+    /* Support Dropdown Styling */
+    .support-dropdown {
+        /* min-width: 350px !important; */
+        padding: 15px 0;
+    }
+
+    .support-dropdown .dropdown-item {
+        padding: 12px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .support-dropdown .dropdown-item:last-child {
+        border-bottom: none;
+    }
+
+    .support-dropdown .service-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .support-dropdown .service-description {
+        font-size: 12px;
+        color: #7f8c8d;
+        line-height: 1.4;
+        margin: 0;
+        display: block;
+    }
+
+    .support-dropdown .dropdown-item:hover {
+        background: #f8f9fa;
+    }
+
+    .support-dropdown .dropdown-item:hover .service-title {
+        color: #DC0032;
+    }
+
+    /* Simple Support Dropdown Styling */
+    .support-dropdown-simple {
+        min-width: 200px !important;
+        padding: 10px 0;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .support-dropdown-simple .dropdown-item {
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #2c3e50;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+    .support-dropdown-simple .dropdown-item:hover {
+        background: #f8f9fa;
+        color: #DC0032;
+    }
+
+    .support-dropdown-simple .dropdown-item:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+
+
+     /* solution Dropdown Styling */
+    .solution-dropdown {
+        /* min-width: 350px !important; */
+        padding: 15px 0;
+    }
+
+    .solution-dropdown .dropdown-item {
+        padding: 12px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .solution-dropdown .dropdown-item:last-child {
+        border-bottom: none;
+    }
+
+    .solution-dropdown .service-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .solution-dropdown .service-description {
+        font-size: 12px;
+        color: #7f8c8d;
+        line-height: 1.4;
+        margin: 0;
+        display: block;
+    }
+
+    .solution-dropdown .dropdown-item:hover {
+        background: #f8f9fa;
+    }
+
+    .solution-dropdown .dropdown-item:hover .service-title {
+        color: #DC0032;
+    }
+
+    /* Simple solution Dropdown Styling */
+    .solution-dropdown-simple {
+        min-width: 200px !important;
+        padding: 10px 0;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .solution-dropdown-simple .dropdown-item {
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #2c3e50;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+    .solution-dropdown-simple .dropdown-item:hover {
+        background: #f8f9fa;
+        color: #DC0032;
+    }
+
+    .solution-dropdown-simple .dropdown-item:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+
+     /* join Dropdown Styling */
+    .join-dropdown {
+        /* min-width: 350px !important; */
+        padding: 15px 0;
+    }
+
+    .join-dropdown .dropdown-item {
+        padding: 12px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .join-dropdown .dropdown-item:last-child {
+        border-bottom: none;
+    }
+
+    .join-dropdown .service-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .join-dropdown .service-description {
+        font-size: 12px;
+        color: #7f8c8d;
+        line-height: 1.4;
+        margin: 0;
+        display: block;
+    }
+
+    .join-dropdown .dropdown-item:hover {
+        background: #f8f9fa;
+    }
+
+    .join-dropdown .dropdown-item:hover .service-title {
+        color: #DC0032;
+    }
+
+    /* Simple join Dropdown Styling */
+    .join-dropdown-simple {
+        min-width: 200px !important;
+        padding: 10px 0;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .join-dropdown-simple .dropdown-item {
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #2c3e50;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+    .join-dropdown-simple .dropdown-item:hover {
+        background: #f8f9fa;
+        color: #DC0032;
+    }
+
+    .join-dropdown-simple .dropdown-item:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+  </style>
+
+
+
+ 
+
+
+
+<style>
+  @media (max-width: 768px) {
+    .main-heaading {
+      text-align: left;
+    }
+  }
+
+  /* Mega Menu Responsive Styles */
+  @media (min-width: 992px) {
+    .mega-menu {
+      width: 750px !important;
+      border-radius: 12px !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+    }
+    .mega-col-1 {
+      border-right: 1px solid #f1f5f9;
+    }
+  }
+  .intl-service-item {
+    width: 49%;
+  }
+  @media (max-width: 991px) {
+    .mega-menu {
+      width: 100% !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .mega-col-1 {
+      border-right: none !important;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .intl-service-item {
+      width: 100% !important;
+    }
+    .services-dropdown .dropdown-item {
+        padding: 6px 12px !important;
+    }
+    .intl-service-item .dropdown-item {
+        padding: 5px 12px !important;
+        font-size: 0.9rem !important;
+    }
+  }
+
+  /* Submenu dropdown flyout styling */
+  @media (min-width: 992px) {
+    .dropdown-submenu {
+      position: relative;
+    }
+    .dropdown-submenu .submenu-list {
+      top: 0;
+      left: 100% !important;
+      margin-top: -1px;
+      display: none;
+      border-radius: 12px !important;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 10px 0 !important;
+      min-width: 260px !important;
+      background-color: #ffffff !important;
+    }
+    .dropdown-submenu:hover .submenu-list {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .dropdown-submenu .dropdown-toggle-submenu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .dropdown-submenu .submenu-list .dropdown-item {
+      padding: 8px 20px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      color: #334155 !important;
+      border-bottom: none !important;
+    }
+    .dropdown-submenu .submenu-list .dropdown-item:hover {
+      background-color: #f1f5f9 !important;
+      color: #0d9488 !important;
+    }
+  }
+
+  /* Mobile nested dropdown submenu style */
+  @media (max-width: 991px) {
+    .dropdown-submenu .submenu-list {
+      display: block !important;
+      position: static !important;
+      box-shadow: none !important;
+      border: none !important;
+      background-color: transparent !important;
+      padding-left: 20px !important;
+      padding-top: 5px !important;
+      padding-bottom: 5px !important;
+    }
+    .dropdown-submenu .submenu-list .dropdown-item {
+      padding: 6px 15px !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      color: #475569 !important;
+      border-bottom: none !important;
+      background-color: transparent !important;
+    }
+    .dropdown-submenu .submenu-list .dropdown-item:hover {
+      color: #0d9488 !important;
+    }
+  }
+</style>
+
+
+
+  <!-- End of sticky-header-wrapper -->
+  
+    @yield('content')
+<footer class="footer-section pt-5 pb-2">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+        <h5 class="fw-bold mb-3">Services</h5>
+        <ul class="list-unstyled footer-list">
+          <li><a href="{{ route('international-shipping') }}" class="footer-link">International Freight</a></li>
+          <li><a href="{{ route('express-parcel') }}" class="footer-link">Express Parcel Delivery</a></li>
+          <li><a href="{{ route('3pl') }}" class="footer-link">3PL & Warehousing</a></li>
+          <li><a href="{{ route('b2b') }}" class="footer-link">B2B Bulk Shipping</a></li>
+          <li><a href="{{ route('services') }}" class="footer-link">All Services</a></li>
+        </ul>
+      </div>
+      <!-- Company -->
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+        <h5 class="fw-bold mb-3">Company</h5>
+        <ul class="list-unstyled footer-list">
+          <li><a href="{{ route('about') }}" class="footer-link">About Scan2Freight</a></li>
+          <li><a href="{{ route('career') }}" class="footer-link">Careers</a></li>
+          <li><a href="{{ route('partner') }}" class="footer-link">Become a Partner</a></li>
+          <li><a href="{{ route('contact') }}" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+      <!-- Support & Portal -->
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+        <h5 class="fw-bold mb-3">Support & Portal</h5>
+        <ul class="list-unstyled footer-list">
+          <li><a href="{{ route('login') }}" class="footer-link">Customer Login</a></li>
+          <li><a href="{{ route('track') }}" class="footer-link">Track Shipment</a></li>
+          <li><a href="{{ route('help') }}" class="footer-link">Help Center</a></li>
+          <li><a href="{{ route('faqs') }}" class="footer-link">FAQs</a></li>
+        </ul>
+      </div>
+      <!-- Contact Info -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h5 class="fw-bold mb-3">Headquarters</h5>
+        <ul class="list-unstyled footer-list">
+          <li><span class="footer-link text-white-50"><i class="bi bi-geo-alt me-2"></i> Ludhiana, Punjab, India</span></li>
+          <li><a href="mailto:support@scan2freight.com" class="footer-link"><i class="bi bi-envelope me-2"></i> support@scan2freight.com</a></li>
+          <li><a href="tel:+918000000000" class="footer-link"><i class="bi bi-telephone me-2"></i> +91 800 000 0000</a></li>
+        </ul>
+      </div>
+    </div>
+      <hr>
+
+      <div class="country-footer">
+      <div class="row align-items-center">
+        <!-- Left Links -->
+                
+    </div>
+  </div>
+    <div class="row align-items-center pt-3 pb-2">
+      <div class="col-12 col-md-3 text-centercfooter-logo-sec text-md-start mb-3 mb-md-0">
+        <span class="footer-logo-text">Scan2<span class="text-cyan">Freight</span></span>
+        
+        <div class="all-rights">© 2026 Scan2Freight. All rights reserved</div>
+      </div>
+      <div class="col-12 col-md-6 text-center mb-3 mb-md-0 
+             ">
+        <div class="follow mb-2">Follow Us On Social:</div>
+        <div class="d-flex justify-content-center gap-3">
+          <a target="_blank" href="https://www.facebook.com/Scan2Freight.Official" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f fa-lg"></i></a>
+          <a target="_blank" href="https://www.instagram.com/scan2freight.official/" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
+          <a target="_blank" href="https://x.com/Scan2FreightIndia" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a target="_blank" href="https://www.youtube.com/Scan2FreightIndia" class="footer-social-link" aria-label="LinkedIn"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+
+               <div class="col-12 col-md-3 download text-center text-md-start">
+        
+         <div class="terms-section">
+        <div class="terms-nav">
+          <a href="#" class="terms-link">Terms of Use</a>
+          <i class="fas fa-chevron-right terms-arrow"></i>
+          <a href="#" class="terms-link">Privacy Policy</a>
+          
+        </div>
+      </div>
+      </div>   
+
+          </div>
+  </div>
+</footer>
+
+
+<div class="modal fade" id="eBookingModal" tabindex="-1" aria-labelledby="eBookingLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="eBookingLabel">Scan2Freight</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <!-- <p>We will be at your door, when you wish. Use our e-booking service for your convenience.</p> -->
+         <p>We deliver your shipments reliably and on time. Choose your country to continue with Scan2Freight services</p>
+        <div class="mb-3 country-select">
+          <label for="countrySelect" class="form-label">Choose a Country</label>
+          <select onchange="if(this.value) window.location.href=this.value;">
+              <option selected="">Select</option>
+              <option value="https://www.scan2freight.com/in/">India</option>
+              <option value="https://www.scan2freight.com/usa/">USA</option>
+              <option value="https://www.scan2freight.com/uk/">UK</option>
+              <option value="https://www.scan2freight.com/lk/">Sri Lanka</option>
+              <option value="https://www.scan2freight.com/ca/">Canada</option>
+              <option value="https://www.scan2freight.com/sg/">Singapore</option>
+              <option value="https://www.scan2freight.com/uae/">UAE</option>
+              <option value="https://www.scan2freight.com/malaysia/">Malaysia</option>
+              <option value="https://www.scan2freight.com/kenya/">Kenya</option>
+          </select>
+
+        </div>
+
+        <!-- <img src="https://scan2freight-images.scan2freight.com/scan2freight-web2.0/india/logo-color.png" alt="Scan2Freight Logo" class="scan2freight-logo img-fluid"> -->
+              <!-- fallback if not set -->
+        <img src="{{ asset('assets/theme') }}/logo-color.png" alt="Scan2Freight Logo" class="scan2freight-logo img-fluid">
+            </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+ <script src="{{ asset('assets/theme') }}/jquery-3.6.0.min.js.download"></script>
+<script src="{{ asset('assets/theme') }}/aos.js.download"></script>
+<script src="{{ asset('assets/theme') }}/bootstrap.bundle.min.js.download"></script>
+    <!-- jQuery & Slick JS -->
+    <script src="{{ asset('assets/theme') }}/slick.min.js.download"></script>
+
+<!-- CRS -->
+ <link rel="stylesheet" href="{{ asset('assets/theme') }}/swiper-bundle.min.css">
+
+<script src="{{ asset('assets/theme') }}/TweenMax.min.js.download"></script>
+
+
+
+<!-- END -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/scan2freight-theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<div class="wppopups-whole" style="display: none"></div><script type="text/javascript" src="{{ asset('assets/theme') }}/hooks.min.js.download" id="wp-hooks-js"></script>
+<script type="text/javascript" id="wppopups-js-extra">
+/* <![CDATA[ */
+var wppopups_vars = {"is_admin":"","ajax_url":"https://www.scan2freight.com/wp-admin/admin-ajax.php","pid":"4388","is_front_page":"","is_blog_page":"","is_category":"","site_url":"https://www.scan2freight.com","is_archive":"","is_search":"","is_singular":"1","is_preview":"","facebook":"","twitter":"","val_required":"This field is required.","val_url":"Please enter a valid URL.","val_email":"Please enter a valid email address.","val_number":"Please enter a valid number.","val_checklimit":"You have exceeded the number of allowed selections: {#}.","val_limit_characters":"{count} of {limit} max characters.","val_limit_words":"{count} of {limit} max words.","disable_form_reopen":"__return_false"};
+//# sourceURL=wppopups-js-extra
+/* ]]> */
+</script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/wppopups.js.download" id="wppopups-js"></script>
+<script type="text/javascript" id="track-shipment-js-extra">
+/* <![CDATA[ */
+var track_ajax_obj = {"ajax_url":"https://www.scan2freight.com/wp-admin/admin-ajax.php"};
+//# sourceURL=track-shipment-js-extra
+/* ]]> */
+</script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/track-shipment.js.download" id="track-shipment-js"></script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/i18n.min.js.download" id="wp-i18n-js"></script>
+<script type="text/javascript" id="wp-i18n-js-after">
+/* <![CDATA[ */
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+/* ]]> */
+</script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/index.js.download" id="swv-js"></script>
+<script type="text/javascript" id="contact-form-7-js-before">
+/* <![CDATA[ */
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/www.scan2freight.com\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+//# sourceURL=contact-form-7-js-before
+/* ]]> */
+</script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/index(1).js.download" id="contact-form-7-js"></script>
+<script type="text/javascript" src="{{ asset('assets/theme') }}/owl.carousel.min.js.download" id="owl-carousel-min-js-js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.scan2freight.com/wp-includes/js/wp-emoji-release.min.js?ver=6.9.5"}}
+</script>
+<script type="module">
+/* <![CDATA[ */
+/*! This file is auto-generated */
+const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(window._wpemojiSettings=a,"wpEmojiSettingsSupports"),s=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const a=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===a[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,a){let r;const o=(r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),s=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(e=>{s[e]=t(o,e,n,a)}),s}function r(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}a.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),c.toString(),p.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"});const r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=e=>{i(n=e.data),r.terminate(),t(n)})}catch(e){}i(n=f(s,u,c,p))}t(n)}).then(e=>{for(const n in e)a.supports[n]=e[n],a.supports.everything=a.supports.everything&&a.supports[n],"flag"!==n&&(a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&a.supports[n]);var t;a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&!a.supports.flag,a.supports.everything||((t=a.source||{}).concatemoji?r(t.concatemoji):t.wpemoji&&t.twemoji&&(r(t.twemoji),r(t.wpemoji)))});
+//# sourceURL=https://www.scan2freight.com/wp-includes/js/wp-emoji-loader.min.js
+/* ]]> */
+</script>
+
+<div id="gotrust-cookie-banner" data-consent-banner="gotrust"></div> 
+
+<script> 
+(function () { 
+function ready(fn){ 
+if (document.readyState !== 'loading') fn(); 
+else document.addEventListener('DOMContentLoaded', fn); 
+} 
+function tryInit() { 
+if (!window.CookieBanner || typeof window.CookieBanner.init !== 'function') { 
+return false; 
+} 
+var el = document.querySelector('#gotrust-cookie-banner'); 
+if (!el) return false; 
+if (el.__gotrustMounted) return true; 
+var respectDNT = (navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes'); 
+window.CookieBanner.init('#gotrust-cookie-banner', { 
+domainUrl: 'https://www.scan2freight.com', 
+environment: 'https://gotrust-poc.scan2freight.com', 
+domain_id: '9f57c63d-b389-449d-a83c-39fc19164281', 
+}); 
+return true; 
+} 
+ready(function () { 
+if (tryInit()) return;
+function onReady() { 
+if (tryInit()) window.removeEventListener('CookieBannerReady', onReady); 
+} 
+window.addEventListener('CookieBannerReady', onReady); 
+var attempts = 0; 
+var t = setInterval(function () { 
+attempts++; 
+if (tryInit() || attempts > 20) clearInterval(t); 
+}, 100); 
+}); 
+})(); 
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const path = window.location.pathname;
+    const header = document.querySelector(".sticky-header-wrapper");
+    const pathClassMap = {
+      "/feature/": "menu",
+      "/blog/": "menu",
+      "/board-of-director/": "menu",
+      "/about-us/": "menu",
+      "/shipment/": "menu",
+       "/investor-relation/": "menu",
+      "/tcl/": "menu",
+      "/b2b-enterprise/": "menu",
+      "/track-your-shipment/": "menu",
+      "/express-parcel/": "menu",
+      "/industry-solution/": "menu",
+      "/csr/": "menu",
+      "/faq/": "menu",
+      "/customer-care/": "menu",
+      "/support-business-inquiry/": "menu",
+      "/support-locate-us/": "menu",
+      "/express-premium/": "menu",
+      "/support-service-guide/": "menu",
+      "/d2c/": "menu",
+      "/international-shipping/": "menu",
+      "/african-freight/": "menu",
+      "/mongolia-freight/": "menu",
+      "/service-3pl/": "menu",
+      "/service-ltl/": "menu",
+      "/about/": "menu",
+      "/career/": "menu",
+      "/personal-courier/": "menu",
+      "/privacy/": "menu",
+      "/terms/": "menu",
+      "/media/": "menu",
+      "/raftaar/": "menu",
+      "/ondc/": "menu",
+      "/partner/": "menu",
+      "/case-study/": "menu",
+    };
+
+    // Loop through the map and apply class if matched
+    for (const [pathKey, className] of Object.entries(pathClassMap)) {
+      if (path.includes(pathKey)) {
+        header.classList.add(className);
+        break; // Stop after first match
+      }
+    }
+  });
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Sirf India page ke liye
+    // alert(window.location.pathname);
+    if (window.location.pathname === "/in/") {
+  // alert(window.location.pathname);
+        // Check agar pehle select nahi hua
+        if (!localStorage.getItem("countrySelected")) {
+            // Get location from IP
+            $.get("https://ipapi.co/json/", function (response) {
+                var country = response.country_name; // e.g. "India"
+                // alert(country);
+                // If NOT India, then show popup
+                if (country != "India") {
+                    alert(country);
+                    var myModal = new bootstrap.Modal(document.getElementById("eBookingModal"));
+                    myModal.show();
+                     alert(country);
+                    // Dropdown change event
+                    document.querySelector("#eBookingModal select").addEventListener("change", function () {
+                        if (this.value && this.value !== "Select") {
+                            localStorage.setItem("countrySelected", "yes");
+                            window.location.href = this.value;
+                        }
+                    });
+                }
+            }, "json");
+        }
+    }
+});
+
+</script>
+
+
+
+    <script>
+        // Initialize AOS with center trigger
+        AOS.init({
+            once: false, // Animation can happen multiple times
+            offset: 150, // Trigger when element is 150px from bottom of viewport
+            anchorPlacement: 'center-center' // Trigger when element's center hits viewport center
+        });
+    </script>
+
+
+
+<script>
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    let navToggler = document.querySelector(".navbar-toggler");
+    let mainNav = document.querySelector("#navbarNav");
+
+    if (navToggler && mainNav) {
+        navToggler.addEventListener("click", function () {
+            mainNav.classList.toggle("show"); // Toggle menu open/close
+            let isExpanded = mainNav.classList.contains("show");
+            navToggler.setAttribute("aria-expanded", isExpanded.toString());
+        });
+    }
+});
+</script>
+
+
+<script>
+  window.addEventListener('scroll', function () {
+    const header = document.getElementById('mainHeader');
+    if (window.scrollY > 50) {
+      header.classList.add('sticky');
+    } else {
+      header.classList.remove('sticky');
+    }
+  });
+</script>
+
+
+
+    <script src="{{ asset('assets/theme') }}/popper.min.js.download"></script>
+
+    <!-- <script src="{{ asset('js/main.js') }}"></script>
+    <script src="{{ asset('js/scroll-animations.js') }}"></script>
+    <script src="{{ asset('js/navbar.js') }}"></script>
+    <script src="{{ asset('js/logo-switch.js') }}"></script>
+    <script src="{{ asset('js/mobile-dropdown.js') }}"></script>
+    <script src="{{ asset('js/tab-interaction.js') }}"></script>
+    <script src="{{ asset('js/media-line.js') }}"></script>
+    <script src="{{ asset('js/media-tabs.js') }}"></script> -->
+
+    <script src="{{ asset('assets/theme') }}/navbar.js.download"></script>
+    <script src="{{ asset('assets/theme') }}/logo-switch.js.download"></script>
+    <script src="{{ asset('assets/theme') }}/mobile-dropdown.js.download"></script>
+    <script src="{{ asset('assets/theme') }}/slider-optimizations.js.download"></script>
+    <script src="{{ asset('assets/theme') }}/partners-slider-fix.js.download"></script>
+
+    <!-- Extra Speed Optimization for Slick Slider -->
+  
+
+    <script src="{{ asset('assets/theme') }}/masonry.pkgd.min.js.download"></script>
+  <script src="{{ asset('assets/theme') }}/imagesloaded.pkgd.min.js.download"></script>
+  
+    <!-- Owl Carousel JS -->
+<script src="{{ asset('assets/theme') }}/owl.carousel.min(1).js.download"></script>
+    <!-- AOS Animation JS -->
+<script src="{{ asset('assets/theme') }}/aos(1).js.download"></script>
+<script src="{{ asset('assets/theme') }}/gsap.min.js.download"></script>
+<script src="{{ asset('assets/theme') }}/ScrollTrigger.min.js.download"></script>
+<!-- Slick slider initialization moved to slider-optimizations.js -->
+<script>
+  // const animations = [
+  //   {
+  //     id: 'bm-animation',
+  //     path: '/images/scan2freight-suite-line.json'
+  //   },
+  //   {
+  //     id: 'smart-solution',
+  //     path: '/images/smart-solution.json'
+  //   },
+  //   {
+  //     id: 'ship-smart',
+  //     path: '/images/ship-smart.json'
+  //   },
+  //   {
+  //     id: 'testimonial-section-line',
+  //     path: '/images/testimonial-section-line.json'
+  //   },
+  //   {
+  //     id: 'home-media-line',
+  //     path: '/images/home-media-line.json'
+  //   }
+  // ];
+    const animations = [
+    {
+      id: 'bm-animation',
+      path: "{{ asset('assets/theme') }}/scan2freight-suite-line.json"
+    },
+    {
+      id: 'smart-solution',
+      path: "{{ asset('assets/theme') }}/smart-solution.json"
+    },
+    {
+      id: 'ship-smart',
+      path: "{{ asset('assets/theme') }}/ship-smart.json"
+    },
+    {
+      id: 'testimonial-section-line',
+      path: "{{ asset('assets/theme') }}/testimonial-section-line.json"
+    },
+    {
+      id: 'home-media-line',
+      path: "{{ asset('assets/theme') }}/home-media-line.json"
+    }
+  ];
+ 
+
+  animations.forEach(({ id, path }) => {
+    let started = false;
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+
+          bodymovin.loadAnimation({
+            container: element,
+            renderer: 'svg',
+            loop: false,
+            autoplay: true,
+            path: path
+          });
+        }
+      });
+    }, {
+      threshold: 0.5
+    });
+
+    observer.observe(element);
+  });
+</script>
+
+
+
+<script>
+ $(document).ready(function () {
+  // Hide all but active content
+  $('.service-content').not('.active-content').hide();
+
+  var serviceTabsCarousel = $('.service-tabs-carousel').owlCarousel({
+    loop: false,
+    nav: true,
+    dots: false,
+    navText: [
+      '<i class="fas fa-chevron-left"></i>',
+      '<i class="fas fa-chevron-right"></i>'
+    ],
+    margin: 10,
+    autoWidth: true,
+    autoHeight: true,
+    stagePadding: 10,
+    responsive: {
+      0: {
+        items: 2
+      },
+      768: {
+        items: 4
+      }
+    },
+    onInitialized: function(event) {
+      updateNavButtonsState(event.relatedTarget);
+    },
+    onResized: function(event) {
+      updateNavButtonsState(event.relatedTarget);
+    }
+  });
+
+  function updateContent(tabElement) {
+    const tabText = $(tabElement).text().trim();
+    const contentId = tabText.toLowerCase().replace(' ', '-') + '-content';
+
+    $('.service-tab-item').removeClass('active');
+    $(tabElement).addClass('active');
+    $('.service-content').removeClass('active-content').hide();
+
+    if (tabText === '3PL') {
+      $('#3pl-content').addClass('active-content').show();
+    } else {
+      $('#' + contentId).addClass('active-content').show();
+    }
+  }
+
+  $('.service-tab-item').on('click', function () {
+    updateContent(this);
+  });
+
+  serviceTabsCarousel.on('changed.owl.carousel', function (event) {
+    const carousel = event.relatedTarget;
+    const currentIndex = carousel.relative(carousel.current());
+
+    // Only target non-cloned original items
+    const currentTab = $('.service-tab-item').not('.cloned').eq(currentIndex);
+    if (currentTab.length) {
+      updateContent(currentTab);
+    }
+    
+    // Update nav buttons active/inactive states
+    updateNavButtonsState(carousel);
+  });
+  
+  // Function to update nav buttons state based on carousel position
+  function updateNavButtonsState(carousel) {
+    // Check if at the beginning
+    if (carousel.current() <= 0) {
+      $('.service-tabs-carousel .owl-prev').addClass('disabled');
+    } else {
+      $('.service-tabs-carousel .owl-prev').removeClass('disabled');
+    }
+    
+    // Check if at the end (accounting for visible items)
+    const lastVisible = carousel.items().length - carousel.settings.items;
+    if (carousel.current() >= lastVisible) {
+      $('.service-tabs-carousel .owl-next').addClass('disabled');
+    } else {
+      $('.service-tabs-carousel .owl-next').removeClass('disabled');
+    }
+  }
+  
+  // Initial check for nav buttons state
+  setTimeout(function() {
+    const carousel = $('.service-tabs-carousel').data('owl.carousel');
+    if (carousel) {
+      updateNavButtonsState(carousel);
+    }
+  }, 100);
+});
+</script>
+<script>
+  // Initialize AOS Animation
+  document.addEventListener('DOMContentLoaded', function() {
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-in-out',
+      once: true,
+      mirror: false
+      // disableMutationObserver: false
+    });
+
+    // Add animation to trust banner elements
+    const trustSection = document.querySelector('.trust-banner-section');
+    const trustHeading = document.querySelector('.trust-heading');
+    const trustSubtext = document.querySelector('.trust-subtext');
+    const trustButton = document.querySelector('.btn-know-more');
+    
+    if (trustSection && trustHeading && trustSubtext && trustButton) {
+      // Add animation attributes
+      trustHeading.setAttribute('data-aos', 'fade-up');
+      trustSubtext.setAttribute('data-aos', 'fade-up');
+      trustSubtext.setAttribute('data-aos-delay', '200');
+      trustButton.setAttribute('data-aos', 'fade-up');
+      trustButton.setAttribute('data-aos-delay', '400');
+      
+      // Add hover effect to button
+      trustButton.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-3px)';
+      });
+      
+      trustButton.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    }
+    
+    // Business Verticals section interactivity
+    const verticalCards = document.querySelectorAll('.vertical-card');
+    
+    verticalCards.forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        const caption = this.querySelector('.vertical-caption');
+        if (caption) {
+          caption.style.transform = 'translateY(0)';
+        }
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        const caption = this.querySelector('.vertical-caption');
+        if (caption) {
+          caption.style.transform = 'translateY(0)';
+        }
+      });
+    });
+  });
+</script>
+<script>
+  // Partners carousel initialization moved to slider-optimizations.js
+</script>
+<!-- Services slider initialization moved to slider-optimizations.js -->
+
+
+
+
+
+<script>
+// Autoplay horizontal scroll for update bar
+document.addEventListener("DOMContentLoaded", function () {
+  const bar = document.getElementById('updateBarContent'); if (!bar) return;
+  let scrollAmount = 0;
+  let speed = 5; // Increased speed here
+
+  // Duplicate content for seamless loop
+  bar.innerHTML += bar.innerHTML;
+
+  function scrollBar() {
+    scrollAmount += speed;
+    if (scrollAmount >= bar.scrollWidth / 5) {
+      scrollAmount = 0;
+    }
+    bar.style.transform = `translateX(-${scrollAmount}px)`;
+    requestAnimationFrame(scrollBar);
+  }
+  scrollBar();
+});
+</script>
+
+
+
+<script>
+// Autoplay horizontal scroll for update bar
+document.addEventListener("DOMContentLoaded", function () {
+  const bar = document.getElementById('partnercontent'); if (!bar) return;
+  let scrollAmount = 0;
+  let speed = 3; // Increased speed here
+
+  // Duplicate content for seamless loop
+  bar.innerHTML += bar.innerHTML;
+
+  function scrollBar() {
+    scrollAmount += speed;
+    if (scrollAmount >= bar.scrollWidth / 5) {
+      scrollAmount = 0;
+    }
+    bar.style.transform = `translateX(-${scrollAmount}px)`;
+    requestAnimationFrame(scrollBar);
+  }
+  scrollBar();
+});
+</script>
+
+
+  <!-- JavaScript Files -->
+   <script src="{{ asset('assets/theme') }}/awards-media-tabs.js.download"></script>
+
+   <script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<script>
+  const animations2 = [
+
+    {
+      id: 'business-verticals-line',
+      path: '{{ asset('assets/theme') }}/business-verticals-line.json'
+    },
+    {
+      id: 'shipping-features',
+      path: '{{ asset('assets/theme') }}/shipping-features.json'
+    }
+  ];
+
+  animations2.forEach(({ id, path }) => {
+    let started = false;
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+
+          bodymovin.loadAnimation({
+            container: element,
+            renderer: 'svg',
+            loop: false,
+            autoplay: true,
+            path: path
+          });
+        }
+      });
+    }, {
+      threshold: 0.5
+    });
+
+    observer.observe(element);
+  });
+</script>
+
+<script>
+  $(document).ready(function() {
+    // FAQ section interactivity
+    const accordionButtons = document.querySelectorAll('.accordion-button');
+    
+    accordionButtons.forEach(button => {
+      button.addEventListener('mouseenter', function() {
+        this.style.color = 'var(--brand-primary)';
+      });
+      
+      button.addEventListener('mouseleave', function() {
+        if (!this.classList.contains('collapsed')) {
+          this.style.color = 'var(--brand-primary)';
+        } else {
+          this.style.color = 'var(--brand-secondary)';
+        }
+      });
+      
+      button.addEventListener('click', function() {
+        // Add a slight delay to smooth out the transition
+        setTimeout(() => {
+          // Update the color based on collapsed state
+          accordionButtons.forEach(btn => {
+            if (btn !== this) {
+              btn.style.color = 'var(--brand-secondary)';
+            }
+          });
+          
+          if (this.classList.contains('collapsed')) {
+            this.style.color = 'var(--brand-secondary)';
+          } else {
+            this.style.color = 'var(--brand-primary)';
+          }
+        }, 50);
+      });
+    });
+  });
+</script>
+
+<script>
+// Autoplay horizontal scroll for update bar
+document.addEventListener("DOMContentLoaded", function () {
+  const bar = document.getElementById('updateBarContent'); if (!bar) return;
+  let scrollAmount = 0;
+  let speed = 1; // pixels per frame
+
+  // Duplicate content for seamless loop
+  bar.innerHTML += bar.innerHTML;
+
+  function scrollBar() {
+    scrollAmount += speed;
+    if (scrollAmount >= bar.scrollWidth / 2) {
+      scrollAmount = 0;
+    }
+    bar.style.transform = `translateX(-${scrollAmount}px)`;
+    requestAnimationFrame(scrollBar);
+  }
+  scrollBar();
+});
+  </script>
+
+
+<script>
+  const animations3 = [
+ 
+    {
+      id: 'board-top',
+      path: '{{ asset('assets/theme') }}/board-top.json'
+    },
+    {
+      id: 'board-down',
+      path: '{{ asset('assets/theme') }}/team.json'
+    }
+  ];
+ 
+  animations3.forEach(({ id, path }) => {
+    let started = false;
+    const element = document.getElementById(id);
+ 
+    if (!element) return;
+ 
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+ 
+          bodymovin.loadAnimation({
+            container: element,
+            renderer: 'svg',
+            loop: false,
+            autoplay: true,
+            path: path
+          });
+        }
+      });
+    }, {
+      threshold: 0.5
+    });
+ 
+    observer.observe(element);
+  });
+</script>
+
+<script>
+  const animations4 = [
+
+   {
+      id: 'b2b-industry',
+      path: '{{ asset('assets/theme') }}/industry-line.json'
+    },
+    {
+      id: 'b2b-service',
+      path: '{{ asset('assets/theme') }}/service-we-offer.json'
+    }
+   
+  ];
+
+  animations4.forEach(({ id, path }) => {
+    let started = false;
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+
+          bodymovin.loadAnimation({
+            container: element,
+            renderer: 'svg',
+            loop: false,
+            autoplay: true,
+            path: path
+          });
+        }
+      });
+    }, {
+      threshold: 0.5
+    });
+
+    observer.observe(element);
+  });
+</script>
+
+<script>
+  $(window).on('load', function () {
+    var $container = $('.masonry');
+    
+    // Initialize Masonry after images are loaded
+    imagesLoaded($container, function() {
+      $container.masonry({
+        itemSelector: '.col-lg-4',
+        percentPosition: true
+      });
+    });
+  });
+</script>
+
+
+  
+<!-- Floating Contact Widget -->
+<style>
+  .floating-contact-widget {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .contact-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+    pointer-events: none;
+  }
+  .contact-option:hover {
+    color: white;
+    transform: scale(1.1) !important;
+  }
+  .contact-option.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .contact-option.whatsapp {
+    background-color: #25D366;
+  }
+  .contact-option.instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  }
+  .contact-main {
+    width: 65px;
+    height: 65px;
+    background-color: var(--accent, #c81426);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 8px 25px rgba(200,20,38,0.4);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .contact-main:hover {
+    transform: scale(1.1);
+  }
+  .contact-main i {
+    transition: transform 0.3s;
+  }
+  .contact-main.active i {
+    transform: rotate(90deg);
+  }
+</style>
+
+<div class="floating-contact-widget">
+  <a href="https://wa.me/919999999999" target="_blank" class="contact-option whatsapp" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <a href="https://instagram.com/scan2freight.official" target="_blank" class="contact-option instagram" aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <div class="contact-main" id="contactMainBtn">
+    <i class="fas fa-comment-dots"></i>
+  </div>
+</div>
+
+<script>
+  document.getElementById('contactMainBtn').addEventListener('click', function() {
+    this.classList.toggle('active');
+    const icon = this.querySelector('i');
+    if (this.classList.contains('active')) {
+      icon.classList.remove('fa-comment-dots');
+      icon.classList.add('fa-times');
+    } else {
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-comment-dots');
+    }
+    
+    document.querySelectorAll('.contact-option').forEach(function(el) {
+      el.classList.toggle('show');
+    });
+  });
+</script>
+<!-- End Floating Contact Widget -->	  
+ <!-- Vendor -->
+
+
+<script>
+  $(document).ready(function () {
+    var $carousel = $("#serviceCarousel");
+
+    $carousel.owlCarousel({
+      loop: false,
+      margin: 24,
+      nav: true,
+      dots: false,
+      items: 3, // Show 3 by default
+      navText: ['<span class="prev-btn">&#10094;</span>', '<span class="next-btn">&#10095;</span>'],
+      responsive: {
+        0: { items: 1 },
+        768: { items: 2 },
+        1024: { items: 3 }
+      },
+      onInitialized: updateNavState,
+      onChanged: updateNavState
+    });
+
+    function updateNavState(event) {
+      var carousel = event.relatedTarget;
+      var current = carousel.current();
+      var total = carousel.items().length;
+
+      var $prevBtn = $carousel.find('.owl-prev span');
+      var $nextBtn = $carousel.find('.owl-next span');
+
+      if (current === 0) {
+        $prevBtn.addClass("inactive").removeClass("active");
+      } else {
+        $prevBtn.addClass("active").removeClass("inactive");
+      }
+
+      if (current + carousel.options.items >= total) {
+        $nextBtn.addClass("inactive").removeClass("active");
+      } else {
+        $nextBtn.addClass("active").removeClass("inactive");
+      }
+    }
+  });
+</script>
+
+  
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Set the first stat card as active by default
+    const statCards = document.querySelectorAll('.crs-stats-section .crs-stat-card');
+    if (statCards.length > 0) {
+      statCards[0].classList.add('crs-active');
+     
+      // Add event listeners to all stat cards
+      statCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          // If hovering over a card that's not the first one, remove active class from first card
+          if (this !== statCards[0]) {
+            statCards[0].classList.remove('crs-active');
+          }
+        });
+       
+        card.addEventListener('mouseleave', function() {
+          // When leaving any card, if no card is being hovered,
+          // add active class back to first card
+          setTimeout(() => {
+            const isAnyHovered = Array.from(statCards).some(card =>
+              card.matches(':hover'));
+            if (!isAnyHovered) {
+              statCards[0].classList.add('crs-active');
+            }
+          }, 50);
+        });
+      });
+    }
+  });
+</script>
+
+<script>
+  const tabs = document.querySelectorAll('.locateus .tab-btn');
+  const contents = document.querySelectorAll('.locateus .tab-content');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove all active states
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+
+      // Activate selected
+      btn.classList.add('active');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+</script>
+
+
+ <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // === STATS SECTION ===
+    const statCards = document.querySelectorAll('.crs-stats-section .crs-stat-card');
+    if (statCards.length > 0) {
+      statCards[0].classList.add('crs-active');
+
+      statCards.forEach(card => {
+        card.addEventListener('mouseenter', function () {
+          if (this !== statCards[0]) {
+            statCards[0].classList.remove('crs-active');
+          }
+        });
+
+        card.addEventListener('mouseleave', function () {
+          setTimeout(() => {
+            const isAnyHovered = Array.from(statCards).some(card =>
+              card.matches(':hover')
+            );
+            if (!isAnyHovered) {
+              statCards[0].classList.add('crs-active');
+            }
+          }, 50);
+        });
+      });
+    }
+
+    // === EXPANDABLE CARDS SECTION ===
+    const expandableCards = document.querySelectorAll('.crs-expandable-card');
+    expandableCards.forEach(card => {
+      card.addEventListener('mouseenter', function () {
+        const isExpanded = this.classList.contains('crs-expanded');
+
+        // Remove 'crs-expanded' only from other cards
+        expandableCards.forEach(c => {
+          if (c !== this) c.classList.remove('crs-expanded');
+        });
+
+        // Add class only if not already expanded
+        if (!isExpanded) {
+          this.classList.add('crs-expanded');
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+<script>
+// Autoplay horizontal scroll for update bar
+document.addEventListener("DOMContentLoaded", function () {
+  const bar = document.getElementById('dtocpartnercontent'); if (!bar) return;
+  let scrollAmount = 0;
+  let speed = 1; // Increased speed here
+
+  // Duplicate content for seamless loop
+  bar.innerHTML += bar.innerHTML;
+
+  function scrollBar() {
+    scrollAmount += speed;
+    if (scrollAmount >= bar.scrollWidth / 5) {
+      scrollAmount = 0;
+    }
+    bar.style.transform = `translateX(-${scrollAmount}px)`;
+    requestAnimationFrame(scrollBar);
+  }
+  scrollBar();
+});
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    // Get all slides and filter out empty ones
+    const allSlides = document.querySelectorAll('.industry-slide');
+    const slides = Array.from(allSlides).filter(slide => {
+        // Check if slide has any cards with content
+        const cards = slide.querySelectorAll('.industry-card');
+        return Array.from(cards).some(card => {
+            const hasTitle = card.querySelector('.industry-card-title') && 
+                            card.querySelector('.industry-card-title').textContent.trim() !== '';
+            const hasImage = card.querySelector('.card-main-image') !== null;
+            const hasIcon = card.querySelector('.card-icon') !== null;
+            return hasTitle || hasImage || hasIcon;
+        });
+    });
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // Check if elements exist before proceeding
+    if (!slides.length || !prevBtn || !nextBtn) {
+        return;
+    }
+    
+    let currentSlide = 0;
+    let autoPlayInterval = null;
+    const totalSlides = slides.length;
+    const autoPlayDelay = 600000; // 5 seconds for auto-play delay
+    let autoPlayRunning = false; // Track whether auto-play is running
+
+    console.log('Total slides found:', totalSlides);
+    
+    // Function to show specific slide
+    function showSlide(index) {
+        // Ensure index is within bounds
+        if (index < 0 || index >= totalSlides) {
+            console.error('Invalid slide index:', index, 'Total slides:', totalSlides);
+            return;
+        }
+
+        console.log('Showing slide:', index, 'of', totalSlides);
+
+        // Hide all slides
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+        });
+
+        // Add active class to current slide
+        if (slides[index]) {
+            slides[index].classList.add('active');
+            console.log('Active class added to slide:', index);
+        } else {
+            console.error('Slide not found at index:', index);
+        }
+
+        // Disable "Prev" button on the first slide
+        if (index === 0) {
+            prevBtn.disabled = true;  // Disable the "Prev" button on the first slide
+        } else {
+            prevBtn.disabled = false;  // Re-enable the "Prev" button when not on the first slide
+        }
+
+        // Disable "Next" button on the last slide
+        if (index === totalSlides - 1) {
+            nextBtn.disabled = true;  // Disable the "Next" button on the last slide
+            stopAutoPlay(); // Stop auto-play when on the last slide
+        } else {
+            nextBtn.disabled = false;  // Re-enable the "Next" button when not on the last slide
+        }
+
+        // Update bottom indicators
+        updateIndicators(index);
+    }
+
+    // Function to update bottom indicators
+    function updateIndicators(slideIndex) {
+        const currentSlideElement = slides[slideIndex];
+        const indicators = currentSlideElement.querySelectorAll('.card-bottom-indicator');
+        
+        // Reset all indicators in current slide
+        indicators.forEach(indicator => {
+            indicator.classList.remove('active');
+        });
+
+        // Activate the second card's indicator (as shown in the design)
+        if (indicators.length > 1) {
+            indicators[1].classList.add('active');
+        }
+    }
+
+    // Next slide function with looping
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        console.log('Next slide - moving to:', currentSlide);
+        showSlide(currentSlide);
+    }
+
+    // Previous slide function with looping
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        console.log('Previous slide - moving to:', currentSlide);
+        showSlide(currentSlide);
+    }
+
+    // Auto-play functionality with looping
+    function startAutoPlay() {
+        if (autoPlayRunning) return;  // If auto-play is already running, do nothing
+        stopAutoPlay(); // Clear any existing interval
+        autoPlayInterval = setInterval(function() {
+            nextSlide(); // nextSlide() now handles looping automatically
+        }, autoPlayDelay);
+        autoPlayRunning = true;  // Mark auto-play as running
+    }
+
+    function stopAutoPlay() {
+        if (autoPlayInterval) {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = null;
+            autoPlayRunning = false;  // Mark auto-play as stopped
+        }
+        console.log('Auto-play stopped');
+    }
+
+    // Event listeners for navigation buttons
+    nextBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Next button clicked');
+        nextSlide();
+        stopAutoPlay(); // Stop auto-play when user interacts
+    });
+
+    prevBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Previous button clicked');
+        prevSlide();
+        stopAutoPlay(); // Stop auto-play when user interacts
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') {
+            prevSlide();
+            stopAutoPlay();
+        } else if (e.key === 'ArrowRight') {
+            nextSlide();
+            stopAutoPlay();
+        }
+    });
+
+    // Pause auto-play on hover
+    const carouselWrapper = document.querySelector('.industry-carousel-wrapper');
+    if (carouselWrapper) {
+        carouselWrapper.addEventListener('mouseenter', stopAutoPlay);
+        carouselWrapper.addEventListener('mouseleave', startAutoPlay);
+    }
+
+    // Touch/swipe support for mobile
+    let startX = 0;
+    let endX = 0;
+
+    if (carouselWrapper) {
+        carouselWrapper.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+        });
+
+        carouselWrapper.addEventListener('touchend', function(e) {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        });
+    }
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = startX - endX;
+
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swipe left - next slide
+                nextSlide();
+            } else {
+                // Swipe right - previous slide
+                prevSlide();
+            }
+            stopAutoPlay(); // Stop auto-play on swipe
+        }
+    }
+
+    // Initialize carousel
+    console.log('Initializing carousel');
+    showSlide(currentSlide);
+    startAutoPlay(); // Start auto-play initially
+});
+</script>
+
+<script>
+  const animationindustry = [
+    {
+      id: 'industry-solution-animation',
+      path: '{{ asset('assets/theme') }}/industry-sol-animation.json'
+    }
+  ];
+ 
+ animationindustry.forEach(({ id, path }) => {
+    let started = false;
+    const element = document.getElementById(id);
+ 
+    if (!element) return;
+ 
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+ 
+          bodymovin.loadAnimation({
+            container: element,
+            renderer: 'svg',
+            loop: false,
+            autoplay: true,
+            path: path
+          });
+        }
+      });
+    }, {
+      threshold: 0.5
+    });
+ 
+    observer.observe(element);
+  });
+</script>
+
+<script>// Make ScrollTrigger available for use in GSAP animations
+gsap.registerPlugin(ScrollTrigger);
+
+// Select the HTML elements needed for the animation
+const scrollSection = document.querySelectorAll(".scroll-vertical");
+
+scrollSection.forEach((section) => {
+  const scrollSectionInner = section.querySelector(".scroll-section");
+  const wrapper = section.querySelector(".wrapper");
+  const items = wrapper.querySelectorAll(".item");
+
+  // Initialize
+  let direction = null;
+
+  if (scrollSectionInner && scrollSectionInner.classList.contains("vertical-section")) {
+    direction = "vertical";
+  } else if (scrollSectionInner && scrollSectionInner.classList.contains("horizontal-section")) {
+    direction = "horizontal";
+  } else {
+    // Default to vertical for scroll-vertical sections
+    direction = "vertical";
+  }
+
+  initScroll(section, items, direction);
+});
+
+function initScroll(section, items, direction) {
+  // Initial states
+  items.forEach((item, index) => {
+    // Set initial position for item containers (except the first)
+    if (index !== 0) {
+      direction == "horizontal"
+        ? gsap.set(item, { xPercent: 100 })
+        : gsap.set(item, { yPercent: 100 });
+    } else {
+      // Ensure first item is fully visible with correct positioning
+      gsap.set(item, { 
+        xPercent: 0, 
+        yPercent: 0, 
+        opacity: 1, 
+        scale: 1,
+        borderRadius: "10px"
+      });
+    }
+    
+    // Set initial opacity for all item content elements
+    const content = item.querySelector('.item_content');
+    if (content) {
+      // Only the first item's content should be visible initially
+      gsap.set(content, { opacity: index === 0 ? 1 : 0 });
+    }
+    
+    // Make sure the media is visible for the first slide
+    const media = item.querySelector('.item-media');
+    if (media && index === 0) {
+      gsap.set(media, { opacity: 1 });
+    }
+  });
+
+  // Track current active content
+  let currentIndex = 0;
+  let previousIndex = -1;
+  
+  // Create separate timeline for content animations
+  const contentTimeline = gsap.timeline();
+
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      pin: true,
+      start: "top top",
+      end: () => `+=${items.length * 100}%`,
+      scrub: 0.5, // Faster scrub for better responsiveness
+      anticipatePin: 1, // Helps with smoother pin transitions
+      fastScrollEnd: true, // Improves behavior on fast scrolling
+      preventOverlaps: true, // Prevents animation overlap issues
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        // Calculate precise scroll progress
+        const totalItems = items.length;
+        const normalizedProgress = self.progress * totalItems; // 0 to totalItems range
+        const currentItemIndex = Math.min(Math.floor(normalizedProgress), totalItems - 1);
+        const nextItemIndex = Math.min(currentItemIndex + 1, totalItems - 1);
+        
+        // Calculate progress within the current item (0 to 1)
+        const progressWithinItem = normalizedProgress - currentItemIndex;
+        
+        // Track fast scrolling by measuring velocity
+        const velocity = Math.abs(self.getVelocity() / 1000);
+        const isFastScroll = velocity > 5; // Threshold for fast scrolling
+        
+        // Reset all content visibility first to handle fast scrolling
+        if (isFastScroll) {
+          items.forEach((item, index) => {
+            const content = item.querySelector('.item_content');
+            if (!content) return;
+            
+            // During fast scrolling, respect our 80% threshold rule
+            if (index === currentItemIndex) {
+              // Hide current content immediately
+              gsap.killTweensOf(content);
+              gsap.set(content, { opacity: progressWithinItem < 0.5 ? 1 : 0 });
+            } else if (index === nextItemIndex && progressWithinItem >= 0.8) {
+              // Show next content only if we've crossed 80% threshold
+              gsap.killTweensOf(content);
+              gsap.set(content, { opacity: 1 });
+            } else {
+              gsap.killTweensOf(content);
+              gsap.set(content, { opacity: 0 });
+            }
+          });
+          return; // Skip the regular animation during fast scrolling
+        }
+        
+        // Handle opacity transitions for all items during normal scrolling
+        items.forEach((item, index) => {
+          const content = item.querySelector('.item_content');
+          if (!content) return;
+          
+          // Special case for the last item to ensure it's always visible when active
+          if (index === totalItems - 1 && currentItemIndex === totalItems - 1) {
+            gsap.killTweensOf(content);
+            gsap.to(content, { opacity: 1, duration: 0.3 });
+            return;
+          }
+          
+          if (index === currentItemIndex) {
+            // Current item's content - start fading out as soon as we begin scrolling
+            if (progressWithinItem > 0) {
+              // Fade out current content more quickly to ensure it's gone before next appears
+              const opacity = 1 - (progressWithinItem * 2); // Faster fade out (0-50% scroll)
+              gsap.killTweensOf(content);
+              gsap.to(content, { 
+                opacity: Math.max(0, opacity), 
+                duration: 0.2, // Faster duration
+                ease: "power2.out"
+              });
+            } else {
+              gsap.killTweensOf(content);
+              gsap.set(content, { opacity: 1 });
+            }
+          } 
+          else if (index === nextItemIndex && nextItemIndex < items.length) {
+            // Next item's content - only start appearing AFTER 80% scroll point
+            if (progressWithinItem >= 0.8) {
+              // Fade in from 0% to 100% after the 80% point
+              // Map 0.8-1.0 progress range to 0-1 opacity
+              const opacity = (progressWithinItem - 0.8) / 0.2;
+              gsap.killTweensOf(content);
+              gsap.to(content, { 
+                opacity: Math.min(1, opacity), 
+                duration: 0.2,
+                ease: "power1.in" 
+              });
+            } else {
+              gsap.killTweensOf(content);
+              gsap.set(content, { opacity: 0 });
+            }
+          } 
+          else {
+            // All other items should have zero opacity
+            gsap.killTweensOf(content);
+            gsap.set(content, { opacity: 0 });
+          }
+        });
+      }
+    },
+    defaults: { ease: "none" }
+  });
+  
+  items.forEach((item, index) => {
+    timeline.to(item, {
+      scale: 1,
+      borderRadius: "10px",
+      overwrite: "auto" // Prevents animation conflicts during fast scrolling
+    });
+
+    // Only animate the next item if it exists
+    if (index + 1 < items.length) {
+      direction == "horizontal"
+        ? timeline.to(
+            items[index + 1],
+            {
+              xPercent: 0,
+              overwrite: "auto" // Prevents animation conflicts
+            },
+            "<"
+          )
+        : timeline.to(
+            items[index + 1],
+            {
+              yPercent: 0,
+              overwrite: "auto" // Prevents animation conflicts
+            },
+            "<"
+          );
+    }
+    
+    // Special handling for the last item to ensure it stays in position
+    if (index === items.length - 2) {
+      timeline.add(() => {
+        // Ensure last item is properly positioned
+        const lastItem = items[items.length - 1];
+        gsap.set(lastItem, { 
+          scale: 1,
+          borderRadius: "10px",
+          xPercent: direction === "horizontal" ? 0 : undefined,
+          yPercent: direction === "vertical" ? 0 : undefined
+        });
+      });
+    }
+  });
+}</script>
+
+<script>
+  $(document).ready(function(){
+
+    
+    $("#b2b-services-slider").owlCarousel({
+      loop:true,
+      margin:20,
+      nav:true,
+      dots:false,
+      autoplay:true,
+      autoplayTimeout:4000,
+      navText: [
+        '<i class="fa-solid fa-arrow-left"></i>',
+        '<i class="fa-solid fa-arrow-right"></i>'
+      ],
+      responsive:{
+        0:{ items:1 },
+        768:{ items:2 },
+        992:{ items:3 }
+      }
+    });
+    
+    // Remove disabled class from owl-nav to ensure it's visible
+    setTimeout(function() {
+      $('#b2b-services-slider .owl-nav').removeClass('disabled');
+    }, 100);
+  });
+</script>
+
+
+
+<script>
+  $(document).ready(function(){
+    
+    $("#inter-shipping-slider").owlCarousel({
+      loop:true,
+      margin:20,
+      nav:true,
+      dots:false,
+      autoplay:true,
+      autoplayTimeout:4000,
+      navText: [
+        '<i class="fa-solid fa-arrow-left"></i>',
+        '<i class="fa-solid fa-arrow-right"></i>'
+      ],
+      responsive:{
+        0:{ items:1 },
+        768:{ items:2 },
+        992:{ items:3 }
+      }
+    });
+    
+    // Remove disabled class from owl-nav to ensure it's visible
+    setTimeout(function() {
+      $('#inter-shipping-slider .owl-nav').removeClass('disabled');
+    }, 100);
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const shippingForm = document.getElementById('shippingForm');
+    if (shippingForm) {
+      shippingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const originPin = document.getElementById('originPin').value.trim();
+        const destPin = document.getElementById('destPin').value.trim();
+
+        if (!originPin || !destPin) {
+          alert('Please fill both Origin and Destination Pin Codes.');
+          return;
+        }
+
+        // Redirect to request custom quote page with parameters
+        window.location.href = "{{ route('customer.quote') }}?origin=" + encodeURIComponent(originPin) + "&destination=" + encodeURIComponent(destPin);
+      });
+    }
+  });
+</script>
+
+<script>
+  // Counter animation for stats section
+  document.addEventListener('DOMContentLoaded', function () {
+    const counterElements = document.querySelectorAll('.counter-element');
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+          entry.target.classList.add('counted');
+
+          const countTo = parseInt(entry.target.getAttribute('data-count'));
+          const suffix = entry.target.getAttribute('data-suffix') || '';
+          const countDuration = 2000;
+          const startTime = Date.now();
+
+          // ✅ Function to format number in Indian numbering format
+          function formatIndianNumber(num) {
+            return num.toLocaleString('en-IN');
+          }
+
+          function easeOutQuad(t) {
+            return t * (2 - t);
+          }
+
+          function updateCounter() {
+            const now = Date.now();
+            const progress = Math.min(1, (now - startTime) / countDuration);
+            const easedProgress = easeOutQuad(progress);
+            const currentCount = Math.floor(countTo * easedProgress);
+
+            // ✅ Format number in Indian style
+            entry.target.textContent = formatIndianNumber(currentCount) + suffix;
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              // Final exact value
+              entry.target.textContent = formatIndianNumber(countTo) + suffix;
+            }
+          }
+
+          updateCounter();
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px'
+    });
+
+    counterElements.forEach(element => {
+      observer.observe(element);
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const locationForm = document.getElementById('locationForm');
+    if (locationForm) {
+      locationForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const city = document.getElementById('city').value.trim();
+        const zip = document.getElementById('zip').value.trim();
+        const area = document.getElementById('area').value.trim();
+
+        if (!city && !zip && !area) {
+          alert('Please fill at least City, Zip Code, or Area.');
+          return;
+        }
+
+        // Redirect to local public contact / locate page in this app
+        window.location.href = "{{ route('contact') }}?city=" + encodeURIComponent(city) + "&zip=" + encodeURIComponent(zip) + "&area=" + encodeURIComponent(area);
+      });
+    }
+
+    const trackForm = document.getElementById('trackForm');
+    if (trackForm) {
+      trackForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        let awb = document.getElementById("awbNumber").value.trim();
+        let ref = document.getElementById("refNumber").value.trim();
+
+        if (awb === "" && ref === "") {
+          alert("Please enter either AWB/Consignment Number or Reference Number.");
+          return;
+        }
+
+        // Redirect to local public tracking route in this app
+        let baseUrl = "{{ route('track') }}";
+        let query = awb ? "?awb=" + encodeURIComponent(awb) : "?ref=" + encodeURIComponent(ref);
+        window.location.href = baseUrl + query;
+      });
+    }
+  });
+
+  var myCarousel = document.getElementById('carouselExample');
+  if (myCarousel) {
+    myCarousel.addEventListener('slid.bs.carousel', function (e) {
+      document.querySelectorAll('#slideTabs .nav-link').forEach(btn => btn.classList.remove('active'));
+      var activeTab = document.querySelector(`#slideTabs .nav-link[data-bs-slide-to="${e.to}"]`);
+      if (activeTab) {
+        activeTab.classList.add('active');
+      }
+    });
+  }
+
+
+
+
+  $(document).ready(function () {
+
+    var sync1 = $("#sync1");
+    var sync2 = $("#sync2");
+    var slidesPerPage = 4; //globaly define number of elements per page
+    var syncedSecondary = true;
+
+    sync1.owlCarousel({
+      items: 1,
+      slideSpeed: 2000,
+      navText: [
+        '<i class="fas fa-chevron-left"></i>',
+        '<i class="fas fa-chevron-right"></i>'
+      ],
+      nav: true,
+      // autoWidth: true,
+      autoplay: false,
+      dots: false,
+      loop: true,
+      responsiveRefreshRate: 200,
+
+    }).on('changed.owl.carousel', syncPosition);
+
+    sync2
+      .on('initialized.owl.carousel', function () {
+        sync2.find(".owl-item").eq(0).addClass("current");
+      })
+      .owlCarousel({
+        items: slidesPerPage,
+        dots: false,
+        navText: [
+          '<i class="fas fa-chevron-left"></i>',
+          '<i class="fas fa-chevron-right"></i>'
+        ],
+        nav: false,
+        smartSpeed: 200,
+        slideSpeed: 500,
+        autoWidth: true,
+        slideBy: slidesPerPage, //alternatively you can slide by 1, this way the active slide will stick to the first item in the second carousel
+        responsiveRefreshRate: 100
+      }).on('changed.owl.carousel', syncPosition2);
+
+    function syncPosition(el) {
+      //if you set loop to false, you have to restore this next line
+      //var current = el.item.index;
+
+      //if you disable loop you have to comment this block
+      var count = el.item.count - 1;
+      var current = Math.round(el.item.index - (el.item.count / 2) - .5);
+
+      if (current < 0) {
+        current = count;
+      }
+      if (current > count) {
+        current = 0;
+      }
+
+      //end block
+
+      sync2
+        .find(".owl-item")
+        .removeClass("current")
+        .eq(current)
+        .addClass("current");
+      var onscreen = sync2.find('.owl-item.active').length - 1;
+      var start = sync2.find('.owl-item.active').first().index();
+      var end = sync2.find('.owl-item.active').last().index();
+
+      if (current > end) {
+        sync2.data('owl.carousel').to(current, 100, true);
+      }
+      if (current < start) {
+        sync2.data('owl.carousel').to(current - onscreen, 100, true);
+      }
+    }
+
+    function syncPosition2(el) {
+      if (syncedSecondary) {
+        var number = el.item.index;
+        sync1.data('owl.carousel').to(number, 100, true);
+      }
+    }
+
+    sync2.on("click", ".owl-item", function (e) {
+      e.preventDefault();
+      var number = $(this).index();
+      sync1.data('owl.carousel').to(number, 300, true);
+    });
+  });
+</script>
+<script>
+// Global interceptor for all quote CTA links
+document.addEventListener('click', function(e) {
+    const anchor = e.target.closest('a');
+    if (anchor) {
+        const href = anchor.getAttribute('href');
+        if (href === '#quote-section' || href === '#quote' || href === '#shippingForm') {
+            e.preventDefault();
+            let mode = '';
+            const path = window.location.pathname.toLowerCase();
+            if (path.includes('sea-freight') || path.includes('break-bulk') || path.includes('container') || path.includes('perishable')) {
+                mode = 'Sea';
+            } else if (path.includes('air') || path.includes('airmax')) {
+                mode = 'Air';
+            } else if (path.includes('road') || path.includes('ltl') || path.includes('3pl') || path.includes('parcel')) {
+                mode = 'Road';
+            }
+            window.location.href = "{{ route('public.quote') }}" + (mode ? '?mode=' + mode : '');
+        }
+    }
+});
+
+// Overwrite local page submit handlers to capture values and redirect to Smart Quote
+function submitAndRedirect(form) {
+    let mode = '';
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes('sea-freight') || path.includes('break-bulk') || path.includes('container') || path.includes('perishable')) {
+        mode = 'Sea';
+    } else if (path.includes('air') || path.includes('airmax')) {
+        mode = 'Air';
+    } else if (path.includes('road') || path.includes('ltl') || path.includes('3pl') || path.includes('parcel')) {
+        mode = 'Road';
+    }
+    
+    let name = '', email = '', origin = '', dest = '', details = '';
+    
+    if (form.id === 'minForm') {
+        name = document.getElementById('mf-name') ? document.getElementById('mf-name').value : '';
+        email = document.getElementById('mf-email') ? document.getElementById('mf-email').value : '';
+        const route = document.getElementById('mf-route') ? document.getElementById('mf-route').value : '';
+        details = document.getElementById('mf-details') ? document.getElementById('mf-details').value : '';
+        
+        if (route) {
+            const parts = route.split(/\s+(?:to|and|-)\s+/i);
+            if (parts.length >= 2) {
+                origin = parts[0].trim();
+                dest = parts[1].trim();
+            } else {
+                origin = route.trim();
+            }
+        }
+    } else {
+        name = document.getElementById('form-name') ? document.getElementById('form-name').value : '';
+        email = document.getElementById('form-email') ? document.getElementById('form-email').value : '';
+        origin = document.getElementById('form-origin') ? document.getElementById('form-origin').value : '';
+        dest = document.getElementById('form-dest') ? document.getElementById('form-dest').value : '';
+        details = document.getElementById('form-desc') ? document.getElementById('form-desc').value : '';
+    }
+    
+    const params = new URLSearchParams();
+    if (mode) params.append('mode', mode);
+    if (name) params.append('name', name);
+    if (email) params.append('email', email);
+    if (origin) params.append('origin_city', origin);
+    if (dest) params.append('destination_city', dest);
+    if (details) params.append('notes', details);
+    
+    window.location.href = "{{ route('public.quote') }}?" + params.toString();
+}
+
+window.handleMinSubmit = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    submitAndRedirect(document.getElementById('minForm'));
+};
+
+window.handleQuoteSubmit = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    submitAndRedirect(e.target);
+};
+
+// Also catch standard submit events just in case
+document.addEventListener('submit', function(e) {
+    const form = e.target;
+    if (form.id === 'minForm' || form.getAttribute('onsubmit') === 'handleQuoteSubmit(event)' || form.id === 'shippingForm' || form.closest('#quote-section')) {
+        e.preventDefault();
+        submitAndRedirect(form);
+    }
+});
+</script>
+</body><!-- FAQ SECTION --></html>

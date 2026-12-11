@@ -1,0 +1,2342 @@
+/* Custom Overrides for Scan2Freight Website */
+
+/* Imports */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap');
+
+/* Typography Override */
+body, h1, h2, h3, h4, h5, h6, .btn, .nav-link, .form-control {
+    font-family: 'Outfit', 'Inter', sans-serif !important;
+}
+
+/* Hero Section Base */
+.hero-section {
+    position: relative;
+    min-height: 80vh !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=80') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    padding-top: 100px;
+    padding-bottom: 60px;
+    overflow: hidden;
+}
+
+/* Video Background Overlay - Dark Minimalist uniform tint */
+.hero-overlay-gradient {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, rgba(7, 10, 19, 0.96) 0%, rgba(7, 10, 19, 0.6) 45%, rgba(7, 10, 19, 0) 80%) !important;
+    z-index: 2 !important;
+    display: block !important;
+    pointer-events: none !important;
+}
+
+.hero-container {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.hero-bg-video {
+    display: none !important;
+}
+
+/* Faint background glow blob (low opacity for minimalism) */
+.hero-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.05;
+    z-index: 1;
+    pointer-events: none;
+}
+.hero-glow-teal {
+    background: var(--brand-primary);
+    top: 10%;
+    right: 15%;
+}
+.hero-glow-indigo {
+    background: #3b82f6;
+    bottom: 10%;
+    left: 10%;
+}
+
+/* Sleek Minimalist Badge Tag */
+.badge-tag {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important; /* Pure white tag text */
+    padding: 5px 12px !important;
+    border-radius: 4px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: inline-block;
+}
+
+/* Clean Typography */
+.main-heading-modern {
+    font-size: clamp(2.5rem, 4.5vw, 3.4rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    color: #ffffff !important; /* Pure white title */
+    letter-spacing: -1px !important;
+    margin-bottom: 1.25rem !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.text-gradient-teal {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    color: #2dd4bf !important; /* Brighter neon teal accent text */
+}
+
+.hero-subtext-modern {
+    color: #ffffff !important; /* Pure white subtext */
+    opacity: 0.95 !important;
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    max-width: 500px !important;
+    margin-bottom: 2rem !important;
+}
+
+/* Minimalist Trust Stats */
+.hero-stats-row {
+    margin-top: 2.5rem;
+}
+
+.hero-stat-pill {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff !important; /* Pure white numbers */
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+.stat-lbl {
+    font-size: 0.7rem;
+    color: #ffffff !important; /* Pure white labels */
+    opacity: 0.85 !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.1);
+    align-self: center;
+}
+
+/* Clean White Cockpit Panel (Minimalist Shadow/Borders) */
+.hero-form-wrapper-modern {
+    background: #ffffff !important; /* Solid flat white background */
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08) !important;
+    z-index: 2;
+    position: relative;
+}
+
+/* Flat tab switcher container */
+.hero-form-wrapper-modern .nav-pills {
+    border: none !important;
+    background: rgba(15, 23, 42, 0.03) !important;
+    border-radius: 8px !important;
+    padding: 3px !important;
+    gap: 2px;
+    margin-bottom: 1.5rem !important;
+    display: inline-flex !important;
+    width: auto !important;
+}
+
+.hero-form-wrapper-modern .nav-item .nav-link {
+    color: #64748b !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    padding: 8px 18px !important;
+    border-radius: 6px !important;
+    transition: all 0.15s ease !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hero-form-wrapper-modern .nav-item .nav-link.active {
+    color: var(--brand-secondary) !important;
+    background: #ffffff !important; /* Fills active with solid white tab */
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+.hero-form-wrapper-modern .nav-item .nav-link:hover:not(.active) {
+    color: var(--brand-secondary) !important;
+}
+
+/* Modern Input Groups with Inline Icons */
+.input-group-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group-modern .input-icon {
+    position: absolute;
+    left: 16px;
+    font-size: 1.05rem;
+    color: var(--brand-primary);
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-control-modern {
+    width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    border-radius: 8px !important;
+    color: var(--brand-secondary) !important;
+    padding: 12px 16px 12px 42px !important; /* Indents text for inline icon */
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    transition: border-color 0.15s ease !important;
+    box-shadow: none !important;
+}
+
+.form-control-modern::placeholder {
+    color: #94a3b8 !important;
+    font-size: 0.88rem !important;
+}
+
+.form-control-modern:focus {
+    background: #ffffff !important;
+    border-color: var(--brand-primary) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Solid Minimalist CTA Button */
+.btn-modern-primary {
+    background: var(--brand-secondary) !important; /* Bold solid dark button */
+    border: none !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    padding: 12px 20px !important;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-modern-primary:hover {
+    background: var(--brand-primary) !important; /* Subtle transition to teal */
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-modern-primary:active {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.form-helper-text {
+    font-size: 0.76rem !important;
+    color: #64748b !important;
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 991px) {
+    .hero-section {
+        padding-top: 80px !important;
+        padding-bottom: 40px !important;
+        min-height: auto !important;
+    }
+    .hero-left-content {
+        text-align: center !important;
+    }
+    .hero-left-content * {
+        text-align: center !important;
+    }
+    .hero-subtext-modern {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .hero-stats-row {
+        display: none !important; /* Hide stats on mobile to declutter and optimize space */
+    }
+    .main-heading-modern {
+        font-size: 2.4rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1rem !important;
+    }
+    .hero-form-wrapper-modern {
+        padding: 2rem !important;
+        margin-top: 1rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-heading-modern {
+        font-size: 1.85rem !important;
+    }
+    .hero-subtext-modern {
+        font-size: 0.88rem !important;
+        margin-bottom: 1.25rem !important;
+    }
+    .hero-form-wrapper-modern {
+        padding: 1.25rem !important;
+    }
+    .btn-modern-primary {
+        padding: 12px 20px !important;
+    }
+    .tab-pane .or {
+        margin: 10px 0;
+    }
+}
+
+/* Stats Section Redesign Overrides */
+.bg-light-custom {
+    background-color: #f8fafc !important;
+}
+
+.stats-header {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.section-title-custom {
+    font-size: 2.25rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem !important;
+}
+
+.section-subtitle-custom {
+    font-size: 1rem !important;
+    color: #64748b !important;
+    line-height: 1.5;
+    margin-bottom: 0 !important;
+}
+
+.stat-card-new {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 20px !important;
+    padding: 2rem 1.5rem !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    height: 100%;
+}
+
+.stat-card-new:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.stat-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px !important;
+    background: rgba(6, 182, 212, 0.08) !important;
+    color: #06b6d4 !important;
+    font-size: 1.6rem !important;
+    transition: all 0.3s ease;
+}
+
+.stat-card-new:hover .stat-icon-wrapper {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 16px rgba(6, 182, 212, 0.25) !important;
+}
+
+.stat-number-new {
+    font-size: 2.25rem !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #0f172a 30%, #475569 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.25rem !important;
+    display: block;
+}
+
+.stat-card-new:hover .stat-number-new {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.stat-label-new {
+    font-size: 0.95rem !important;
+    color: #64748b !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+}
+
+/* Brand Text Logo Styling */
+.logo-text {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.5px !important;
+    color: var(--brand-secondary) !important;
+    transition: color 0.3s ease;
+}
+
+.logo-text .text-cyan {
+    color: #06b6d4 !important;
+}
+
+/* Scrolled navbar text logo adaptation */
+.navbar-scrolled .logo-text {
+    color: #0f172a !important;
+}
+
+.navbar-scrolled .logo-text .text-cyan {
+    color: #06b6d4 !important;
+}
+
+.footer-logo-text {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.5px !important;
+    color: #ffffff !important;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.footer-logo-text .text-cyan {
+    color: #06b6d4 !important;
+}
+
+/* Update Bar Separator Dot Override */
+.update-sep {
+    background: none !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background-color: #06b6d4 !important;
+    margin: 0 20px !important;
+    align-self: center;
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.6) !important;
+}
+
+/* Visibility fixes for inner page text logo (prevent white-on-white) */
+.menu .logo-text {
+    color: var(--brand-secondary) !important;
+}
+
+/* Custom submenu caret arrow visibility */
+.main-navbar .navbar-nav .dropdown-toggle::after {
+    display: inline-block !important;
+    content: "" !important;
+    border-top: 4px solid currentColor !important;
+    border-right: 4px solid transparent !important;
+    border-bottom: 0 !important;
+    border-left: 4px solid transparent !important;
+    margin-left: 6px !important;
+    vertical-align: middle !important;
+    transition: transform 0.25s ease !important;
+}
+
+/* Rotate custom submenu caret arrow when dropdown opens or hovers */
+.main-navbar .navbar-nav .dropdown.show .dropdown-toggle::after,
+.main-navbar .navbar-nav .dropdown:hover .dropdown-toggle::after {
+    transform: rotate(180deg) !important;
+}
+
+/* Premium mobile navbar padding and spacing */
+@media (max-width: 991px) {
+    .main-navbar .container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+    /* Brand logo scaling for mobile viewport */
+    .logo-text {
+        font-size: 22px !important;
+    }
+    /* Prevent brand container from taking fixed width */
+    a.navbar-brand {
+        width: auto !important;
+        margin-right: 0 !important;
+    }
+    /* Mobile nav-collapse padding */
+    .navbar-collapse {
+        padding: 15px !important;
+        background-color: #ffffff !important;
+        box-shadow: 0 8px 16px rgba(14, 44, 83, 0.1) !important;
+    }
+}
+
+/* Ship Now premium button style override */
+.ship-now-dropdown .btn-primary {
+    border-radius: 30px !important;
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #b30020 100%) !important;
+    box-shadow: 0 4px 10px rgba(228, 0, 43, 0.2) !important;
+    padding: 7px 15px !important;
+    padding-right: 28px !important; /* spacing for dropdown indicator arrow */
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    border: none !important;
+    height: auto !important;
+    width: auto !important;
+    color: #ffffff !important;
+}
+
+.ship-now-dropdown .btn-primary:hover {
+    background: linear-gradient(135deg, #b30020 0%, #800014 100%) !important;
+    box-shadow: 0 4px 12px rgba(228, 0, 43, 0.35) !important;
+}
+
+.ship-now-dropdown .btn-primary::after {
+    border-top-color: #ffffff !important;
+}
+
+/* Small mobile devices optimization */
+@media (max-width: 576px) {
+    .ship-now-dropdown .btn-primary {
+        padding: 6px 12px !important;
+        padding-right: 24px !important;
+        font-size: 11px !important;
+    }
+    .ship-now-dropdown .btn-primary::after {
+        right: 8px !important;
+    }
+}
+
+/* Premium Hamburger Toggler custom styles */
+.main-navbar .navbar-toggler {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 6px !important;
+    margin-left: 5px !important;
+    background: transparent !important;
+}
+
+.main-navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230e2c53' stroke-width='2.5' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+/* Scrolled state icon color */
+.main-navbar.navbar-scrolled .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230e2c53' stroke-width='2.5' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    filter: none !important;
+}
+
+/* -------------------------------------------------------------
+   SCAN2FREIGHT PROFESSIONAL GLOBAL LOGISTICS STYLES (COMPACT)
+   ------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Brand Theme Colors - Option 1: Tech Teal & Indigo (Light Theme) */
+    --brand-primary: #0d9488;      /* Accent Teal */
+    --brand-secondary: #0f172a;    /* Deep Indigo Navy */
+
+    --logistics-navy: #ffffff;
+    --logistics-slate: #f8fafc;
+    --logistics-card: #ffffff;
+    --logistics-cyan: var(--brand-primary);
+    --logistics-blue: #3b82f6;
+    --logistics-border: rgba(15, 23, 42, 0.08);
+    --logistics-text-muted: #475569;
+    --logistics-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base Layout Rules - Compact */
+.editorial-sec {
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--logistics-font);
+    background-color: var(--logistics-navy);
+}
+.editorial-sec * {
+    font-family: var(--logistics-font);
+}
+.bg-obsidian {
+    background-color: var(--logistics-navy) !important;
+}
+.bg-slate-dark {
+    background-color: var(--logistics-slate) !important;
+}
+.label-editorial {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--logistics-cyan);
+    margin-bottom: 12px;
+    display: inline-block;
+    position: relative;
+}
+.label-editorial::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 20px;
+    height: 2px;
+    background: var(--logistics-cyan);
+}
+.heading-editorial {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: var(--brand-secondary) !important;
+    margin-bottom: 20px;
+}
+.heading-editorial span {
+    color: var(--logistics-cyan);
+}
+.text-editorial-lead {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--logistics-text-muted) !important;
+    max-width: 600px;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+/* Compact Buttons */
+.editorial-sec .btn {
+    padding: 10px 20px !important;
+    font-size: 0.9rem !important;
+}
+
+/* SECTION 1: GLOBAL SHIPPING INTRODUCTION */
+.intro-visual-img {
+    width: 100%;
+    height: auto;
+    min-height: 320px;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+/* SECTION 2: OUR INTERNATIONAL SERVICES */
+.services-rows-container {
+    margin-top: 35px;
+}
+.editorial-service-row {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--logistics-border);
+    padding: 20px 15px;
+    position: relative;
+    transition: all 0.25s ease;
+    text-decoration: none !important;
+    overflow: hidden;
+}
+.editorial-service-row:last-child {
+    border-bottom: 1px solid var(--logistics-border);
+}
+.service-row-num {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgba(6, 182, 212, 0.5);
+    width: 60px;
+    flex-shrink: 0;
+    transition: color 0.25s ease;
+}
+.service-row-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand-secondary);
+    width: 250px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, color 0.25s ease;
+}
+.service-row-desc {
+    font-size: 0.9rem;
+    color: var(--logistics-text-muted);
+    flex-grow: 1;
+    margin-bottom: 0;
+    padding-right: 20px;
+    line-height: 1.4;
+    transition: color 0.25s ease;
+}
+.service-row-arrow {
+    font-size: 1.4rem;
+    color: rgba(6, 182, 212, 0.5);
+    transition: transform 0.3s ease, color 0.25s ease;
+}
+
+/* Row Hover Effect */
+.editorial-service-row:hover {
+    background: rgba(15, 23, 42, 0.015);
+    border-color: rgba(13, 148, 136, 0.3);
+}
+.editorial-service-row:hover .service-row-num {
+    color: var(--logistics-cyan);
+}
+.editorial-service-row:hover .service-row-name {
+    transform: translateX(8px);
+    color: var(--logistics-cyan);
+}
+.editorial-service-row:hover .service-row-desc {
+    color: var(--brand-secondary);
+}
+.editorial-service-row:hover .service-row-arrow {
+    transform: translateX(10px);
+    color: var(--logistics-cyan);
+}
+
+/* SECTION 3: THE JOURNEY OF YOUR SHIPMENT */
+.journey-map-container {
+    background: var(--logistics-card);
+    border: 1px solid var(--logistics-border);
+    border-radius: 16px;
+    padding: 35px 40px;
+    margin-top: 35px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+.journey-svg-canvas {
+    width: 100%;
+    height: auto;
+    max-height: 70px;
+    margin-bottom: 25px;
+}
+.journey-svg-canvas path#route-progress {
+    stroke-dasharray: 6, 4;
+    animation: drawRouteProgress 3s linear infinite;
+}
+@keyframes drawRouteProgress {
+    to {
+        stroke-dashoffset: -30;
+    }
+}
+.journey-step-dots {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+.journey-step-item {
+    flex: 1;
+    padding: 0 10px;
+}
+.journey-step-num {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--logistics-cyan);
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+.journey-step-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brand-secondary);
+    margin-bottom: 5px;
+}
+.journey-step-desc {
+    font-size: 0.85rem;
+    color: var(--logistics-text-muted);
+    line-height: 1.4;
+}
+
+/* SECTION 4: GLOBAL REACH */
+.reach-map-container {
+    position: relative;
+    border: 1px solid var(--logistics-border);
+    border-radius: 16px;
+    background: var(--logistics-card);
+    padding: 35px 40px;
+    margin-top: 35px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+.reach-layout-row {
+    display: flex;
+    align-items: center;
+}
+.reach-stats-sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-left: 10px;
+}
+.reach-stat-block {
+    border-left: 3px solid var(--logistics-cyan);
+    padding-left: 15px;
+}
+.reach-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--brand-secondary);
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+.reach-stat-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--logistics-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.reach-map-visual {
+    flex-grow: 1;
+    position: relative;
+}
+.reach-map-visual svg path[stroke] {
+    stroke-dasharray: 4, 3;
+    animation: drawRouteProgress 4s linear infinite;
+}
+.map-route-marker {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--logistics-cyan);
+    border: 2px solid var(--logistics-cyan);
+}
+.map-route-label {
+    position: absolute;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: rgba(7, 10, 19, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    transform: translate(-50%, -130%);
+}
+
+/* SECTION 5: FOR BUSINESSES */
+.business-split-image {
+    width: 100%;
+    height: auto;
+    min-height: 350px;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+}
+.business-benefit-list {
+    margin: 25px 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.business-benefit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.business-benefit-bullet {
+    width: 8px;
+    height: 8px;
+    background: var(--logistics-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--logistics-cyan);
+}
+.business-benefit-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brand-secondary);
+}
+
+/* SECTION 6: TRACKING + TRUST */
+.tracking-card-container {
+    background: var(--logistics-card);
+    border: 1px solid var(--logistics-border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+.tracking-card-header {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+.tracking-card-id {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--brand-secondary);
+    letter-spacing: -0.5px;
+}
+.tracking-card-header .badge {
+    font-size: 0.75rem !important;
+    padding: 0.4em 0.6em !important;
+}
+.tracking-steps-timeline {
+    position: relative;
+    padding-left: 25px;
+}
+.tracking-steps-timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: rgba(15, 23, 42, 0.08);
+}
+.tracking-step-row {
+    position: relative;
+    padding-bottom: 18px;
+}
+.tracking-step-row:last-child {
+    padding-bottom: 0;
+}
+.tracking-step-dot {
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--logistics-navy);
+    border: 2px solid var(--logistics-cyan);
+    z-index: 2;
+}
+.tracking-step-row.completed .tracking-step-dot {
+    background: var(--logistics-cyan);
+}
+.tracking-step-row.active .tracking-step-dot {
+    background: var(--logistics-navy);
+    box-shadow: 0 0 8px var(--logistics-cyan);
+}
+.tracking-step-title-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--brand-secondary);
+}
+.tracking-step-row:not(.completed):not(.active) .tracking-step-title-text {
+    color: var(--logistics-text-muted);
+}
+.tracking-step-row:not(.completed):not(.active) .tracking-step-dot {
+    border-color: rgba(15, 23, 42, 0.2);
+}
+
+.trust-stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 30px;
+}
+.trust-stat-title-lead {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--logistics-cyan);
+    margin-bottom: 20px;
+}
+.trust-stat-item-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.trust-stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--brand-secondary);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+.trust-stat-desc {
+    font-size: 0.95rem;
+    color: var(--logistics-text-muted);
+    font-weight: 500;
+}
+
+/* FINAL CTA */
+.final-editorial-cta {
+    padding: 80px 0;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.final-editorial-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 10, 19, 0.95) 0%, rgba(7, 10, 19, 0.8) 50%, rgba(7, 10, 19, 0.95) 100%);
+    z-index: 1;
+}
+.final-cta-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+    .editorial-sec {
+        padding: 50px 0;
+    }
+    .reach-layout-row {
+        flex-direction: column-reverse;
+        gap: 30px;
+    }
+    .reach-stats-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        padding-left: 0;
+        gap: 20px;
+    }
+    .reach-stat-value {
+        font-size: 2rem;
+    }
+    .editorial-service-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 20px 15px;
+    }
+    .service-row-name {
+        width: 100%;
+    }
+    .service-row-desc {
+        padding-right: 0;
+    }
+    .service-row-arrow {
+        align-self: flex-end;
+    }
+    .intro-visual-img, .business-split-image {
+        min-height: 250px;
+    }
+}
+/* ENHANCED REACH SECTION / TRADE LANES */
+.reach-interactive-wrapper {
+    margin-top: 20px;
+}
+.reach-stat-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 30px;
+    border-left: 3px solid var(--logistics-cyan);
+    transition: background 0.3s ease;
+}
+.reach-stat-card:hover {
+    background: rgba(15, 23, 42, 0.8);
+}
+.reach-map-visual-board {
+    background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    border-radius: 12px;
+    height: 100%;
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+.reach-map-visual-board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.6) 100%);
+}
+.trade-lane-content {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    padding: 40px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.trade-lane-header h5 {
+    color: var(--logistics-cyan);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+}
+.trade-lane-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+.trade-lane-item:last-child {
+    margin-bottom: 0;
+}
+.lane-origin, .lane-destination {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    width: 30%;
+}
+.lane-destination {
+    text-align: right;
+    color: #e2e8f0;
+}
+.lane-connector {
+    flex-grow: 1;
+    position: relative;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 20px;
+}
+.lane-connector span {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--logistics-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--logistics-cyan);
+    animation: moveLane 3s infinite ease-in-out;
+}
+.trade-lane-item:nth-child(2) .lane-connector span { animation-delay: 0.5s; }
+.trade-lane-item:nth-child(3) .lane-connector span { animation-delay: 1s; }
+.trade-lane-item:nth-child(4) .lane-connector span { animation-delay: 1.5s; }
+@keyframes moveLane {
+    0% { left: 0; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+}
+
+@media (max-width: 991px) {
+    .reach-map-visual-board { 
+        min-height: auto !important; 
+        height: auto !important; 
+        position: relative !important; 
+    }
+    .trade-lane-content {
+        position: relative !important;
+        inset: auto !important;
+        padding: 25px 20px !important;
+    }
+    .trade-lane-item { 
+        flex-direction: row !important; 
+        align-items: center !important; 
+        justify-content: space-between !important; 
+        margin-bottom: 20px !important; 
+    }
+    .lane-origin { 
+        width: 38% !important; 
+        text-align: left !important; 
+        font-size: 0.85rem !important;
+    }
+    .lane-destination { 
+        width: 42% !important; 
+        text-align: right !important; 
+        font-size: 0.85rem !important;
+    }
+    .lane-connector { 
+        display: block !important;
+        flex-grow: 1 !important; 
+        margin: 0 10px !important; 
+        height: 2px !important;
+    }
+}
+/* ENHANCED TRACKING WIDGET SECTION */
+.trust-metrics-wrapper {
+    margin-top: 30px;
+}
+.metric-compact-box {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.metric-compact-box:hover {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: rgba(6, 182, 212, 0.3);
+}
+.metric-compact-box h4 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+.metric-compact-box p {
+    font-size: 0.85rem;
+    color: var(--logistics-text-muted);
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.premium-tracking-widget {
+    background: #0b0f19;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+.widget-search-bar {
+    display: flex;
+    background: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 20px;
+}
+.widget-input {
+    flex-grow: 1;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    outline: none;
+}
+.widget-btn {
+    background: var(--logistics-cyan);
+    color: #fff;
+    border: none;
+    padding: 0 25px;
+    border-radius: 0 8px 8px 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.widget-btn:hover {
+    background: #0891b2;
+}
+.widget-status-board {
+    padding: 30px;
+}
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 20px;
+}
+.status-origin, .status-dest {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+}
+.tracking-badge {
+    padding: 8px 12px !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 1px;
+}
+
+.advanced-timeline {
+    position: relative;
+}
+.advanced-step {
+    display: flex;
+    margin-bottom: 25px;
+}
+.advanced-step:last-child {
+    margin-bottom: 0;
+}
+.step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 20px;
+}
+.step-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+.step-line {
+    width: 2px;
+    flex-grow: 1;
+    background: #334155;
+    margin-top: 5px;
+}
+.advanced-step.completed .step-circle {
+    background: var(--logistics-cyan);
+    border-color: var(--logistics-cyan);
+}
+.advanced-step.completed .step-line {
+    background: var(--logistics-cyan);
+}
+.advanced-step.active .step-circle {
+    background: #fff;
+    border-color: var(--logistics-cyan);
+    border-width: 4px;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+}
+.step-content {
+    padding-bottom: 10px;
+}
+.step-time {
+    font-size: 0.8rem;
+    color: var(--logistics-text-muted);
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+.step-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+.step-location {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.advanced-step.pending .step-title,
+.advanced-step.pending .step-location {
+    color: #475569;
+}
+/* OVERRIDES TO MAKE TRACKING SECTION COMPACT */
+.trust-metrics-wrapper {
+    margin-top: 15px !important;
+}
+.metric-compact-box {
+    padding: 15px 15px !important;
+}
+.metric-compact-box h4 {
+    font-size: 1.5rem !important;
+    margin-bottom: 2px !important;
+}
+.metric-compact-box p {
+    font-size: 0.75rem !important;
+}
+.widget-search-bar {
+    padding: 12px 15px !important;
+}
+.widget-input {
+    padding: 8px 15px !important;
+    font-size: 0.95rem !important;
+}
+.widget-btn {
+    padding: 0 15px !important;
+    font-size: 0.85rem !important;
+}
+.widget-status-board {
+    padding: 20px 25px !important;
+}
+.status-header {
+    margin-bottom: 20px !important;
+    padding-bottom: 12px !important;
+}
+.status-origin, .status-dest {
+    font-size: 0.95rem !important;
+}
+.advanced-step {
+    margin-bottom: 15px !important;
+}
+.step-circle {
+    width: 20px !important;
+    height: 20px !important;
+}
+.advanced-step.active .step-circle {
+    border-width: 3px !important;
+}
+.step-title {
+    font-size: 0.95rem !important;
+}
+.step-time, .step-location {
+    font-size: 0.75rem !important;
+}
+/* ULTRA COMPACT OVERRIDES FOR TRACKING SECTION */
+#track-section {
+    padding: 30px 0 !important;
+}
+.metric-compact-box {
+    padding: 12px 10px !important;
+}
+.metric-compact-box h4 {
+    font-size: 1.25rem !important;
+    margin-bottom: 0 !important;
+}
+.metric-compact-box p {
+    font-size: 0.7rem !important;
+    letter-spacing: 0px !important;
+}
+.premium-tracking-widget {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+}
+.widget-search-bar {
+    padding: 10px 15px !important;
+}
+.widget-input {
+    padding: 6px 15px !important;
+    font-size: 0.85rem !important;
+}
+.widget-btn {
+    padding: 0 12px !important;
+    font-size: 0.75rem !important;
+}
+.widget-status-board {
+    padding: 15px 20px !important;
+}
+.status-header {
+    margin-bottom: 15px !important;
+    padding-bottom: 10px !important;
+}
+.status-origin, .status-dest {
+    font-size: 0.85rem !important;
+}
+.advanced-step {
+    margin-bottom: 10px !important;
+}
+.step-circle {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 0.6rem !important;
+}
+.advanced-step.active .step-circle {
+    border-width: 2px !important;
+}
+.step-title {
+    font-size: 0.85rem !important;
+    margin-bottom: 0 !important;
+}
+.step-time, .step-location {
+    font-size: 0.7rem !important;
+}
+.step-indicator {
+    margin-right: 15px !important;
+}
+/* GLOBAL ULTRA-COMPACT OVERRIDES FOR ALL EDITORIAL SECTIONS */
+.editorial-sec {
+    padding: 30px 0 !important;
+}
+.editorial-sec .mb-5 {
+    margin-bottom: 20px !important;
+}
+.editorial-sec .mt-5 {
+    margin-top: 20px !important;
+}
+.editorial-sec .mb-4 {
+    margin-bottom: 15px !important;
+}
+.editorial-sec .services-rows-container {
+    margin-top: 15px !important;
+}
+.editorial-sec .reach-map-container, 
+.editorial-sec .journey-map-container,
+.editorial-sec .business-benefit-list,
+.editorial-sec .trust-stats-grid {
+    margin-top: 15px !important;
+}
+.editorial-service-row {
+    padding: 12px 15px !important;
+}
+.heading-editorial {
+    margin-bottom: 10px !important;
+}
+.text-editorial-lead {
+    margin-bottom: 15px !important;
+}
+/* -------------------------------------------------------------
+   MOBILE APP-LIKE COMPACT RESPONSIVE OVERRIDES (MAX-WIDTH 768px)
+   ------------------------------------------------------------- */
+@media (max-width: 768px) {
+    /* Global Section Spacing */
+    .editorial-sec {
+        padding: 20px 0 !important;
+    }
+    
+    /* Typography Scaling for App feel */
+    .heading-editorial {
+        font-size: 1.35rem !important;
+        margin-bottom: 8px !important;
+        line-height: 1.2 !important;
+    }
+    .text-editorial-lead {
+        font-size: 0.8rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 12px !important;
+    }
+    .label-editorial {
+        font-size: 0.65rem !important;
+        margin-bottom: 6px !important;
+    }
+    
+    /* Services Rows */
+    .editorial-service-row {
+        padding: 10px 12px !important;
+        gap: 5px !important;
+    }
+    .service-row-num {
+        font-size: 0.9rem !important;
+        width: 30px !important;
+    }
+    .service-row-name {
+        font-size: 0.95rem !important;
+        margin-bottom: 2px !important;
+    }
+    .service-row-desc {
+        font-size: 0.75rem !important;
+        line-height: 1.3 !important;
+    }
+    .service-row-arrow {
+        font-size: 1rem !important;
+    }
+    
+    /* Journey / Tracking Dots */
+    .journey-step-num {
+        font-size: 0.9rem !important;
+    }
+    .journey-step-title {
+        font-size: 0.85rem !important;
+    }
+    .journey-step-desc {
+        font-size: 0.7rem !important;
+    }
+    .journey-map-container {
+        padding: 15px !important;
+    }
+    
+    /* Global Footprint / Reach */
+    .reach-stat-card {
+        padding: 10px 8px !important;
+        border-left: 2px solid var(--logistics-cyan) !important;
+        text-align: center !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+    }
+    .reach-stat-value {
+        font-size: 1.25rem !important;
+        margin-bottom: 2px !important;
+        font-weight: 800 !important;
+    }
+    .reach-stat-label {
+        font-size: 0.62rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0 !important;
+        margin-bottom: 0 !important;
+    }
+    .trade-lane-content {
+        padding: 20px 12px !important;
+    }
+    .lane-origin {
+        font-size: 0.72rem !important;
+        width: 36% !important;
+    }
+    .lane-destination {
+        font-size: 0.72rem !important;
+        width: 44% !important;
+    }
+    .lane-connector {
+        margin: 0 6px !important;
+    }
+    .lane-connector span {
+        width: 6px !important;
+        height: 6px !important;
+        top: -2px !important;
+    }
+    .trade-lane-header h5 {
+        font-size: 0.7rem !important;
+        margin-bottom: 15px !important;
+        letter-spacing: 1px !important;
+    }
+    .trade-lane-item {
+        margin-bottom: 12px !important;
+    }
+    
+    /* Tracking Widget (Section 6) */
+    .metric-compact-box {
+        padding: 10px 8px !important;
+    }
+    .metric-compact-box h4 {
+        font-size: 1.1rem !important;
+    }
+    .metric-compact-box p {
+        font-size: 0.6rem !important;
+        letter-spacing: 0 !important;
+    }
+    
+    .premium-tracking-widget {
+        border-radius: 12px !important;
+    }
+    .widget-search-bar {
+        padding: 8px 10px !important;
+    }
+    .widget-input {
+        font-size: 0.8rem !important;
+        padding: 5px 10px !important;
+    }
+    .widget-btn {
+        font-size: 0.7rem !important;
+        padding: 0 10px !important;
+    }
+    
+    .widget-status-board {
+        padding: 12px 15px !important;
+    }
+    .status-header {
+        margin-bottom: 12px !important;
+        padding-bottom: 8px !important;
+    }
+    .status-origin, .status-dest {
+        font-size: 0.8rem !important;
+    }
+    .tracking-badge {
+        padding: 4px 6px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    .advanced-step {
+        margin-bottom: 8px !important;
+    }
+    .step-circle {
+        width: 14px !important;
+        height: 14px !important;
+    }
+    .step-title {
+        font-size: 0.8rem !important;
+    }
+    .step-time, .step-location {
+        font-size: 0.65rem !important;
+    }
+    .step-indicator {
+        margin-right: 12px !important;
+    }
+    
+    /* Image Containers */
+    .intro-visual-img, .business-split-image, .reach-map-visual-board {
+        min-height: 200px !important;
+    }
+}
+/* -------------------------------------------------------------
+   MOBILE COMPACT FOOTER OVERRIDES (MAX-WIDTH 768px)
+   ------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .footer-section {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+    .footer-section .mb-4 {
+        margin-bottom: 15px !important;
+    }
+    .footer-section h5 {
+        margin-bottom: 8px !important;
+        font-size: 0.95rem !important;
+    }
+    .footer-list {
+        margin-bottom: 0 !important;
+    }
+    .footer-link {
+        font-size: 0.75rem !important;
+        padding: 2px 0 !important;
+        display: block; /* Better tap targets on mobile */
+    }
+    .footer-section .col-12 {
+        margin-bottom: 15px !important;
+    }
+}
+/* FIX OVERLAPPING CHEVRON ISSUE ON MOBILE FOOTER */
+@media (max-width: 768px) {
+    .footer-link {
+        padding-left: 20px !important; /* Restores space for the chevron icon */
+    }
+}
+/* -------------------------------------------------------------
+   PREMIUM FOOTER REDESIGN STYLING
+   ------------------------------------------------------------- */
+.footer-section {
+    background-color: var(--brand-secondary) !important;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-family: var(--logistics-font);
+}
+.footer-section h5 {
+    color: var(--brand-primary) !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+.footer-link {
+    color: #94a3b8 !important;
+    transition: color 0.3s ease, transform 0.3s ease;
+    text-decoration: none !important;
+    position: relative;
+}
+.footer-link:hover {
+    color: #ffffff !important;
+    transform: translateX(5px);
+}
+.footer-section hr {
+    border-color: rgba(255,255,255,0.1) !important;
+}
+.footer-section .social-icon, .footer-section .fab {
+    color: #94a3b8 !important;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.footer-section .social-icon:hover, .footer-section .fab:hover {
+    color: var(--brand-primary) !important;
+    transform: translateY(-2px);
+}
+.footer-section p, .footer-section .text-white {
+    color: #94a3b8 !important;
+}
+
+/* -------------------------------------------------------------
+   VALUE PILLARS SECTION (WHY SCAN2FREIGHT)
+   ------------------------------------------------------------- */
+.value-pillars-grid {
+    border: 1px solid var(--logistics-border);
+    border-radius: 12px;
+    background: var(--logistics-card);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+.value-pillar-item {
+    border-right: 1px solid var(--logistics-border);
+    transition: all 0.3s ease;
+}
+.value-pillar-item:last-child {
+    border-right: none;
+}
+.pillar-inner {
+    padding: 30px 25px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.pillar-icon {
+    font-size: 1.8rem;
+    color: var(--logistics-cyan);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+.pillar-icon i, .pillar-icon .bi {
+    color: var(--logistics-cyan) !important;
+}
+.pillar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brand-secondary) !important;
+    margin-bottom: 12px;
+}
+.pillar-desc {
+    font-size: 0.85rem;
+    color: var(--logistics-text-muted) !important;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+.value-pillar-item:hover {
+    background: rgba(15, 23, 42, 0.015);
+}
+.value-pillar-item:hover .pillar-icon {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 991px) {
+    .value-pillars-grid {
+        border-radius: 12px !important;
+    }
+    .value-pillar-item {
+        border-right: none !important;
+        border-bottom: 1px solid var(--logistics-border) !important;
+    }
+    .value-pillar-item:last-child {
+        border-bottom: none !important;
+    }
+}
+@media (max-width: 768px) {
+    .pillar-inner {
+        padding: 20px 15px !important;
+    }
+    .pillar-icon {
+        font-size: 1.5rem !important;
+        margin-bottom: 12px !important;
+    }
+    .pillar-title {
+        font-size: 1rem !important;
+        margin-bottom: 8px !important;
+    }
+    .pillar-desc {
+        font-size: 0.78rem !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* -------------------------------------------------------------
+   GLOBAL INNER PAGES COMPACT OVERRIDES (ALL SUBPAGES)
+   ------------------------------------------------------------- */
+/* Target all main views whose class ends in -body or -root */
+main[class$="-body"] section, 
+main[class$="-root"] section,
+main[class$="-body"] .py-5, 
+main[class$="-root"] .py-5,
+main[class$="-body"] .py-4, 
+main[class$="-root"] .py-4 {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+
+/* Target all hero sections in subpages */
+main[class$="-body"] [class$="-hero"], 
+main[class$="-root"] [class$="-hero"],
+main[class$="-body"] [class$="-hero-section"], 
+main[class$="-root"] [class$="-hero-section"] {
+    padding-top: 20px !important;
+    padding-bottom: 25px !important;
+    min-height: auto !important;
+}
+
+/* Target all section headings and spacing */
+main[class$="-body"] [class$="-section-heading"], 
+main[class$="-root"] [class$="-section-heading"] {
+    margin-bottom: 30px !important;
+}
+
+main[class$="-body"] [class$="-section-title"]::after, 
+main[class$="-root"] [class$="-section-title"]::after {
+    margin-top: 10px !important;
+}
+
+/* Timeline components */
+main[class$="-body"] [class$="-timeline-row"], 
+main[class$="-root"] [class$="-timeline-row"] {
+    margin-bottom: 25px !important;
+}
+
+/* Card and container padding optimizations */
+main[class$="-body"] [class$="-callback-section"],
+main[class$="-root"] [class$="-callback-section"] {
+    padding: 30px !important;
+}
+main[class$="-body"] [class$="-calc-card"],
+main[class$="-root"] [class$="-calc-card"] {
+    padding: 20px !important;
+}
+main[class$="-body"] [class$="-service-card"],
+main[class$="-root"] [class$="-service-card"] {
+    padding: 25px 20px !important;
+}
+main[class$="-body"] [class$="-tabs-wrapper"],
+main[class$="-root"] [class$="-tabs-wrapper"] {
+    padding: 25px !important;
+}
+
+/* Mobile responsiveness for all subpage sections */
+@media (max-width: 768px) {
+    main[class$="-body"] section, 
+    main[class$="-root"] section,
+    main[class$="-body"] .py-5, 
+    main[class$="-root"] .py-5,
+    main[class$="-body"] .py-4, 
+    main[class$="-root"] .py-4 {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+    
+    main[class$="-body"] [class$="-hero"], 
+    main[class$="-root"] [class$="-hero"],
+    main[class$="-body"] [class$="-hero-section"], 
+    main[class$="-root"] [class$="-hero-section"] {
+        padding-top: 60px !important;
+        padding-bottom: 35px !important;
+    }
+}
+
+/* -------------------------------------------------------------
+   GLOBAL SITE-WIDE COMPACT SPACING OVERRIDES
+   ------------------------------------------------------------- */
+/* Force all content sections on all pages to have compact padding */
+section:not(.hero-section):not([class*="hero"]) {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+
+/* Force all subpage heroes to be compact */
+[class*="-hero"]:not(.hero-section), 
+[class$="-hero"]:not(.hero-section),
+[class*="-hero-section"]:not(.hero-section) {
+    padding-top: 20px !important;
+    padding-bottom: 25px !important;
+    min-height: auto !important;
+}
+
+/* Global Bootstrap spacing utilities scale-down */
+.py-5 {
+    padding-top: 25px !important;
+    padding-bottom: 25px !important;
+}
+.py-4 {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+.py-3 {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+}
+.my-5 {
+    margin-top: 25px !important;
+    margin-bottom: 25px !important;
+}
+.my-4 {
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+.mb-5 {
+    margin-bottom: 25px !important;
+}
+.mb-4 {
+    margin-bottom: 20px !important;
+}
+.mt-5 {
+    margin-top: 25px !important;
+}
+.mt-4 {
+    margin-top: 20px !important;
+}
+
+/* Mobile responsive compact spacing globally */
+@media (max-width: 768px) {
+    section:not(.hero-section):not([class*="hero"]) {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+    
+    [class*="-hero"]:not(.hero-section), 
+    [class$="-hero"]:not(.hero-section),
+    [class*="-hero-section"]:not(.hero-section) {
+        padding-top: 15px !important;
+        padding-bottom: 20px !important;
+    }
+    
+    .py-5 {
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+    }
+    .py-4 {
+        padding-top: 15px !important;
+        padding-bottom: 15px !important;
+    }
+    .mb-5 {
+        margin-bottom: 18px !important;
+    }
+    .mb-4 {
+        margin-bottom: 15px !important;
+    }
+}
+
+/* -------------------------------------------------------------
+   SERVICES PAGE EXPLICIT COMPACT OVERRIDES
+   ------------------------------------------------------------- */
+.srv-body section {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+.srv-body .srv-hero {
+    padding-top: 20px !important;
+    padding-bottom: 25px !important;
+    min-height: auto !important;
+}
+.srv-body .srv-section-heading {
+    margin-bottom: 30px !important;
+}
+.srv-body .srv-timeline-row {
+    margin-bottom: 25px !important;
+}
+.srv-body .srv-card {
+    padding: 25px 20px !important;
+}
+.srv-body .srv-inquiry-container {
+    padding: 30px 20px !important;
+}
+
+@media (max-width: 768px) {
+    .srv-body section {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+    .srv-body .srv-hero {
+        padding-top: 15px !important;
+        padding-bottom: 20px !important;
+    }
+}
+
+/* -------------------------------------------------------------
+   WILDCARD COMPACT OVERRIDES FOR ALL SERVICE SUBPAGES
+   ------------------------------------------------------------- */
+/* Hero section banner space */
+[class*="-hero"]:not(.hero-section) {
+    padding-top: 20px !important;
+    padding-bottom: 25px !important;
+    min-height: auto !important;
+}
+
+/* Subpage main section padding */
+[class*="-section"]:not(.hero-section):not([class*="-hero"]) {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+/* Headings margin and size */
+[class*="-section-heading"] {
+    margin-bottom: 20px !important;
+}
+[class*="-section-title"] {
+    font-size: 1.75rem !important;
+    margin-bottom: 10px !important;
+}
+[class*="-section-title"]::after {
+    margin-top: 10px !important;
+    width: 40px !important;
+}
+
+/* Card components */
+[class*="-card"]:not([class*="-form"]):not([class*="-calc"]) {
+    padding: 20px 15px !important;
+}
+
+/* Calculator components */
+[class*="-calc-card"] {
+    padding: 20px !important;
+}
+[class*="-calc-result-box"] {
+    padding: 25px 20px !important;
+}
+
+/* Tab components */
+[class*="-tabs"] {
+    margin-bottom: 20px !important;
+}
+[class*="-tab-card"] {
+    padding: 20px !important;
+}
+
+/* FAQ elements */
+[class*="-faq-header"], [class*="-faq-card"] button {
+    padding: 12px 18px !important;
+}
+[class*="-faq-body"] {
+    padding: 0 18px 12px !important;
+}
+
+/* Form cards */
+[class*="-form-card"] {
+    padding: 25px 20px !important;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    [class*="-hero"]:not(.hero-section) {
+        padding-top: 15px !important;
+        padding-bottom: 20px !important;
+    }
+    [class*="-section"]:not(.hero-section):not([class*="-hero"]) {
+        padding-top: 15px !important;
+        padding-bottom: 15px !important;
+    }
+}
+
+/* -------------------------------------------------------------
+   SOLUTIONS PAGES (SUBMENU PAGES) COMPACT OVERRIDES
+   ------------------------------------------------------------- */
+/* Hero section space reductions */
+.pc-body .pc-hero,
+.eco-body .eco-hero,
+.b2b-body .b2b-hero,
+.tc-body .tc-hero,
+.ondc-body .ondc-hero,
+.raf-body .raf-hero {
+    padding-top: 20px !important;
+    padding-bottom: 25px !important;
+    min-height: auto !important;
+}
+
+/* Sections and headings */
+.pc-body .pc-section-heading,
+.eco-body .eco-section-heading,
+.b2b-body .b2b-section-heading,
+.tc-body .tc-section-heading,
+.ondc-body .ondc-section-heading,
+.raf-body .raf-section-heading {
+    margin-bottom: 20px !important;
+}
+
+.pc-body .pc-section-title,
+.eco-body .eco-section-title,
+.b2b-body .b2b-section-title,
+.tc-body .tc-section-title,
+.ondc-body .ondc-section-title,
+.raf-body .raf-section-title {
+    font-size: 1.75rem !important;
+    margin-bottom: 10px !important;
+}
+
+.pc-body .pc-section-title::after,
+.eco-body .eco-section-title::after,
+.b2b-body .b2b-section-title::after,
+.tc-body .tc-section-title::after,
+.ondc-body .ondc-section-title::after,
+.raf-body .raf-section-title::after {
+    margin-top: 10px !important;
+    width: 40px !important;
+}
+
+/* Cards & containers */
+.pc-body .pc-service-card,
+.eco-body .eco-service-card,
+.b2b-body .b2b-service-card,
+.tc-body .tc-service-card,
+.ondc-body .ondc-service-card,
+.raf-body .raf-service-card {
+    padding: 20px 15px !important;
+}
+
+.pc-body .pc-calc-card,
+.eco-body .eco-calc-card,
+.b2b-body .b2b-calc-card,
+.tc-body .tc-calc-card,
+.ondc-body .ondc-calc-card,
+.raf-body .raf-calc-card {
+    padding: 20px !important;
+}
+
+.pc-body .pc-callback-section,
+.eco-body .eco-callback-section,
+.b2b-body .b2b-callback-section,
+.tc-body .tc-callback-section,
+.ondc-body .ondc-callback-section,
+.raf-body .raf-callback-section {
+    padding: 25px 20px !important;
+}
+
+.pc-body .pc-tabs-wrapper,
+.eco-body .eco-tabs-wrapper,
+.b2b-body .b2b-tabs-wrapper,
+.tc-body .tc-tabs-wrapper,
+.ondc-body .ondc-tabs-wrapper,
+.raf-body .raf-tabs-wrapper {
+    padding: 20px !important;
+}
+
+/* Timeline workflows */
+.pc-body .pc-timeline-container,
+.eco-body .eco-timeline-container,
+.b2b-body .b2b-timeline-container,
+.tc-body .tc-timeline-container,
+.ondc-body .ondc-timeline-container,
+.raf-body .raf-timeline-container {
+    padding: 20px 0 !important;
+}
+
+.pc-body .pc-timeline-row,
+.eco-body .eco-timeline-row,
+.b2b-body .b2b-timeline-row,
+.tc-body .tc-timeline-row,
+.ondc-body .ondc-timeline-row,
+.raf-body .raf-timeline-row {
+    margin-bottom: 25px !important;
+}
+
+/* FAQ elements */
+.pc-body .pc-faq-header-btn,
+.eco-body .eco-faq-header-btn,
+.b2b-body .b2b-faq-header-btn,
+.tc-body .tc-faq-header-btn,
+.ondc-body .ondc-faq-header-btn,
+.raf-body .raf-faq-header-btn {
+    padding: 12px 18px !important;
+}
+
+.pc-body .pc-faq-body-content,
+.eco-body .eco-faq-body-content,
+.b2b-body .b2b-faq-body-content,
+.tc-body .tc-faq-body-content,
+.ondc-body .ondc-faq-body-content,
+.raf-body .raf-faq-body-content {
+    padding: 15px 20px !important;
+}
+
+@media (max-width: 768px) {
+    .pc-body .pc-hero,
+    .eco-body .eco-hero,
+    .b2b-body .b2b-hero,
+    .tc-body .tc-hero,
+    .ondc-body .ondc-hero,
+    .raf-body .raf-hero {
+        padding-top: 15px !important;
+        padding-bottom: 20px !important;
+    }
+}
+
+/* -------------------------------------------------------------
+   GLOBAL MOBILE RESPONSIVENESS AND MOBILE-FRIENDLY OVERRIDES
+   ------------------------------------------------------------- */
+@media (max-width: 768px) {
+    /* Scale down all major headings globally for mobile screens to prevent text wrapping/overflow */
+    h1, .display-4, [class*="-hero-title"], [class*="-hero"] h1, .display-4.fw-bold {
+        font-size: 1.8rem !important;
+        line-height: 1.25 !important;
+        letter-spacing: -0.3px !important;
+    }
+    
+    h2, [class*="-section-title"], [style*="font-size:2.3rem"] {
+        font-size: 1.45rem !important;
+        line-height: 1.3 !important;
+        letter-spacing: -0.2px !important;
+    }
+    
+    h3, [style*="font-size:2.2rem"] {
+        font-size: 1.25rem !important;
+    }
+    
+    h4 {
+        font-size: 1.1rem !important;
+    }
+    
+    p, .lead, [class*="-hero-description"], [class*="-hero"] p, .lead.mt-3.text-muted {
+        font-size: 0.88rem !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Force all grid containers to single column with compact gap */
+    [class*="-grid"], .srv-grid, .grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    /* Force bootstrap row columns layout to stack */
+    .row {
+        margin-left: -10px !important;
+        margin-right: -10px !important;
+    }
+    .row > * {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    /* Target all subpage heroes to be extremely slim on mobile */
+    [class*="-hero"]:not(.hero-section), 
+    [class$="-hero"]:not(.hero-section),
+    [class*="-hero-section"]:not(.hero-section) {
+        padding-top: 50px !important;
+        padding-bottom: 25px !important;
+        min-height: auto !important;
+        text-align: center !important;
+    }
+
+    /* Scale down hero badges / subtitles */
+    [class*="-hero-badge"], [class*="-eyebrow"] {
+        font-size: 0.75rem !important;
+        padding: 4px 10px !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Card and block padding compaction on mobile */
+    [class*="-card"]:not([class*="-form"]):not([class*="-calc"]):not(.value-pillar-item), 
+    [class*="-wrapper"], 
+    [class*="-section"]:not([class*="-hero"]) {
+        padding: 15px !important;
+    }
+
+    /* Forms and calculators stacking */
+    [class*="-calc-card"], [class*="-form-card"], [class*="-callback-section"] {
+        padding: 20px 15px !important;
+        margin-top: 15px !important;
+    }
+    
+    [class*="-calc-result-box"] {
+        padding: 15px !important;
+        margin-top: 15px !important;
+    }
+
+    /* Timelines left-alignment forces for all subpages */
+    [class*="-timeline"]::before, [class*="-timeline-container"]::before {
+        left: 15px !important;
+    }
+    [class*="-timeline-col"] {
+        width: 100% !important;
+        padding-left: 40px !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+    }
+    [class*="-timeline-node"] {
+        left: 15px !important;
+        transform: translateX(-50%) !important;
+        width: 24px !important;
+        height: 24px !important;
+    }
+    [class*="-timeline-row"] {
+        flex-direction: row !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Tabs buttons centering and scrolling */
+    [class*="-tabs"], [class*="-tabs-nav"] {
+        gap: 6px !important;
+        margin-bottom: 15px !important;
+    }
+    [class*="-tab-btn"] {
+        padding: 8px 14px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Form element padding adjustment for thumb accessibility */
+    input, select, textarea {
+        padding: 10px 12px !important;
+        font-size: 0.9rem !important;
+    }
+    button[type="submit"], [class*="-btn"] {
+        padding: 12px !important;
+        font-size: 0.95rem !important;
+    }
+}

@@ -1,0 +1,34 @@
+// Function to handle logo change on scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.querySelector('.main-navbar');
+    const updateBar = document.querySelector('.update-bar');
+    const updateBarHeight = updateBar ? updateBar.offsetHeight : 0;
+    const navbarLogo = document.querySelector('.navbar-brand img');
+    
+    // Store original logo source
+    const originalLogoSrc = navbarLogo ? navbarLogo.getAttribute('src') : '';
+    const colorLogoSrc = ThemeData.logoColorSrc;    
+    function handleScroll() {
+        if (window.scrollY > updateBarHeight) {
+            navbar.classList.add('navbar-scrolled');
+            
+            // Change logo to colored version
+            if (navbarLogo) {
+                navbarLogo.setAttribute('src', colorLogoSrc);
+            }
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+            
+            // Change logo back to original
+            if (navbarLogo) {
+                navbarLogo.setAttribute('src', originalLogoSrc);
+            }
+        }
+    }
+    
+    // Initial check
+    handleScroll();
+    
+    // Add scroll event listener
+    window.addEventListener('scroll', handleScroll);
+});

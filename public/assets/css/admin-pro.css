@@ -1,0 +1,302 @@
+/* Scan2Freight Admin Panel — Enterprise Logistics OS Design System */
+
+:root {
+    --adm-primary: #1d4ed8;
+    --adm-primary-600: #2563eb;
+    --adm-primary-soft: #eff6ff;
+    --adm-bg: #f8fafc;
+    --adm-surface: #ffffff;
+    --adm-surface-subtle: #f1f5f9;
+    --adm-border: #e2e8f0;
+    --adm-border-soft: #f1f5f9;
+    --adm-text-primary: #0f172a;
+    --adm-text-secondary: #475569;
+    --adm-text-muted: #64748b;
+    --adm-sidebar-bg: #0f172a;
+    --adm-sidebar-border: rgba(255, 255, 255, 0.08);
+    --adm-sidebar-width: 264px;
+    --adm-sidebar-collapsed-width: 76px;
+    --adm-header-height: 64px;
+    --adm-radius: 12px;
+    --adm-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --adm-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --adm-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+body {
+    background-color: var(--adm-bg) !important;
+    color: var(--adm-text-primary) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, .page-title {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    color: var(--adm-text-primary) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+}
+
+.page-subtitle {
+    font-size: 0.875rem !important;
+    color: var(--adm-text-muted) !important;
+}
+
+.admin-card-value, .stat-value {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+}
+
+/* Executive Dark Sidebar */
+.admin-sidebar {
+    width: var(--adm-sidebar-width) !important;
+    background: var(--adm-sidebar-bg) !important;
+    border-right: 1px solid var(--adm-sidebar-border) !important;
+    box-shadow: none !important;
+    color: #e2e8f0;
+}
+
+.sidebar-header {
+    height: var(--adm-header-height) !important;
+    padding: 0 1.25rem !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--adm-sidebar-border) !important;
+    flex-shrink: 0;
+}
+
+.admin-sidebar .brand-name {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+}
+
+.admin-sidebar .brand-badge {
+    color: #38bdf8 !important;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.sidebar-menu {
+    padding: 0.75rem 0 !important;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.admin-sidebar .menu-category {
+    color: #94a3b8 !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 1.25rem 0.35rem !important;
+}
+
+.admin-sidebar .menu-item {
+    color: #cbd5e1 !important;
+    padding: 0.62rem 1rem !important;
+    margin: 2px 0.75rem;
+    border-radius: 9px;
+    font-size: 0.855rem !important;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar .menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    color: #ffffff !important;
+}
+
+.admin-sidebar .menu-item.active {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.25), rgba(37, 99, 235, 0.1)) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+.admin-sidebar .menu-item i {
+    font-size: 0.92rem !important;
+    width: 20px !important;
+    margin-right: 10px !important;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--adm-sidebar-border);
+    background: rgba(2, 6, 23, 0.35);
+    flex-shrink: 0;
+}
+
+/* Restore crisp white text on dark sidebar */
+.admin-sidebar .text-white,
+.admin-sidebar .sidebar-footer .text-white {
+    color: #ffffff !important;
+}
+
+/* Header */
+.admin-header {
+    height: var(--adm-header-height) !important;
+    padding: 0 1.5rem !important;
+    border-bottom: 1px solid var(--adm-border) !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: var(--adm-shadow-xs) !important;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.admin-header .search-bar {
+    background: var(--adm-surface-subtle) !important;
+    border: 1px solid var(--adm-border) !important;
+    border-radius: 10px !important;
+    padding: 0.42rem 0.85rem !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-header .search-bar:focus-within {
+    background: #ffffff !important;
+    border-color: var(--adm-primary-600) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.sidebar-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--adm-border);
+    background: #ffffff;
+    color: var(--adm-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: var(--adm-surface-subtle);
+    color: var(--adm-text-primary);
+}
+
+.header-user-capsule {
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    border: 1px solid var(--adm-border);
+    background: #ffffff;
+}
+
+/* Main Wrapper */
+.admin-main {
+    margin-left: var(--adm-sidebar-width) !important;
+    width: calc(100% - var(--adm-sidebar-width)) !important;
+    transition: margin-left 0.25s ease, width 0.25s ease;
+}
+
+body.sidebar-collapsed .admin-main {
+    margin-left: var(--adm-sidebar-collapsed-width) !important;
+    width: calc(100% - var(--adm-sidebar-collapsed-width)) !important;
+}
+
+body.sidebar-collapsed .admin-sidebar {
+    width: var(--adm-sidebar-collapsed-width) !important;
+}
+
+body.sidebar-collapsed .sidebar-footer .sidebar-footer-text,
+body.sidebar-collapsed .admin-sidebar .menu-category {
+    display: none;
+}
+
+.admin-content {
+    padding: 1.5rem 1.75rem !important;
+    max-width: 1480px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Cards & Tables */
+.admin-card, .stat-card, .table-card, .right-card, .tracker-card, .form-card, .filter-card {
+    border-radius: var(--adm-radius) !important;
+    border: 1px solid var(--adm-border) !important;
+    box-shadow: var(--adm-shadow-sm) !important;
+}
+
+.admin-card:hover, .stat-card:hover {
+    box-shadow: var(--adm-shadow-md) !important;
+}
+
+.admin-table thead th {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--adm-border) !important;
+    white-space: nowrap;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+.dropdown-menu {
+    border-radius: 12px !important;
+    border: 1px solid var(--adm-border) !important;
+    box-shadow: var(--adm-shadow-md) !important;
+    padding: 0.35rem;
+}
+
+.dropdown-item {
+    border-radius: 8px;
+    font-size: 0.84rem;
+}
+
+/* Mobile Responsive Refinements */
+@media (max-width: 768px) {
+    .admin-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .admin-header {
+        padding: 0 0.9rem !important;
+    }
+
+    .admin-content {
+        padding: 1rem 0.9rem !important;
+    }
+
+    .page-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.75rem !important;
+    }
+
+    .page-header > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .page-header .btn,
+    .page-header .btn-custom,
+    .page-header .btn-white,
+    .page-header .btn-outline,
+    .page-header .toolbar-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .admin-card, .stat-card, .form-card, .right-card, .tracker-card {
+        padding: 1.1rem !important;
+    }
+}

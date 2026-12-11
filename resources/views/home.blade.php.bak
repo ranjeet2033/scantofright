@@ -1,0 +1,361 @@
+@extends('layouts.app')
+
+@section('content')
+<section class="hero-section" style="position: relative !important; overflow: hidden !important;">
+    <!-- Background Radial Glow blobs -->
+    <div class="hero-glow hero-glow-teal"></div>
+    <div class="hero-glow hero-glow-indigo"></div>
+    
+    <!-- Real HTML Overlay Gradient for Failsafe Contrast -->
+    <div class="hero-overlay-gradient" style="position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.65) 50%, rgba(15, 23, 42, 0.3) 100%) !important; z-index: 2 !important; pointer-events: none !important;"></div>
+
+    <div class="container hero-container position-relative" style="z-index: 10 !important;">
+      <div class="row align-items-center g-5">
+        <!-- Left Side: Copy and Stats -->
+        <div class="col-lg-6 text-start hero-left-content">
+          <div class="hero-tagline mb-3">
+            <span class="badge-tag" style="color: #ffffff !important;">🚀 Next-Gen Global Logistics</span>
+          </div>
+          <h1 class="main-heading-modern" style="color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.5) !important;">Your Cargo,<br><span class="text-gradient-teal" style="color: #2dd4bf !important;">Our Priority.</span></h1>
+          <p class="hero-subtext-modern" style="color: #ffffff !important; opacity: 0.95 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;">Seamless end-to-end shipping, express courier, and intelligent supply chain solutions connecting India to over 220+ countries worldwide.</p>
+          
+          <!-- Trust Stats row -->
+          <div class="hero-stats-row d-flex align-items-center gap-4 mt-5">
+            <div class="hero-stat-pill">
+              <span class="stat-num" style="color: #ffffff !important; font-weight: 800 !important;">99.4%</span>
+              <span class="stat-lbl" style="color: #ffffff !important; opacity: 0.85 !important; font-weight: 700 !important;">On-Time Delivery</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat-pill">
+              <span class="stat-num" style="color: #ffffff !important; font-weight: 800 !important;">220+</span>
+              <span class="stat-lbl" style="color: #ffffff !important; opacity: 0.85 !important; font-weight: 700 !important;">Countries Served</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="hero-stat-pill">
+              <span class="stat-num" style="color: #ffffff !important; font-weight: 800 !important;">24/7</span>
+              <span class="stat-lbl" style="color: #ffffff !important; opacity: 0.85 !important; font-weight: 700 !important;">Live Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Booking / Tracking Form Cockpit -->
+        <div class="col-lg-6 hero-right-content">
+          <div class="hero-form-wrapper-modern">
+            <div class="form-cockpit-header text-center mb-4">
+              <ul class="nav nav-pills justify-content-center" id="heroTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <a class="nav-link active" id="book-tab" data-bs-toggle="tab" href="#book" role="tab" aria-selected="true">
+                    <i class="bi bi-file-invoice me-2"></i>Get Quote
+                  </a>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <a class="nav-link" id="track-tab" data-bs-toggle="tab" href="#track" role="tab" aria-selected="false">
+                    <i class="bi bi-geo-alt me-2"></i>Track
+                  </a>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <a class="nav-link" id="store-tab" data-bs-toggle="tab" href="#store" role="tab" aria-selected="false">
+                    <i class="bi bi-search me-2"></i>Locate
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-content" id="heroTabContent">
+              <!-- Book Order Form -->
+              <div class="tab-pane fade show active" id="book" role="tabpanel" aria-labelledby="book-tab">
+                <form action="{{ route('public.quote') }}" method="GET" class="d-flex flex-column gap-3">
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-geo-alt-fill"></i></span>
+                    <input type="text" name="origin_city" class="form-control-modern" placeholder="Origin City (e.g. Mumbai)">
+                  </div>
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-geo-fill"></i></span>
+                    <input type="text" name="destination_city" class="form-control-modern" placeholder="Destination City (e.g. New York)">
+                  </div>
+                  <button type="submit" class="btn-modern-primary">
+                    Proceed to Smart Quote <i class="bi bi-arrow-right-short ms-2"></i>
+                  </button>
+                  <p class="form-helper-text"><i class="bi bi-info-circle me-1"></i> Ship anywhere, anytime in just a few clicks.</p>
+                </form>
+              </div>
+
+              <!-- Track Form -->
+              <div class="tab-pane fade" id="track" role="tabpanel" aria-labelledby="track-tab">
+                <form id="trackForm" class="d-flex flex-column gap-3">
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-hash"></i></span>
+                    <input type="text" id="awbNumber" class="form-control-modern" placeholder="AWB / Consignment Number" name="awbNumber">
+                  </div>
+                  <div class="text-center text-muted font-weight-bold my-1 text-xs">OR</div>
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-receipt"></i></span>
+                    <input type="text" id="refNumber" class="form-control-modern" placeholder="Reference Number" name="refNumber">
+                  </div>
+                  <button type="submit" class="btn-modern-primary">
+                    Track Shipment <i class="bi bi-search ms-2"></i>
+                  </button>
+                  <p class="form-helper-text"><i class="bi bi-shield-check me-1"></i> Check live transit details for your package.</p>
+                </form>
+              </div>
+
+              <!-- Locate Store Form -->
+              <div class="tab-pane fade" id="store" role="tabpanel" aria-labelledby="store-tab">
+                <form id="locationForm" class="d-flex flex-column gap-3">
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-building"></i></span>
+                    <input type="text" class="form-control-modern" placeholder="Enter City" id="city">
+                  </div>
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-mailbox"></i></span>
+                    <input type="text" class="form-control-modern" placeholder="Zip Code" id="zip">
+                  </div>
+                  <div class="input-group-modern">
+                    <span class="input-icon"><i class="bi bi-compass"></i></span>
+                    <input type="text" class="form-control-modern" placeholder="Enter Area" id="area">
+                  </div>
+                  <button type="submit" class="btn-modern-primary">
+                    Locate Store <i class="bi bi-geo-alt ms-2"></i>
+                  </button>
+                  <p class="form-helper-text"><i class="bi bi-pin-map me-1"></i> Find the closest Scan2Freight store near you.</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </section>  <!-- SECTION 1 — GLOBAL SHIPPING INTRODUCTION -->
+  <section class="editorial-sec bg-obsidian">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 text-start pr-lg-5">
+          <span class="label-editorial">GLOBAL SHIPPING NETWORK</span>
+          <h2 class="heading-editorial">Your World.<br>One Shipping Network.</h2>
+          <p class="text-editorial-lead">From India to destinations around the world, Scan2Freight makes international shipping simple, reliable and trackable.</p>
+          <div class="d-flex gap-3">
+            <a href="#heroTab" class="btn btn-primary px-4 py-3 font-weight-bold">Get Quote</a>
+            <a href="#services-section" class="btn btn-outline-primary px-4 py-3 font-weight-bold">Explore Services</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img class="intro-visual-img" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80" alt="International Shipping Port">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — OUR INTERNATIONAL SERVICES -->
+  <section class="editorial-sec bg-slate-dark" id="services-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="label-editorial">International Services</span>
+        <h2 class="heading-editorial">Everything You Need to Ship Worldwide.</h2>
+      </div>
+
+      <div class="services-rows-container">
+        <!-- Row 01 -->
+        <a href="{{ route('sea-freight') }}" class="editorial-service-row">
+          <div class="service-row-num">01</div>
+          <div class="service-row-name">Sea Freight Forwarding</div>
+          <div class="service-row-desc">Cost-effective, large-scale ocean freight solutions connecting major global seaports.</div>
+          <div class="service-row-arrow">→</div>
+        </a>
+
+        <!-- Row 02 -->
+        <a href="{{ route('container-services') }}" class="editorial-service-row">
+          <div class="service-row-num">02</div>
+          <div class="service-row-name">Container Services & Leasing</div>
+          <div class="service-row-desc">Flexible container leasing, loading, and structural transport solutions for any cargo volume.</div>
+          <div class="service-row-arrow">→</div>
+        </a>
+
+        <!-- Row 03 -->
+        <a href="{{ route('break-bulk') }}" class="editorial-service-row">
+          <div class="service-row-num">03</div>
+          <div class="service-row-name">Break Bulk Cargo</div>
+          <div class="service-row-desc">Specialized handling for oversized, heavy, and irregularly shaped cargo that won't fit in standard containers.</div>
+          <div class="service-row-arrow">→</div>
+        </a>
+
+        <!-- Row 04 -->
+        <a href="{{ route('multimodal-transport') }}" class="editorial-service-row">
+          <div class="service-row-num">04</div>
+          <div class="service-row-name">Multimodal Transport</div>
+          <div class="service-row-desc">Optimized combinations of sea, rail, and road freight to deliver cargo faster and cheaper.</div>
+          <div class="service-row-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — THE JOURNEY OF YOUR SHIPMENT -->
+  <section class="editorial-sec bg-obsidian">
+    <div class="container text-center">
+      <div class="text-center mb-5">
+        <span class="label-editorial">LOGISTICS TIMELINE</span>
+        <h2 class="heading-editorial">From Pickup to Destination.</h2>
+      </div>
+
+      <div class="journey-map-container">
+        <!-- SVG connecting route -->
+        <svg class="journey-svg-canvas" viewBox="0 0 1000 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50,50 L950,50" fill="none" stroke="rgba(15, 23, 42, 0.08)" stroke-width="3" stroke-dasharray="10,10"/>
+          <path id="route-progress" d="M50,50 L650,50" fill="none" stroke="var(--logistics-cyan)" stroke-width="3" stroke-dasharray="5,5"/>
+          <circle cx="50" cy="50" r="8" fill="var(--logistics-cyan)"/>
+          <circle cx="350" cy="50" r="8" fill="var(--logistics-cyan)"/>
+          <circle cx="650" cy="50" r="8" fill="var(--logistics-cyan)"/>
+          <circle cx="950" cy="50" r="8" fill="rgba(15, 23, 42, 0.15)"/>
+        </svg>
+
+        <div class="journey-step-dots text-start">
+          <div class="journey-step-item">
+            <div class="journey-step-num">01</div>
+            <div class="journey-step-title">Pickup</div>
+            <p class="journey-step-desc">Your package is safely picked up and cataloged at origin.</p>
+          </div>
+          <div class="journey-step-item">
+            <div class="journey-step-num">02</div>
+            <div class="journey-step-title">International Transit</div>
+            <p class="journey-step-desc">Routed through premium air lanes or ocean freight corridors.</p>
+          </div>
+          <div class="journey-step-item">
+            <div class="journey-step-num">03</div>
+            <div class="journey-step-title">Customs Clearance</div>
+            <p class="journey-step-desc">Handled smoothly by our customs brokerage specialists.</p>
+          </div>
+          <div class="journey-step-item">
+            <div class="journey-step-num">04</div>
+            <div class="journey-step-title">Final Delivery</div>
+            <p class="journey-step-desc">Arrives securely at the recipient's destination address.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — WHY CHOOSE SCAN2FREIGHT -->
+  <section class="editorial-sec bg-slate-dark" id="why-scan2freight">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-4">
+        <div class="col-lg-8">
+          <span class="label-editorial">Core Strengths</span>
+          <h2 class="heading-editorial">Engineered for Global Scale.</h2>
+          <p class="text-editorial-lead mx-auto" style="max-width: 600px;">Why international shippers and growing enterprises trust Scan2Freight with their supply chain operations.</p>
+        </div>
+      </div>
+      
+      <div class="row g-0 value-pillars-grid text-start">
+        <!-- Pillar 1 -->
+        <div class="col-md-6 col-lg-3 value-pillar-item">
+          <div class="pillar-inner">
+            <div class="pillar-icon">
+               <i class="bi bi-radar"></i>
+            </div>
+            <h4 class="pillar-title">Real-Time Visibility</h4>
+            <p class="pillar-desc">Continuous GPS-enabled tracking and predictive delivery status updates at every transit milestone.</p>
+          </div>
+        </div>
+        <!-- Pillar 2 -->
+        <div class="col-md-6 col-lg-3 value-pillar-item">
+          <div class="pillar-inner">
+            <div class="pillar-icon">
+               <i class="bi bi-shield-check"></i>
+            </div>
+            <h4 class="pillar-title">Customs Expertise</h4>
+            <p class="pillar-desc">Seamless regulatory clearance managed by certified in-house customs brokers in 220+ countries.</p>
+          </div>
+        </div>
+        <!-- Pillar 3 -->
+        <div class="col-md-6 col-lg-3 value-pillar-item">
+          <div class="pillar-inner">
+            <div class="pillar-icon">
+               <i class="bi bi-globe"></i>
+            </div>
+            <h4 class="pillar-title">Multi-Modal Routing</h4>
+            <p class="pillar-desc">Custom optimized combinations of air, ocean, and surface express transit routes to accelerate global deliveries.</p>
+          </div>
+        </div>
+        <!-- Pillar 4 -->
+        <div class="col-md-6 col-lg-3 value-pillar-item">
+          <div class="pillar-inner">
+            <div class="pillar-icon">
+               <i class="bi bi-headset"></i>
+            </div>
+            <h4 class="pillar-title">Dedicated Support</h4>
+            <p class="pillar-desc">Direct hotline access to a dedicated logistics expert monitoring your cargo 24/7/365.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — FOR BUSINESSES -->
+  <section class="editorial-sec bg-obsidian">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Visual Panel -->
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <img class="business-split-image" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" alt="Enterprise Logistics Warehouse">
+        </div>
+        <!-- Copy Panel -->
+        <div class="col-lg-6 text-start pl-lg-5">
+          <span class="label-editorial">BUSINESS SHIPPING</span>
+          <h2 class="heading-editorial">Grow Your Business Beyond Borders.</h2>
+          <p class="text-editorial-lead">Whether you are an ecommerce seller, D2C brand, exporter or growing business, Scan2Freight helps you move products across international borders.</p>
+          
+          <div class="business-benefit-list">
+            <div class="business-benefit-row">
+              <div class="business-benefit-bullet"></div>
+              <div class="business-benefit-text">Reliable international delivery</div>
+            </div>
+            <div class="business-benefit-row">
+              <div class="business-benefit-bullet"></div>
+              <div class="business-benefit-text">Shipment tracking</div>
+            </div>
+            <div class="business-benefit-row">
+              <div class="business-benefit-bullet"></div>
+              <div class="business-benefit-text">Business-friendly logistics</div>
+            </div>
+          </div>
+
+          <a href="{{ route('b2b') }}" class="btn btn-primary px-5 py-3 font-weight-bold">Explore Business Shipping</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 — TRACKING + TRUST -->
+
+
+  <!-- FINAL CTA -->
+  <section class="final-editorial-cta" style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80')">
+    <div class="container text-center final-cta-content">
+      <h2 class="heading-editorial mb-3">Ready to Ship Worldwide?</h2>
+      <p class="text-white-50 mx-auto mb-5" style="max-width: 600px; font-size: 1.25rem;">Move your next shipment beyond borders with Scan2Freight.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#heroTab" class="btn btn-primary btn-lg px-5 py-3 font-weight-bold">GET QUOTE</a>
+        <a href="#heroTab" class="btn btn-outline-light btn-lg px-5 py-3 font-weight-bold">TRACK SHIPMENT</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section Start -->
+
+  <!-- Footer Section End -->
+
+
+
+  <!-- Bootstrap JS (v5) -->
+  
+
+
+
+
+
+
+<style>.cookiebutton {background:transparent;border:1px solid #fff;color:#fff;cursor:pointer;border-radius:5px;padding:5px 10px;margin-top:15px;} .cookiebutton:hover {background:#ffffff52;}</style>
+
+
+@endsection
